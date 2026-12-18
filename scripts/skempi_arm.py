@@ -24,6 +24,15 @@ from asmctx.analysis.stats import cluster_bootstrap_values
 
 CSV = Path("data/skempi/skempi_v2.csv")
 OUT = Path("results/skempi_arm.json")
+
+# Weight set and output are overridable so the same arm can be re-run under
+# different ProteinMPNN checkpoints. v_48_020 is the paper's default; the
+# soluble weights are trained on a different dataset (membrane proteins
+# excluded) and the 002/010/030 vanilla weights differ in training noise, so
+# together they test whether the effect depends on the checkpoint rather than
+# on the structure.
+WEIGHTS = "v_48_020"
+REPO = "/root/ProteinMPNN"
 MIN_MUT = 20
 IFACE = {"COR", "SUP", "RIM"}
 NON = {"SUR", "INT"}
@@ -170,7 +179,7 @@ def main() -> None:
             rows = []
     done = {r["pdb"] for r in rows}
 
-    scorer = ProteinMPNNScorer("/root/ProteinMPNN", "v_48_020",
+    scorer = ProteinMPNNScorer(REPO, WEIGHTS,
                                mode="unconditional", device="cpu")
     for i, pdb in enumerate(big, 1):
         if pdb in done:
@@ -208,4 +217,14 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--weights", default=WEIGHTS)
+    ap.add_argument("--repo", default=REPO)
+    ap.add_argument("--out", default=None)
+    a = ap.parse_args()
+    WEIGHTS, REPO = a.weights, a.repo
+    if a.out:
+        OUT = Path(a.out)
+    print(f"weights={WEIGHTS} repo={REPO} out={OUT}")
     main()
