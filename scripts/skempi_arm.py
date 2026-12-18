@@ -180,7 +180,13 @@ def main() -> None:
             rows = []
     done = {r["pdb"] for r in rows}
 
-    if MODEL == "esmif":
+    if MODEL == "mif":
+        # Third architecture: GNN over a k = 20 graph of Cb distances,
+        # dihedrals and angles. Smallest neighbour budget of the three models,
+        # and no chain encoding at all (see src/asmctx/scoring/mif.py).
+        from asmctx.scoring.mif import MIFScorer
+        scorer = MIFScorer(device="cpu")
+    elif MODEL == "esmif":
         # ESM-IF1 is a different architecture: GVP encoder with global
         # attention rather than a capped neighbour graph. On ProteinGym its
         # intervals were too wide to resolve a +0.03 effect (section 3.2c);
@@ -232,12 +238,12 @@ if __name__ == "__main__":
     ap.add_argument("--weights", default=WEIGHTS)
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--out", default=None)
-    ap.add_argument("--model", choices=["mpnn", "esmif"], default="mpnn")
+    ap.add_argument("--model", choices=["mpnn", "esmif", "mif"], default="mpnn")
     a = ap.parse_args()
     WEIGHTS, REPO, MODEL = a.weights, a.repo, a.model
     if a.out:
         OUT = Path(a.out)
-    if MODEL == "esmif" and a.out is None:
-        OUT = Path("results/skempi_esmif.json")
+    if a.out is None and MODEL in ("esmif", "mif"):
+        OUT = Path(f"results/skempi_{MODEL}.json")
     print(f"model={MODEL} weights={WEIGHTS} out={OUT}")
     main()
