@@ -628,7 +628,7 @@ dataset-composition artifact would give.
 These are four weight sets of one architecture, sharing the capped 48-neighbour
 graph; none of this makes the effect architecture-independent.
 
-### 3.12 Both architectures resolve the effect where power suffices
+### 3.12 Three architectures resolve the effect where power suffices
 
 §3.2c withdrew the cross-architecture claim: on ProteinGym, ESM-IF1's interface
 interval was [−0.0025, +0.0626], with zero inside. Whether that was
@@ -636,13 +636,32 @@ interval was [−0.0025, +0.0626], with zero inside. Whether that was
 effect is six times larger. ESM-IF1 was therefore run over the identical 45
 SKEMPI complexes.
 
-| stratum | ProteinMPNN | ESM-IF1 |
-|---|---|---|
-| global | +0.1744 [+0.1148, +0.2364] | +0.1237 [+0.0742, +0.1707] |
-| **interface** | **+0.1834 [+0.1151, +0.2527]** | **+0.1400 [+0.0882, +0.1915]** |
-| non-interface | +0.0347 [+0.0117, +0.0622] | +0.0287 [−0.0128, +0.0722] |
+| stratum | ProteinMPNN (k = 48) | ESM-IF1 (global attn) | MIF (k = 20) |
+|---|---|---|---|
+| global | +0.1744 [+0.1148, +0.2364] | +0.1237 [+0.0742, +0.1707] | +0.0754 [+0.0147, +0.1401] |
+| **interface** | **+0.1834 [+0.1151, +0.2527]** | **+0.1400 [+0.0882, +0.1915]** | **+0.0774 [+0.0067, +0.1519]** |
+| non-interface | +0.0347 [+0.0117, +0.0622] | +0.0287 [−0.0128, +0.0722] | +0.0234 [−0.0178, +0.0686] |
 
-**Both interface intervals exclude zero**, on 44 clusters each. The point
+**All three interface intervals exclude zero**, on 44 clusters each. MIF is a
+third design: a GNN over a k = 20 graph of Cβ distances, dihedrals and angles,
+3.44M parameters, sharing no training set with either other model and carrying
+no chain encoding at all — its inter-chain edges are indistinguishable from
+intra-chain ones. Its non-interface stratum is flat, which with ESM-IF1 and
+three of four checkpoints makes the signal that falsified 8c **one
+configuration in six**.
+
+The three point estimates order by neighbour budget: +0.0774 at k = 20, +0.1400
+at k = 30, +0.1834 at k = 48. That is the direction §3.4's capacity argument
+predicts, since a smaller budget means foreign residues evict more of a
+residue's own chain. We report it as *consistent with* the mechanism and not as
+evidence for it: budget is confounded with training data, encoder design and
+chain handling, three points cannot separate them, and testing k properly
+requires varying it within one architecture, which fixed `num_edges` prevents.
+
+Per-complex agreement remains low on the third model — ρ = +0.362 to +0.413
+across the three pairs, against +0.690 to +0.770 within one architecture
+(§3.11). Three architectures now agree on the distribution and disagree on
+which protein. The point
 estimates differ by 0.0435 — wider than the 0.0008 agreement on ProteinGym, but
 both clearly positive with heavily overlapping intervals.
 
@@ -711,11 +730,11 @@ not a detail for this system.
   localisation of the effect but correlate at only ρ = +0.42 per assay
   (§3.2c). Nothing here predicts whether context will help a particular
   protein.
-- **Architecture coverage is two models.** Both resolve the effect on the
-  binding arm (§3.12); on the fitness arm ESM-IF1 is underpowered. A third
-  architecture would strengthen this further, and none was available here that
-  takes assembly context (ESM-2 is sequence-only; MIF-ST, SaProt and ProstT5
-  each require a separate install and scoring path).
+- **Architecture coverage is three models**, all resolving the effect on the
+  binding arm (§3.12); on the fitness arm ESM-IF1 is underpowered and MIF was
+  not run, since adding it after seeing that arm's result would be a second
+  look. All three read backbone coordinates, so none tests whether a
+  sequence-only or structure-token model behaves differently.
 - Additive multi-mutant approximation, applied identically across contexts.
 - Author-assigned biological assemblies, unverified against ProtCAD.
 - Spearman against fitness conflates stability and function.
@@ -802,9 +821,10 @@ Remaining:
    generated from these assays, so re-testing it here would be circular, and the
    size question needs large assemblies beyond the nine available.
 
-3. **A third architecture.** Two now resolve the effect on the binding arm
-   (§3.12). ESM-2 is sequence-only and cannot take assembly context; MIF-ST,
-   SaProt and ProstT5 each need a separate install and scoring path.
+3. **A fourth architecture of a different kind.** Three now resolve the effect
+   on the binding arm (§3.12), but all three read backbone coordinates. A
+   structure-token model (SaProt, ProstT5) would test whether the effect
+   survives a different representation of the same geometry.
 
 4. **TMV literature validation set** - published coat-protein mutants with
    measured assembly or infectivity phenotypes, as an application-side check
