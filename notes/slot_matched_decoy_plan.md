@@ -28,3 +28,16 @@ UniProt for ProteinGym; **protein-level clusters for SKEMPI (see
 `notes/adversarial_review.md` H2)** in addition to the per-complex clustering used
 before. Seed 0, 20000 resamples. Result is reported whatever it shows, and the §3.2 /
 §3.15 text revised to match.
+
+## Result (appended after the run; `scripts/slot_decoy_analysis.py`, `results/slot_decoy_analysis.json`)
+**ProteinGym: validity criterion FAILED** (decoy/native foreign slots 0.734 < 0.80, 36
+assays), so by the frozen rule no conclusion is drawn about face specificity or
+eviction on this arm. Numbers, not interpreted: native −decoy +0.0452 [+0.0200, +0.0726],
+decoy−subunit −0.0067 [−0.0220, +0.0055].
+**SKEMPI: valid** (0.859, 44 complexes). P1 face specificity **held**: native − decoy
++0.1990 [+0.1299, +0.2688] (protein-level components +0.1990 [+0.1123, +0.2900]). P2
+eviction cost **not supported**: decoy − subunit −0.0156 [−0.0328, +0.0025] (components
+[−0.0343, +0.0031]) — includes zero, point estimate negative, and a cost of up to about
+0.033 (18 % of the native +0.1834) is not excluded. The decoy still carries 86 % of
+native foreign slots, not 100 %, so a residual part of native − decoy remains confounded
+with amount.

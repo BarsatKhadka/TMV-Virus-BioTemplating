@@ -1,0 +1,8 @@
+  [53/60] 3szk skipped
+  [55/60] 4i77 skipped
+  [58/60] 4p5t skipped
+  [59/60] 4pwx skipped
+  mean +0.1744  95% CI [+0.1148, +0.2364]  excludes zero: True
+INTERFACE (COR/SUP/RIM): n=44 clusters=44  8a/8b
+  mean +0.1834  95% CI [+0.1151, +0.2527]  excludes zero: True
+  mean +0.0347  95% CI [+0.0117, +0.0622]  excludes zero: True

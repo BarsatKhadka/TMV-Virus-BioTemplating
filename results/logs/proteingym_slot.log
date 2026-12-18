@@ -1,0 +1,14 @@
+  [70/70] UBC9_HUMAN_Weile_2017                  native=+0.0187 decoy=-0.0023 diff=+0.0210 clash=4.5A
+
+=== 36 assays ===
+  native interface drho    +0.0386 [+0.0154,+0.0628]  n=36 cl=31 excludes0=True
+  decoy interface drho     -0.0067 [-0.0221,+0.0053]  n=36 cl=31 excludes0=False
+  native MINUS decoy       +0.0452 [+0.0195,+0.0727]  n=36 cl=31 excludes0=True
+
+  native > decoy in 26/36 assays
+  mean native-decoy distance: 3.2 A vs decoy 3.2 A
+
+==============================================================
+PREDICTION 6 VERDICT: HELD
+
+wrote results/decoy_control_slot.json

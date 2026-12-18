@@ -58,7 +58,9 @@ before either run (§3.15). The sweep itself does not separate eviction of a
 residue's own neighbours from simply seeing less context, and the §3.2 decoy does
 not either: it puts only 53 % as many foreign residues into each 48-neighbour graph as
 the native assembly (4.60 against 8.66, lower in 36 of 36 assays), so it says nothing
-about eviction. A slot-matched re-test is registered (§3.15).
+about eviction. A slot-matched re-test on SKEMPI (valid, 86 % of native slots) confirms
+face specificity (native − decoy +0.199 [+0.130, +0.269]) and finds no resolved eviction
+cost (−0.016 [−0.033, +0.003]); on ProteinGym the re-test's validity criterion failed.
 
 **On the fitness arm alone, the second architecture reproduces the size of the
 effect but does not independently resolve it.** On the identical 40 assays, ProteinMPNN gives an
@@ -80,8 +82,9 @@ all held at native values, the benefit disappears (+0.0007
 [−0.0033, +0.0046]), giving a paired native-minus-decoy difference of +0.038
 [+0.015, +0.062]. This decoy matches the closest approach but supplies only about
 half as many foreign residues to the neighbour graph as the native assembly, so the
-contrast is confounded with the amount of foreign context; a slot-matched decoy is
-registered to remove that (§3.15).
+contrast is confounded with the amount of foreign context; a slot-matched decoy
+(§3.15) confirms the dependence on the correct face on SKEMPI (+0.199 [+0.130, +0.269])
+and failed its validity criterion on ProteinGym, where the question stays open.
 
 The benefit is not uniform across assemblies. It is largest for assemblies of
 three to five subunits, and that stratum replicates across both models
@@ -275,8 +278,10 @@ is the correct one: **the effect requires the correct interface.**
 decoy restores only the closest approach. An audit finds it places 4.60 foreign residues
 in a target residue's 48-neighbour graph against 8.66 for the native assembly, so
 "native − decoy" is confounded with the amount of foreign context, and the sentence
-above is not supported until the slot-matched re-test registered in
-`notes/slot_matched_decoy_plan.md` has been run.
+above is supported on SKEMPI by the slot-matched re-test registered in
+`notes/slot_matched_decoy_plan.md` (valid decoy, native − decoy +0.1990 [+0.1299,
++0.2688]) and is not tested on ProteinGym, where that re-test's validity criterion
+failed (§3.15).
 
 Two independent negative controls now agree closely — non-interface residues
 at −0.0012 [−0.0034, +0.0011] and the matched decoy at +0.0007
@@ -781,8 +786,10 @@ not a detail for this system.
   is confirmed on both datasets, but truncating the graph removes all neighbour information, and k below
   the trained value is off-distribution. The §3.2 decoy does not hold the
   amount of foreign context fixed (53 % of native foreign slots), so it neither bounds
-  an eviction cost nor cleanly isolates face specificity; both conclusions drawn from
-  it are withdrawn pending the slot-matched re-test.
+  an eviction cost nor cleanly isolates face specificity. The slot-matched re-test
+  supports face specificity on SKEMPI only (86 % of native slots; 73 % on ProteinGym,
+  below the registered 80 % criterion), leaves a negative, unresolved eviction estimate
+  there (−0.016, up to about 0.033 not excluded), and says nothing on the fitness arm.
 - **The TMV application is one structure** (§3.14). Its positions are spatially
   correlated, the candidate flags have no experimental or literature support, and the
   the one literature check run contains no disruptive mutants and was falsified
@@ -1000,8 +1007,20 @@ with the amount of foreign context. The SKEMPI numbers are retained in
 `results/skempi_decoy_analysis.json` as what they are. A decoy whose contact density
 is matched to the native chain's, with a pre-stated validity criterion
 (≥ 80 % of native foreign slots), is registered in `notes/slot_matched_decoy_plan.md`
-and re-tests both predictions; until it is run, §3.2's "requires the correct
-interface" and §3.15's eviction bound are not supported.
+and re-tests both predictions.
+
+*Result of the slot-matched re-test* (`notes/slot_matched_decoy_plan.md`, frozen before
+the run). On **ProteinGym** the validity criterion failed (the decoy reaches 0.734 of
+native foreign slots, below 0.80), so nothing is concluded there. On **SKEMPI** the
+decoy is valid (0.859; 44 complexes). Face specificity **held**: native − decoy
+interface Δρ is +0.1990 [+0.1299, +0.2688], and +0.1990 [+0.1123, +0.2900] under
+protein-level clusters. The eviction prediction was **not supported**: decoy − subunit
+is −0.0156 [−0.0328, +0.0025] ([−0.0343, +0.0031] under protein-level clusters). The
+interval includes zero, but the estimate is negative and a cost of up to about 0.033
+(18 % of the native +0.1834) is not excluded, so this is not evidence of no eviction
+cost. The decoy still carries 86 % of native foreign slots, so a residual part of the
+native − decoy difference remains confounded with amount. On SKEMPI, then, the
+benefit depends on the correct face; on the fitness arm the question is open.
 
 ### 3.16 Dependence on how the assembly was assigned
 
