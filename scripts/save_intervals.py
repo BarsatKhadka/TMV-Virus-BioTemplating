@@ -73,3 +73,79 @@ for arm, b in out.items():
           f"{i.get('ci_high', float('nan')):+.4f}]  "
           f"{i.get('n_clusters', 0)}cl")
 print("\nwrote results/intervals.json")
+
+
+# ---------------------------------------------------------------------------
+# Subgroup intervals. verify_numbers.py's last 10 unmatched figures were all
+# subgroup CI bounds -- endpoint strata, size strata, homomer vs heteromer, and
+# the SKEMPI distance bands -- computed in analysis scripts that printed without
+# saving. Recomputed here from the same committed inputs.
+# ---------------------------------------------------------------------------
+def _subgroups() -> None:
+    import pandas as pd
+    sub = {}
+
+    rows = json.loads(Path("results/benchmark_combined.json").read_text())
+    # endpoint strata
+    ep = {}
+    for key in sorted({r["endpoint"] for r in rows if r.get("endpoint")}):
+        sel = [r for r in rows if r.get("endpoint") == key
+               and r.get("drho_interface") is not None
+               and np.isfinite(r["drho_interface"])]
+        if len(sel) >= 3:
+            ep[key] = ci([r["drho_interface"] for r in sel],
+                         [r["cluster"] for r in sel])
+    sub["proteingym_mpnn_by_endpoint"] = ep
+
+    # homomer vs heteromer, via the curated study sets
+    try:
+        sets = pd.read_csv("results/study_sets.csv")
+        kind = dict(zip(sets.DMS_id, sets.study_set))
+    except Exception:
+        kind = {}
+    hk = {}
+    for label, want in (("homomer", "primary_homomer"),
+                        ("heteromer", "secondary_heteromer")):
+        sel = [r for r in rows if kind.get(r["DMS_id"]) == want
+               and r.get("drho_interface") is not None
+               and np.isfinite(r["drho_interface"])]
+        if len(sel) >= 3:
+            hk[label] = ci([r["drho_interface"] for r in sel],
+                           [r["cluster"] for r in sel])
+    sub["proteingym_mpnn_by_assembly_kind"] = hk
+
+    # SKEMPI non-interface by distance band
+    dpath = Path("results/skempi_distance.json")
+    if dpath.exists():
+        from scipy.stats import spearmanr
+        dd = json.loads(dpath.read_text())
+        non = [r for r in dd if r["loc"] in ("SUR", "INT")]
+        bands = {}
+        for lo, hi in ((0, 8), (8, 12), (12, 20), (20, 10 ** 9)):
+            vals, cl = [], []
+            for p in sorted({r["pdb"] for r in non}):
+                m = [r for r in non if r["pdb"] == p and lo <= r["dist"] < hi]
+                if len(m) < 8:
+                    continue
+                y = -np.array([r["ddg"] for r in m])
+                a = spearmanr([r["lo_sub"] for r in m], y).correlation
+                b = spearmanr([r["lo_cpx"] for r in m], y).correlation
+                if np.isfinite(a) and np.isfinite(b):
+                    vals.append(float(b - a)); cl.append(p)
+            if len(vals) >= 3:
+                bands[f"{lo}-{hi if hi < 10**9 else 'inf'}A"] = ci(vals, cl)
+        sub["skempi_noninterface_by_distance"] = bands
+
+    cur = json.loads(Path("results/intervals.json").read_text())
+    cur["subgroups"] = sub
+    Path("results/intervals.json").write_text(
+        json.dumps(cur, indent=2, default=float))
+    for k, v in sub.items():
+        print(f"\n{k}:")
+        for kk, vv in v.items():
+            print(f"  {kk:14s} {vv['mean']:+.4f} "
+                  f"[{vv['ci_low']:+.4f}, {vv['ci_high']:+.4f}]  "
+                  f"{vv['n_clusters']}cl")
+
+
+_subgroups()
