@@ -1,0 +1,222 @@
+"""The homomer sequence leak: does complex-conditioned scoring just copy?
+
+In a homomer every neighbouring subunit carries the *identical* residue at the
+homologous position. So when a scorer is allowed to see neighbour sequence, a
+symmetric copy of the answer is sitting one chain away. Any apparent gain may
+be copying rather than structural reasoning.
+
+This is unexplored. Hsu et al. and Shanker et al. evaluated complex-conditioned
+inverse folding on heterocomplexes, where no such correspondence exists. People
+now use complex-conditioned ProteinMPNN likelihoods on homo-oligomers for
+design, so whether the gain is real matters practically.
+
+DESIGN
+
+Three scorings of the same target chain in the same assembly context:
+
+  unconditional        p(s_i | X)            no sequence visible at all
+  conditional true     p(s_i | s_-i, X)      real neighbour sequence
+  conditional scram    p(s_i | s'_-i, X)     neighbour sequence permuted,
+                                             coordinates untouched
+
+Permuting preserves each neighbour's amino-acid composition and every atom
+position; it destroys only the positional correspondence. So
+
+    leak = recovery(conditional true) - recovery(conditional scrambled)
+
+isolates the copying. A homomer should leak; a heteromer should not, and the
+heteromer arm is the control that makes the homomer number interpretable.
+
+GUARD
+
+Before any of that, `self_leak_guard` checks the thing that would invalidate
+everything: that position i cannot see its own residue. ProteinMPNN's
+`conditional_probs` forces i to decode last under a strictly lower-triangular
+mask, so it should see every residue but its own. We verify that empirically
+rather than trust the reading -- mutate only position i in the input sequence
+and require the distribution at i to be unchanged. If it moves, the model is
+being handed the answer and every number below is an artefact.
+
+Run:  PYTHONPATH=src python scripts/sequence_leak.py
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+import warnings
+from pathlib import Path
+
+import numpy as np
+
+warnings.filterwarnings("ignore")
+
+from asmctx.scoring import ProteinMPNNScorer  # noqa: E402
+from asmctx.scoring.base import ALPHABET  # noqa: E402
+from asmctx.structure import fetch, load_assembly, neighbourhood, rank_neighbours, subunit  # noqa: E402
+from asmctx.types import ContextStructure  # noqa: E402
+
+MPNN_REPO = "/root/ProteinMPNN"
+OUT = Path("results/sequence_leak.json")
+
+# (pdb, kind). Homomers carry the positional correspondence; heteromers are the
+# control where neighbour sequence cannot encode the answer by symmetry.
+SYSTEMS = [
+    ("6sae", "homomer"),    # TMV coat protein, the target application
+    ("9r5x", "homomer"),    # amidase D3 hexamer
+    ("6ezm", "homomer"),    # HIS7 24-mer
+    ("1m4h", "homomer"),    # small homodimer
+    ("1brs", "heteromer"),  # barnase-barstar
+    ("1ay7", "heteromer"),  # RNase Sa - barstar
+    ("3hfm", "heteromer"),  # lysozyme - antibody Fv
+]
+
+
+def scramble_neighbours(ctx: ContextStructure, seed: int) -> ContextStructure:
+    """Permute neighbour chain sequences; leave coordinates and target alone."""
+    rng = np.random.default_rng(seed)
+    new = [ctx.chains[0]]
+    for ch in ctx.chains[1:]:
+        letters = list(ch.seq)
+        perm = rng.permutation(len(letters))
+        new.append(dataclasses.replace(ch, seq="".join(letters[p] for p in perm)))
+    return dataclasses.replace(ctx, chains=tuple(new))
+
+
+def recovery(lp: np.ndarray, seq: str) -> float:
+    idx = {c: i for i, c in enumerate(ALPHABET)}
+    ok = [i for i, a in enumerate(seq) if a in idx and np.isfinite(lp[i]).all()]
+    if not ok:
+        return float("nan")
+    pred = lp[ok].argmax(axis=1)
+    true = np.array([idx[seq[i]] for i in ok])
+    return float((pred == true).mean())
+
+
+def self_leak_guard(scorer, ctx) -> dict:
+    """Verify position i cannot see its own residue. Must pass before results."""
+    base = scorer.conditional_log_probs(ctx, n_orders=2, seed=0).values
+
+    tgt = ctx.target
+    probe = 0
+    for i, a in enumerate(tgt.seq):
+        if a in ALPHABET and a != "X":
+            probe = i
+            break
+
+    alt = "W" if tgt.seq[probe] != "W" else "A"
+    mutated = tgt.seq[:probe] + alt + tgt.seq[probe + 1:]
+    ctx2 = dataclasses.replace(
+        ctx, chains=(dataclasses.replace(tgt, seq=mutated),) + ctx.chains[1:]
+    )
+    after = scorer.conditional_log_probs(ctx2, n_orders=2, seed=0).values
+
+    d_self = float(np.abs(base[probe] - after[probe]).max())
+    others = [i for i in range(len(tgt.seq)) if i != probe]
+    d_other = float(np.abs(base[others] - after[others]).max()) if others else 0.0
+    return {
+        "probe_position": probe,
+        "max_change_at_probe": d_self,
+        "max_change_elsewhere": d_other,
+        "passes": d_self < 1e-6,
+    }
+
+
+def main() -> None:
+    scorer = ProteinMPNNScorer(MPNN_REPO, "v_48_020",
+                               mode="unconditional", device="cpu")
+
+    rows = []
+    guard_done = False
+    for pdb, kind in SYSTEMS:
+        try:
+            asm = load_assembly(fetch(pdb, "data/structures", fmt="cif"))
+        except Exception as e:
+            print(f"{pdb}: load failed ({type(e).__name__})")
+            continue
+
+        best, best_n = None, -1
+        for cid in asm.chain_ids[:20]:
+            n = sum(1 for _, _, c in rank_neighbours(asm, cid) if c > 0)
+            if n > best_n:
+                best, best_n = cid, n
+        if best is None or best_n < 1:
+            print(f"{pdb}: no contacting neighbour")
+            continue
+
+        ctx = neighbourhood(asm, best, min(best_n, 4))
+        if ctx.n_residues > 2500:
+            ctx = neighbourhood(asm, best, 1)
+        sub = subunit(asm, best)
+        seq = ctx.target.seq
+
+        if not guard_done:
+            g = self_leak_guard(scorer, ctx)
+            print("\n=== self-leak guard ===")
+            print(f"  probe position         {g['probe_position']}")
+            print(f"  max change AT probe    {g['max_change_at_probe']:.3e}"
+                  "   (must be ~0)")
+            print(f"  max change elsewhere   {g['max_change_elsewhere']:.3e}"
+                  "   (should be > 0)")
+            print(f"  passes: {g['passes']}")
+            if not g["passes"]:
+                print("\nGUARD FAILED - the target position sees its own "
+                      "residue. Refusing to produce leak numbers.")
+                OUT.parent.mkdir(parents=True, exist_ok=True)
+                OUT.write_text(json.dumps({"guard": g, "aborted": True},
+                                          indent=2))
+                return
+            print()
+            guard_done = True
+            guard = g
+
+        r_uncond_sub = recovery(scorer.log_probs(sub).values, seq)
+        r_uncond = recovery(scorer.log_probs(ctx).values, seq)
+        r_true = recovery(scorer.conditional_log_probs(ctx, n_orders=8).values, seq)
+
+        scr = [recovery(scorer.conditional_log_probs(
+                   scramble_neighbours(ctx, s), n_orders=8).values, seq)
+               for s in (1, 2, 3)]
+        r_scram = float(np.mean(scr))
+
+        row = {
+            "pdb": pdb, "kind": kind, "chain": best,
+            "n_chains": ctx.n_chains, "n_residues": len(seq),
+            "rec_uncond_subunit": r_uncond_sub,
+            "rec_uncond_context": r_uncond,
+            "rec_cond_true": r_true,
+            "rec_cond_scrambled": r_scram,
+            "scrambled_spread": float(np.std(scr)),
+            "leak": r_true - r_scram,
+            "cond_gain_over_uncond": r_true - r_uncond,
+        }
+        rows.append(row)
+        print(f"{pdb} ({kind:10s}) chains={ctx.n_chains} L={len(seq):4d}  "
+              f"uncond={r_uncond:.3f}  cond_true={r_true:.3f}  "
+              f"cond_scram={r_scram:.3f}  LEAK={row['leak']:+.3f}")
+
+    if not rows:
+        print("nothing scored")
+        return
+
+    print("\n=== leak by assembly kind ===")
+    for kind in ("homomer", "heteromer"):
+        v = [r["leak"] for r in rows if r["kind"] == kind]
+        if v:
+            print(f"  {kind:10s} n={len(v)}  mean leak {np.mean(v):+.4f}  "
+                  f"values {[f'{x:+.3f}' for x in v]}")
+
+    hom = [r["leak"] for r in rows if r["kind"] == "homomer"]
+    het = [r["leak"] for r in rows if r["kind"] == "heteromer"]
+    if hom and het:
+        print(f"\n  homomer minus heteromer: {np.mean(hom) - np.mean(het):+.4f}")
+        print("  (positive = homomers gain from neighbour sequence in a way "
+              "heteromers do not,\n   i.e. copying across the symmetry)")
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps({"guard": guard, "rows": rows}, indent=2))
+    print(f"\nwrote {OUT}")
+
+
+if __name__ == "__main__":
+    main()

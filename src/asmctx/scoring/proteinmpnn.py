@@ -58,6 +58,24 @@ PROTEINMPNN_K = 48
 CHAIN_GAP = 100
 
 
+def _sequence_indices(ctx: ContextStructure) -> np.ndarray:
+    """Alphabet indices for every residue in the context, target chain first.
+
+    Chain order must match `_as_tensors` exactly -- the sequence tensor and the
+    coordinate tensor are indexed by the same positions, so any disagreement
+    silently pairs a residue's coordinates with another residue's identity.
+    Both functions iterate `ctx.chains` in order, which `ContextStructure`
+    guarantees starts with the target.
+
+    Unknown residues map to 'X'. In ProteinMPNN's 21-letter alphabet that is
+    the last index, which is also what it uses for masked positions.
+    """
+    lookup = {c: i for i, c in enumerate(ALPHABET)}
+    unknown = lookup["X"]
+    seq = "".join(c.seq for c in ctx.chains)
+    return np.array([[lookup.get(aa, unknown) for aa in seq]], dtype=np.int64)
+
+
 def _as_tensors(ctx: ContextStructure):
     """ContextStructure -> (X, mask, residue_idx, chain_encoding) as numpy.
 
@@ -224,27 +242,85 @@ class ProteinMPNNScorer(Scorer):
             },
         )
 
-    def conditional_log_probs(self, ctx: ContextStructure) -> LogProbs:
-        """The sequence-visible arm. NOT YET VERIFIED -- do not use for results.
+    def conditional_log_probs(
+        self, ctx: ContextStructure, *, n_orders: int = 8, seed: int = 0
+    ) -> LogProbs:
+        """The sequence-visible arm: p(s_i | s_-i, X). Verified against source.
 
-        ProteinMPNN's `conditional_probs` decodes under a random order and
-        returns p(s_i | s_decoded_before_i, X). Two things must be pinned down
-        against the actual checkout before any number from this path is
-        trustworthy:
+        ProteinMPNN's `conditional_probs` loops over every position flagged in
+        chain_M and, for each, forces that position to decode **last** -- so it
+        is predicted with every other residue revealed, neighbour chains
+        included. That is the maximal-leak setting, and it is what we want to
+        measure rather than avoid.
 
-          * decoding order is random, so scores are stochastic. It must be
-            averaged over a fixed set of seeded orders, and the seed set must be
-            identical across contexts or the variance alone produces a Delta-rho.
-          * we need neighbour sequence visible while the *target* position stays
-            hidden. Getting chain_M wrong gives the model the answer it is being
-            asked for, which would look like a spectacular result and be
-            worthless.
+        Two things were pinned down against the checkout before using it:
 
-        Raising is the honest behaviour: a wrong number here is far worse than a
-        missing one, because it would be a large, publishable-looking artefact.
+        * **chain_M marks the positions to be predicted, not the positions to
+          be revealed.** We flag only the target chain. Getting this backwards
+          would reveal the target residue to itself and produce a spectacular,
+          worthless result.
+        * **The decoding order is randomised by `randn`.** The target position
+          is always last, so it always sees everything, but its neighbours'
+          internal representations still depend on their own order. Scores are
+          therefore stochastic, and we average over `n_orders` seeded draws.
+          The same seeds are used for every context, so order variance cannot
+          by itself create a Delta-rho.
+
+        WHY THIS MATTERS FOR HOMOMERS SPECIFICALLY
+        In a homomer, every neighbour chain carries the *identical* residue at
+        the homologous position. Revealing neighbour sequence therefore hands
+        the model the answer by symmetry, and a gain measured this way is
+        copying rather than structural reasoning. In a heteromer no such
+        correspondence exists. The difference between the two is the quantity
+        `scripts/sequence_leak.py` measures.
         """
-        raise NotImplementedError(
-            "conditional (sequence-visible) scoring is unverified; "
-            "pin decoding-order averaging and chain_M semantics against the "
-            "ProteinMPNN source first. Use mode='unconditional' for results."
+        self._load()
+        torch = self._torch
+
+        X, mask, ridx, chain_enc = _as_tensors(ctx)
+        S = _sequence_indices(ctx)
+
+        n_target = len(ctx.target)
+        chain_M = np.zeros_like(mask)
+        chain_M[0, :n_target] = 1.0  # predict the target chain only
+
+        t = lambda a, d: torch.as_tensor(a, dtype=d, device=self._device)  # noqa: E731
+        Xt = t(X, torch.float32)
+        maskt = t(mask, torch.float32)
+        ridxt = t(ridx, torch.long)
+        cet = t(chain_enc, torch.long)
+        St = t(S, torch.long)
+        cmt = t(chain_M, torch.float32)
+
+        acc = None
+        with torch.no_grad():
+            for i in range(n_orders):
+                g = torch.Generator(device="cpu").manual_seed(seed + i)
+                randn = torch.randn(cmt.shape, generator=g).to(self._device)
+                lp = self._model.conditional_probs(
+                    Xt, St, maskt, cmt, ridxt, cet, randn
+                )
+                p = torch.exp(lp[0, :n_target].float())
+                acc = p if acc is None else acc + p
+
+        probs = (acc / n_orders).cpu().numpy().astype(np.float64)
+        probs = np.clip(probs, 1e-12, None)
+        probs = probs / probs.sum(axis=1, keepdims=True)
+        values = np.log(probs)
+
+        return LogProbs(
+            values=values,
+            model=self.name,
+            context_label=ctx.label,
+            source_id=ctx.source_id,
+            target_chain=ctx.target_chain,
+            exposure=SequenceExposure.FULL,
+            meta={
+                "weights": self.weights,
+                "mode": "conditional",
+                "n_orders": n_orders,
+                "seed": seed,
+                "n_chains": ctx.n_chains,
+                "n_residues_input": ctx.n_residues,
+            },
         )

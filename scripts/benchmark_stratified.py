@@ -160,17 +160,33 @@ def run(row, ref, scorer) -> dict | None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--model", choices=["mpnn", "esmif"], default="mpnn")
+    ap.add_argument("--sets", default="primary_homomer",
+                    help="comma-separated study_set values to include")
+    ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
+    wanted = [s.strip() for s in args.sets.split(",")]
     sets = pd.read_csv(SETS)
-    prim = sets[sets.study_set == "primary_homomer"]
+    prim = sets[sets.study_set.isin(wanted)]
     if args.limit:
         prim = prim.head(args.limit)
     ref = reference_table()
+    print(f"sets={wanted}  assays={len(prim)}  model={args.model}")
 
-    from asmctx.scoring import ProteinMPNNScorer
-    scorer = ProteinMPNNScorer(MPNN_REPO, "v_48_020",
-                               mode="unconditional", device="cpu")
+    global OUT
+    if args.out:
+        OUT = Path(args.out)
+    elif args.model == "esmif":
+        OUT = OUT.with_name("benchmark_stratified_esmif.json")
+
+    if args.model == "esmif":
+        from asmctx.scoring import ESMIF1Scorer
+        scorer = ESMIF1Scorer(device="cpu")
+    else:
+        from asmctx.scoring import ProteinMPNNScorer
+        scorer = ProteinMPNNScorer(MPNN_REPO, "v_48_020",
+                                   mode="unconditional", device="cpu")
 
     rows = []
     for i, (_, r) in enumerate(prim.iterrows(), 1):
