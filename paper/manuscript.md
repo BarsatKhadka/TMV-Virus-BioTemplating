@@ -566,6 +566,48 @@ cannot enter this arm. One complex (`3mzg`) returned Δρ of exactly zero; it ha
 a contacting partner chain, so this is a real null rather than a no-contact
 artifact, and it is retained.
 
+### 3.11 The effect does not depend on the checkpoint
+
+Every ProteinMPNN result above uses the `v_48_020` weights. Re-running the whole
+SKEMPI arm under three further checkpoints - two differing in training noise
+(0.02 A and 0.30 A backbone perturbation) and one trained with membrane proteins
+excluded - separates properties of the structures from properties of a
+particular weight set.
+
+| checkpoint | interface Δρ | 95 % CI | non-interface |
+|---|---|---|---|
+| v_48_002 (0.02 A) | +0.2034 | [+0.1319, +0.2757] | +0.0041 flat |
+| v_48_020 (default) | +0.1834 | [+0.1151, +0.2527] | +0.0347 resolved |
+| v_48_030 (0.30 A) | +0.1729 | [+0.1003, +0.2441] | −0.0112 flat |
+| soluble (0.20 A) | +0.1863 | [+0.1147, +0.2607] | +0.0100 flat |
+
+**The interface effect is checkpoint-independent**: all four resolve, the spread
+of means is 0.0305, and every interval overlaps every other. **The non-interface
+signal is not**: it resolves under the default checkpoint alone and is flat under
+the other three. Prediction 8c (§3.10) stands as falsified, since its criterion
+named the default checkpoint, but the falsifying signal is a property of one
+weight set rather than of binding data.
+
+**Per-complex disagreement is architectural, not noise.** Across the six
+checkpoint pairs, per-complex agreement on interface Δρ ranges ρ = +0.690 to
++0.770 (median +0.743). ProteinMPNN against ESM-IF1 gives ρ = +0.393 (§3.2c).
+Every within-architecture pair exceeds the cross-architecture figure and the
+within-architecture minimum sits far above it, so training data and noise level
+account for only a small part of the disagreement. The paper's caveat that the
+result is distributional rather than per-protein is therefore specifically a
+statement about architecture.
+
+One relationship emerged that was not predicted in advance: interface Δρ is
+monotone in training noise (0.02 A → +0.2034, 0.20 A → +0.1834, 0.30 A →
++0.1729). A checkpoint trained to tolerate larger coordinate perturbation is less
+sensitive to the geometric detail assembly context supplies. On three points this
+is suggestive only, and it is reported as such - but the direction is what a
+geometry-dependent mechanism requires and the reverse of what a
+dataset-composition artifact would give.
+
+These are four weight sets of one architecture, sharing the capped 48-neighbour
+graph; none of this makes the effect architecture-independent.
+
 ### 4.1 What this means for practice
 
 Assembly context is not a free improvement. It helps interface residues
