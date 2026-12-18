@@ -243,3 +243,59 @@ rather than |offset| <= 1, and the paper's definition in §3.9 needs amending.
 **Measurement is identical to §3.8**: `scripts/sequence_leak.py`, k = 1,
 3 decoding orders, 2 scramble seeds, same guard. No parameter is tuned for
 these systems.
+
+---
+
+# Prediction 8 (SKEMPI 2.0 arm; frozen before any scoring code exists)
+
+The proposal specified SKEMPI 2.0 as a second arm and it was never built. It is
+the independent test the ProteinGym arm cannot supply: a different data source,
+a different endpoint (binding ΔΔG rather than fitness), and a different
+selection of proteins.
+
+**Survey, metadata only** (`scripts/_skempi_survey.py`, no scoring):
+4956 single mutations with usable Kd pairs across 319 complexes; 60 complexes
+carry >= 20 and 41 carry >= 30. SKEMPI's own Levy labels give COR 43.5 %,
+RIM 22.6 %, SUP 13.7 % (interface = 79.8 %) against SUR 12.7 % and INT 7.6 %
+(non-interface = 20.3 %), so the interface contrast is testable. ΔΔG has
+mean +1.00 kcal/mol, sd 1.73, and is destabilising in 75.2 % of cases.
+
+**Sign convention.** ΔΔG > 0 is destabilising. Model log-likelihood is higher
+for more favourable residues. We therefore report ρ against **−ΔΔG**, so a
+positive ρ means the model ranks mutations correctly, matching the ProteinGym
+arm where higher fitness is better. Δρ = ρ(complex) − ρ(monomer).
+
+## The predictions
+
+**8a.** Interface Δρ (COR ∪ SUP ∪ RIM) is positive with a cluster-bootstrap
+95 % CI excluding zero. *Falsified if the CI includes zero or the mean is
+negative.*
+
+**8b (the risky one).** Interface Δρ on SKEMPI **exceeds +0.10**, more than
+three times the ProteinGym fitness estimate of +0.0299. Reasoning: binding
+affinity is a property of the complex and cannot be read from the monomer at
+all, whereas organismal fitness is dominated by folding stability, which the
+monomer already carries. If assembly context matters anywhere, it should matter
+most where the measured quantity *is* the interaction. *Falsified if interface
+Δρ <= +0.10.*
+
+**8c.** Non-interface Δρ (SUR ∪ INT) is flat, with a CI containing zero, as in
+the ProteinGym arm. *Falsified if its CI excludes zero in either direction.*
+
+## Stated consequences, in advance
+
+- 8a and 8c holding would mean the paper's central claim - a position-specific
+  interface effect, flat elsewhere - replicates on an independent dataset with a
+  different endpoint. That is the strongest available answer to the objection
+  that the effect is an artifact of ProteinGym or of fitness assays.
+- 8b failing while 8a holds would mean the effect is real but **not** amplified
+  by a binding endpoint, which would contradict the mechanistic account in
+  §4.1 and should be reported as such.
+- 8a failing would be the most serious outcome in this project: it would mean
+  the ProteinGym interface result does not generalise, and §3.2 would need to be
+  reframed as dataset-specific.
+
+**Analysis is fixed now**: ProteinMPNN `unconditional_probs` (no sequence leak),
+additive multi-mutant handling not needed since only single mutations are used,
+cluster bootstrap by complex (not by mutation), 20000 resamples, seed 0. Minimum
+20 usable mutations per complex. No filter will be changed after scoring begins.
