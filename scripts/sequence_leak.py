@@ -107,6 +107,13 @@ SYSTEMS = [
     ("3bdn", "homomer"),
     ("9euu", "homomer"),
     ("8cg3", "homomer"),
+    # Prediction 7 (notes/preregistration.md, frozen at commit 442eb6a before
+    # this line existed): four high-register systems from the coordinate-only
+    # screen, chosen by in_register alone with no knowledge of their leak.
+    ("8kf4", "homomer"),
+    ("5app", "homomer"),
+    ("3a5t", "homomer"),
+    ("6x8o", "homomer"),
 ]
 
 
