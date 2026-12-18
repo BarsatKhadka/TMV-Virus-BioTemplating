@@ -44,7 +44,10 @@ PDB = "6sae"
 IFACE = {"support", "core", "rim"}
 # Residues that ligate Pd(II) in peptide and protein templates. His and Cys
 # dominate; Asp/Glu and Met are weaker but documented ligands.
-PD_LIGANDS = set("HCDEM")
+# Asp, Cys, Thr and Glu: the residues the Pd-deposition literature names
+# (Basnayake Pussepitiyalage et al., ACS Omega, doi 10.1021/acsomega.4c01391).
+# An earlier version used H/C/D/E/M, which was looser than the source supports.
+PD_LIGANDS = set("DCTE")
 AA20 = ALPHABET[:20]
 
 

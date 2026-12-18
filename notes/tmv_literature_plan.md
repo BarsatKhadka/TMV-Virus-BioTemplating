@@ -49,3 +49,27 @@ S3C, T103C, T158K are scored and reported descriptively, with no criterion.
 H/C/D/E/M. The Pd paper names Asp, Cys, Thr and Glu. The set is changed to D/C/T/E
 and the candidate count recomputed; this is a post hoc change made because a source
 corrected the criterion, and is reported as such.
+
+## Result (appended after the run)
+
+**The frozen criterion is falsified.** s(assembly) − s(subunit) is positive for 2 of
+4 Caspar-cluster substitutions in ProteinMPNN and 1 of 4 in MIF; three or more of
+four failed in MIF, which is the stated falsification condition. Wild-type residues
+at E50 and D77 matched the structure, so this is not a numbering offset.
+
+| | E50Q | E50R | D77R | D77N |
+|---|---|---|---|---|
+| ProteinMPNN diff | +0.504 | +2.305 | −0.527 | −0.458 |
+| MIF diff | −0.703 | +0.652 | −1.611 | −1.385 |
+
+S3C and T103C are descriptive and show no consistent direction. T158K could not be
+scored: the modelled chain ends at residue 153.
+
+Reading it: the assumed mechanism (only the assembled context contains the partner
+of the repelling carboxylate pair) is not supported by either model, and a likelihood
+difference is not a stability prediction in any case. n = 4 and no disruptive mutant
+in the sources, so this neither supports nor undermines the disruption predictor the
+group's slides describe; it simply fails to reproduce the published direction.
+
+Correction from the literature: the Pd-ligand set was H/C/D/E/M and is now D/C/T/E,
+as named in the ACS Omega paper. Candidate count 32 → 35.

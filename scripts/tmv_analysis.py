@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import mannwhitneyu, spearmanr
 
+LIG = set("DCTE")  # see tmv_application.PD_LIGANDS
 out = {}
 rows = {m: json.loads(Path(f"results/tmv_{m}.json").read_text())
         for m in ("mpnn", "mif") if Path(f"results/tmv_{m}.json").exists()}
@@ -39,7 +40,8 @@ if len(rows) == 2:
     cand = [i for i in ids
             if not a[i]["representations_agree_on_best"]
             and not b[i]["representations_agree_on_best"]
-            and (a[i]["pd_relevant_any_best"] or b[i]["pd_relevant_any_best"])]
+            and any(r[k] in LIG for r in (a[i], b[i])
+                    for k in ("best_subunit", "best_pair", "best_neighbourhood"))]
     out["candidates_both_models"] = cand
     print(f"\npositions flagged by BOTH architectures and Pd-ligand relevant: "
           f"{len(cand)}")

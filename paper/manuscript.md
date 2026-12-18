@@ -721,7 +721,7 @@ grounds for preferring either.
 
 §3.14 runs this procedure on `6sae`: 42–47 % of positions change their preferred
 residue across representations, concentrated at the 63 % of the chain that is
-interface, and 32 of them are flagged by both architectures and could ligate
+interface, and 35 of them are flagged by both architectures and could ligate
 palladium. That is a list of positions for experimental attention, not a
 prediction of which variants work.
 
@@ -758,7 +758,8 @@ not a detail for this system.
   the trained value is off-distribution.
 - **The TMV application is one structure** (§3.14). Its positions are spatially
   correlated, the candidate flags have no experimental or literature support, and the
-  TMV literature check is unbuilt.
+  the one literature check run contains no disruptive mutants and was falsified
+  (§3.14).
 - Spearman against fitness conflates stability and function.
 - Three assays excluded on mapping quality, including α-synuclein (0.43
   mappable) — costly, as it is one of few large assemblies.
@@ -853,13 +854,47 @@ either model. Because non-interface positions barely change at all (above), this
 last observation is largely a consequence of (i), so we record it as a
 consistency check rather than a finding.
 
-**Candidate flags.** 32 positions have disagreeing representations in *both*
-architectures and a palladium-ligating residue (His, Cys, Asp, Glu, Met) among
-the preferred ones (`results/tmv_analysis.json`). These are positions where the
-choice of representation changes the prediction, which is the flag §4.2
-prescribes. They are **not** validated variants: no experimental or literature
-measurement supports any of them, the ligand set is a loose criterion that
-admits Asp and Glu, and the TMV literature check remains unbuilt.
+**Candidate flags.** 35 positions have disagreeing representations in *both*
+architectures and a palladium-ligating residue (Asp, Cys, Thr or Glu) among the
+preferred ones (`results/tmv_analysis.json`). The ligand set comes from the Pd
+deposition literature (Basnayake Pussepitiyalage et al., *ACS Omega*), which names
+those four side chains; an earlier draft used His, Cys, Asp, Glu and Met, which
+the source does not support, and the count changed from 32 to 35 when it was
+corrected. These are positions where the choice of representation changes the
+prediction, which is the flag §4.2 prescribes. They are **not** validated variants:
+no measurement supports any of them.
+
+**Literature check, frozen before scoring** (`notes/tmv_literature_plan.md`).
+Two supplied papers report TMV coat-protein mutants: a review of TMV engineering
+(Lee et al.) and the Pd-deposition paper above. The Caspar-carboxylate substitutions
+E50Q, E50R, D77R and E50Q/D77N are reported to rescue or enhance assembly and
+restore pH resistance; S3C, T103C and T158K are reported to improve metal
+nucleation. **Every reported substitution is assembly-retaining or
+assembly-enhancing: the sources contain no disruptive mutant, so this set cannot
+validate a predictor of disruption**, and with four testable substitutions a
+sign test cannot reach p < 0.05. The prediction, registered first, was that
+assembly context makes each stabilising substitution look *more* favourable than the
+isolated subunit does (s = log p(mutant) − log p(wild type)), on the reasoning
+that only the assembled context contains the partner of the repelling carboxylate
+pair.
+
+| substitution | ProteinMPNN: subunit | assembly | diff | MIF: subunit | assembly | diff |
+|---|---|---|---|---|---|---|
+| E50Q | -0.445 | +0.059 | +0.504 | -0.475 | -1.179 | -0.703 |
+| E50R | -0.704 | +1.601 | +2.305 | -0.697 | -0.045 | +0.652 |
+| D77R | +1.543 | +1.016 | -0.527 | +1.415 | -0.196 | -1.611 |
+| D77N | +0.072 | -0.386 | -0.458 | +0.943 | -0.441 | -1.385 |
+
+The difference is positive for 2 of 4 substitutions in ProteinMPNN and 1 of 4 in
+MIF. **The registered prediction is falsified**: three or more of four fail in MIF.
+The wild-type residues at positions 50 and 77 matched the structure, so this is not
+a numbering artefact. These models' likelihood differences do not reproduce the
+published direction for charge-neutralising or charge-reversing substitutions at the
+Caspar carboxylate cluster, and the assumed mechanism is not supported by them. A
+likelihood difference is also not a stability prediction, which is a further reason
+not to read this as evidence about the substitutions themselves. S3C and T103C
+(descriptive) give no consistent direction; T158K lies outside the modelled chain,
+which ends at residue 153.
 
 ### 3.15 Varying the neighbour budget inside one checkpoint
 
@@ -984,9 +1019,11 @@ Remaining:
    (SaProt, ProstT5) would test whether it survives a different representation of
    the same geometry. MIF has not been run on the fitness arm.
 
-4. **TMV literature validation set** — published coat-protein mutants with measured
-   assembly or infectivity phenotypes. The 32 candidate positions in §3.14 have no
-   experimental support until this exists.
+4. **A TMV validation set that includes disruptive mutants.** The two supplied
+   papers report only assembly-retaining or enhancing substitutions, so the check in
+   §3.14 cannot test the question the group's aim turns on, which is predicting
+   mutations that break the rod. The 35 candidate positions have no experimental
+   support.
 
 5. **Separating eviction from truncation** (§3.15): holding the amount of context
    fixed while changing its composition, which the neighbour-budget sweep does not
