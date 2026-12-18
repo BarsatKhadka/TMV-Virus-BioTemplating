@@ -73,27 +73,28 @@ def run(row, ref, scorer) -> dict | None:
     dms_id, pdb = row.DMS_id, row.pdb_id
     meta = ref[ref.DMS_id == dms_id]
     if meta.empty:
-        return None
+        return {"_skip": "not in ProteinGym reference table (assay data absent)"}
     meta = meta.iloc[0]
 
     try:
         path = fetch(pdb, "data/structures", fmt="cif")
         asm = load_assembly(path)
-    except Exception:
-        return None
+    except Exception as e:
+        return {"_skip": f"structure fetch/parse failed: {type(e).__name__}"}
 
     target, n_nb = pick_target(asm)
     if target is None or n_nb < 1:
-        return None
+        return {"_skip": "no contacting neighbour chain"}
     chain = asm.chain(target)
 
     try:
         variants, rep = map_assay_to_chain(dms_id, meta.target_seq, chain)
-    except Exception:
-        return None
+    except Exception as e:
+        return {"_skip": f"assay->chain mapping failed: {type(e).__name__}"}
     frac = rep.n_variants_mapped / max(rep.n_variants_total, 1)
     if rep.identity < MIN_IDENTITY or frac < MIN_FRACTION or len(variants) < 50:
-        return None
+        return {"_skip": f"curation: identity={rep.identity:.3f} "
+                          f"frac={frac:.3f} n={len(variants)}"}
 
     sub = subunit(asm, target)
     ctx = neighbourhood(asm, target, n_nb)
@@ -218,7 +219,9 @@ def main() -> None:
             print(f"  [{i}/{len(prim)}] {r.DMS_id[:40]:40s} cached", flush=True)
             continue
         out = run(r, ref, scorer)
-        if out:
+        # A skip now carries its reason as {"_skip": ...}, which is truthy, so
+        # the success branch must test for a real result rather than for truth.
+        if out and "_skip" not in out:
             rows.append(out)
             OUT.parent.mkdir(parents=True, exist_ok=True)
             OUT.write_text(json.dumps(rows, indent=2, default=str))
@@ -229,7 +232,8 @@ def main() -> None:
                       out["drho_interface"], out["drho_noninterface"]),
                   flush=True)
         else:
-            print(f"  [{i}/{len(prim)}] skipped", flush=True)
+            why = out.get("_skip", "unknown") if isinstance(out, dict) else "unknown"
+            print(f"  [{i}/{len(prim)}] {r.DMS_id[:34]:34s} SKIP: {why}", flush=True)
 
     if not rows:
         print("nothing scored")
