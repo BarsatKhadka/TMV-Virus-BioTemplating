@@ -1,30 +1,34 @@
 """Cross-check every statistic in the manuscript against the committed results.
 
-The manuscript is written by hand from script output, so a transcription slip
-is silent and survives every test in the repo. This extracts signed four-decimal
-figures from the prose and asks whether each appears in some results JSON,
-within a tolerance that allows for rounding.
+The manuscript is written by hand from script output, so a transcription slip is
+silent and survives every test in the repo. This extracts signed decimals from
+the prose and asks whether each appears in some results JSON.
 
-It cannot prove a number is in the right sentence -- only that it exists
-somewhere in the measured record. A figure it cannot find is either a
-transcription error or a value computed in an analysis script whose output was
-never saved, and both are worth knowing before submission.
+Tolerance follows the precision QUOTED: a figure written to three decimals is
+matched to 5e-4, one written to four decimals to 5e-5. An earlier version used
+5e-5 throughout and reported 38 unmatched numbers, most of which were
+three-decimal correlations that do match at their own precision -- a false alarm
+created by the checker, not by the manuscript.
+
+It cannot prove a number sits in the right sentence, only that it exists in the
+measured record. Anything it cannot find is a transcription error, or a value
+computed in a script whose output was never saved; both are worth knowing.
 """
 import json, re, sys
 from pathlib import Path
 
-TOL = 5e-5
 man = Path("paper/manuscript.md").read_text(encoding="utf-8")
 
-# every signed 3-or-4 decimal number in the prose
-found = set()
-for m in re.finditer(r"[+−-]\s?0\.\d{3,4}", man):
+quoted = {}
+for m in re.finditer(r"[+−-]\s?0\.(\d{3,4})", m_str := man):
     t = m.group(0).replace("−", "-").replace(" ", "")
+    dp = len(m.group(1))
     try:
-        found.add(round(float(t), 4))
+        v = float(t)
     except ValueError:
-        pass
-print(f"{len(found)} distinct signed decimals in the manuscript")
+        continue
+    quoted.setdefault(round(v, dp), max(quoted.get(round(v, dp), 0), dp))
+print(f"{len(quoted)} distinct signed decimals in the manuscript")
 
 pool = []
 def harvest(o):
@@ -34,11 +38,8 @@ def harvest(o):
     elif isinstance(o, list):
         for v in o:
             harvest(v)
-    elif isinstance(o, (int, float)):
-        try:
-            pool.append(float(o))
-        except Exception:
-            pass
+    elif isinstance(o, (int, float)) and not isinstance(o, bool):
+        pool.append(float(o))
 
 files = sorted(Path("results").glob("*.json"))
 for f in files:
@@ -46,23 +47,26 @@ for f in files:
         harvest(json.loads(f.read_text()))
     except Exception:
         continue
+pool = [p for p in pool if abs(p) < 1e6]
 print(f"{len(pool)} numeric values across {len(files)} results files")
 
-pool_r = {round(v, 4) for v in pool}
 missing = []
-for v in sorted(found):
-    if v in pool_r or -v in pool_r:
+for v, dp in sorted(quoted.items()):
+    tol = 5 * 10 ** (-(dp + 1))
+    if any(abs(v - p) <= tol or abs(-v - p) <= tol for p in pool):
         continue
-    if any(abs(v - p) < TOL or abs(-v - p) < TOL for p in pool):
-        continue
-    missing.append(v)
+    missing.append((v, dp))
 
-print(f"\n{len(found) - len(missing)}/{len(found)} trace to a results file")
+ok = len(quoted) - len(missing)
+print(f"\n{ok}/{len(quoted)} trace to a results file "
+      f"({ok/len(quoted):.0%}), matched at the precision quoted")
 if missing:
-    print("\nnot found in any results JSON (check these by hand):")
-    for v in missing:
-        ctx = []
-        for m in re.finditer(re.escape(f"{v:+.4f}".replace("+", "")), man):
-            s = max(0, m.start() - 60)
-            ctx.append(" ".join(man[s:m.end() + 20].split())[-80:])
-        print(f"  {v:+.4f}  {ctx[0] if ctx else '(context not located)'}")
+    print("\nunmatched -- inspect each:")
+    for v, dp in missing:
+        pat = f"{v:+.{dp}f}".replace("+", "[+]?").replace("-", "[-−]")
+        ctx = ""
+        for mm in re.finditer(pat, man):
+            s = max(0, mm.start() - 70)
+            ctx = " ".join(man[s:mm.end() + 25].split())
+            break
+        print(f"  {v:+.{dp}f} ({dp}dp)  ...{ctx[-85:]}")
