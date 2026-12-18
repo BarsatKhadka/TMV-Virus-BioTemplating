@@ -656,7 +656,7 @@ predicts, since a smaller budget means foreign residues evict more of a
 residue's own chain. We report it as *consistent with* the mechanism and not as
 evidence for it: budget is confounded with training data, encoder design and
 chain handling, three points cannot separate them, and testing k properly
-requires varying it within one architecture, which fixed `num_edges` prevents.
+requires varying it within one architecture, which §3.15 does.
 
 Per-complex agreement remains low on the third model — ρ = +0.362 to +0.413
 across the three pairs, against +0.690 to +0.770 within one architecture
@@ -742,7 +742,15 @@ not a detail for this system.
   look. All three read backbone coordinates, so none tests whether a
   sequence-only or structure-token model behaves differently.
 - Additive multi-mutant approximation, applied identically across contexts.
-- Author-assigned biological assemblies, unverified against ProtCAD.
+- **Assembly assignment.** ProtCAD is unreachable. Provenance in the mmCIF shows 42 of 78
+  structures corroborated by PISA and 31 author-only (§3.16); the effect holds in the
+  corroborated subset, but 31 structures remain unverified by any independent method.
+- **The neighbour-budget result does not isolate displacement** (§3.15): the sweep
+  is confirmed but truncating the graph removes all neighbour information, and k below
+  the trained value is off-distribution.
+- **The TMV application is one structure** (§3.14). Its positions are spatially
+  correlated, the candidate flags have no experimental or literature support, and the
+  TMV literature check is unbuilt.
 - Spearman against fitness conflates stability and function.
 - Three assays excluded on mapping quality, including α-synuclein (0.43
   mappable) — costly, as it is one of few large assemblies.
@@ -751,10 +759,10 @@ not a detail for this system.
 
 ### 3.13 Multiplicity, and why replication rather than correction is the answer
 
-This study reports **48 interval estimates**, of which **22 exclude zero**.
-Under a global null at 95 % coverage, about **2.4** would be expected to do so
+This study reports **59 interval estimates**, of which **31 exclude zero**.
+Under a global null at 95 % coverage, about **3.0** would be expected to do so
 by chance. The body of findings is therefore not explicable as a multiplicity
-artifact; 22 is an order of magnitude beyond the null expectation.
+artifact; 31 is an order of magnitude beyond the null expectation.
 
 That argument covers the whole, not each part, and three qualifications follow.
 
@@ -762,8 +770,8 @@ That argument covers the whole, not each part, and three qualifications follow.
 assays and complexes, architectures score the same structures, and checkpoints
 differ only in training noise. A Bonferroni-style correction assumes an
 independence that does not hold here and would be badly conservative; equally,
-the 2.4 figure above is a crude benchmark rather than a calibrated expectation.
-We report it because an uncorrected count of 22 significant intervals invites
+the 3.0 figure above is a crude benchmark rather than a calibrated expectation.
+We report it because an uncorrected count of 31 significant intervals invites
 the question, and the honest answer is a comparison of magnitudes rather than a
 correction we cannot justify.
 
@@ -844,6 +852,63 @@ choice of representation changes the prediction, which is the flag §4.2
 prescribes. They are **not** validated variants: no experimental or literature
 measurement supports any of them, the ligand set is a loose criterion that
 admits Asp and Glu, and the TMV literature check remains unbuilt.
+
+### 3.15 Varying the neighbour budget inside one checkpoint
+
+§3.12 found that interface Δρ ordered by neighbour budget across three
+architectures, and could not separate budget from everything else that differs
+between them. An earlier draft of that section said the question could not be
+tested within one architecture because `num_edges` is fixed. **That was wrong**:
+in ProteinMPNN k is only the size of the nearest-neighbour cut and no learned
+weight depends on it, so one checkpoint (`v_48_020`, unconditional) can be run at
+several k. The prediction was frozen before running (`notes/k_sweep_plan.md`):
+interface Δρ at k = 16 below k = 48, with the paired interval excluding zero.
+
+| k | interface Δρ (SKEMPI, 44 clusters) |
+|---|---|
+| 16 | +0.0848 [+0.0085, +0.1599] |
+| 24 | +0.1010 [+0.0185, +0.1856] |
+| 32 | +0.1497 [+0.0693, +0.2302] |
+| 48 | +0.1834 [+0.1151, +0.2527] |
+
+The estimate rises monotonically with k. The paired difference k = 48 minus
+k = 16 is +0.0986 [+0.0280, +0.1701], higher at 48 in 28 of 44 complexes, so the
+**frozen prediction is confirmed**. The k = 48 row reproduces the headline
+estimate to four decimals, which also checks the override.
+
+Three qualifications. (i) k below 48 is off-distribution: the weights were
+trained at 48, so absolute accuracy at small k is not interpreted, only the
+difference between contexts at the same k. (ii) **The result does not isolate
+displacement.** A smaller k removes neighbour information of every kind, so a
+monotone rise is what a plain truncation of context would also produce; telling
+eviction of own-chain neighbours apart from simply seeing less requires holding
+the amount of context fixed while changing its composition, which this sweep does
+not do. (iii) The 24-versus-48 difference also excludes zero, but 32-versus-48
+(+0.0337 [−0.0107, +0.0723]) does not, so the data place the benefit of the
+last 16 neighbours at somewhere between nothing and a modest amount.
+
+### 3.16 Dependence on how the assembly was assigned
+
+The study uses deposited biological assemblies. ProtCAD, which we had planned to
+use as a cross-check, is unreachable (HTTP 521). Each mmCIF records, however, how
+every assembly was assigned, and `author_and_software_defined_assembly` means an
+independent software prediction (PISA) agrees with the authors. Of the 78
+analysed structures, **42 are corroborated in this sense, 31 are author-defined
+only and 5 software-defined only**.
+
+| interface Δρ, ProteinMPNN | corroborated | other |
+|---|---|---|
+| ProteinGym | +0.0526 [+0.0246, +0.0859], 17 clusters | +0.0018 [−0.0324, +0.0420], 15 clusters |
+| SKEMPI | +0.2228 [+0.1222, +0.3251], 24 clusters | +0.1362 [+0.0508, +0.2280], 20 clusters |
+
+On both datasets the corroborated subset gives the larger estimate, and on
+ProteinGym the remainder is indistinguishable from zero. The effect is therefore
+**not carried by assemblies that nobody checked**. The intervals overlap, so the
+difference between subsets is not itself established, the split is exploratory,
+and it may be confounded: corroborated assemblies could simply be better-behaved
+oligomers. It is consistent with mis-assigned assemblies attenuating the headline
+numbers, and it does not show that. It also means 31 author-only structures
+remain unverified by any independent method available to us.
 
 ## 5. Data and code
 

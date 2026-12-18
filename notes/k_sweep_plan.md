@@ -30,3 +30,14 @@ benefit from context.
   cross-architecture ordering a mechanistic result, because that ordering
   remains confounded.
 - Result is reported whatever it shows.
+
+## Result (appended after the run)
+
+Prediction **confirmed**: k=48 minus k=16 = +0.0986 [+0.0280, +0.1701], higher at
+48 in 28/44 complexes. Interface Δρ by k: +0.0848, +0.1010, +0.1497, +0.1834.
+The k=48 run reproduces the headline +0.1834 to four decimals.
+
+It does not isolate displacement: truncating the graph removes all neighbour
+information, so a monotone rise is also what simple loss of context predicts.
+Separating the two would need the amount of context held fixed while its
+composition changes.
