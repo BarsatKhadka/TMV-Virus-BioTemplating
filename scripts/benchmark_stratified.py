@@ -164,11 +164,22 @@ def main() -> None:
     ap.add_argument("--sets", default="primary_homomer",
                     help="comma-separated study_set values to include")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--manifest", default=None,
+                    help="CSV of DMS_id to restrict to; overrides --sets. "
+                         "Used for the frozen held-out confirmatory run so the "
+                         "analysed set cannot drift after the plan is fixed.")
     args = ap.parse_args()
 
     wanted = [s.strip() for s in args.sets.split(",")]
     sets = pd.read_csv(SETS)
-    prim = sets[sets.study_set.isin(wanted)]
+    if args.manifest:
+        keep = set(pd.read_csv(args.manifest).DMS_id)
+        prim = sets[sets.DMS_id.isin(keep)]
+        missing = keep - set(prim.DMS_id)
+        print(f"manifest={args.manifest}  requested={len(keep)}  "
+              f"found={len(prim)}" + (f"  MISSING={sorted(missing)}" if missing else ""))
+    else:
+        prim = sets[sets.study_set.isin(wanted)]
     if args.limit:
         prim = prim.head(args.limit)
     ref = reference_table()
