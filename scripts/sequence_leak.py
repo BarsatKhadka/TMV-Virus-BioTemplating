@@ -70,6 +70,11 @@ SCRAMBLE_SEEDS = (1, 2)
 
 # (pdb, kind). Homomers carry the positional correspondence; heteromers are the
 # control where neighbour sequence cannot encode the answer by symmetry.
+# The first six are the original set. The rest were drawn from the curated
+# study sets (scripts/_pick_leak_systems.py) with 60 <= L <= 250 and at least
+# one contacting neighbour, to lift the exact permutation test off its floor:
+# at 3 versus 3 the smallest achievable one-sided p is 1/20 = 0.050, which the
+# first run hit exactly, so no stronger evidence was obtainable from it.
 SYSTEMS = [
     ("6sae", "homomer"),    # TMV coat protein, the target application
     ("9r5x", "homomer"),    # amidase D3 hexamer
@@ -78,6 +83,24 @@ SYSTEMS = [
     ("1brs", "heteromer"),  # barnase-barstar
     ("1ay7", "heteromer"),  # RNase Sa - barstar
     ("3hfm", "heteromer"),  # lysozyme - antibody Fv
+    ("5kua", "homomer"),
+    ("5v6z", "homomer"),
+    ("1gri", "homomer"),
+    ("8qa4", "homomer"),
+    ("7b67", "homomer"),
+    ("2g3o", "homomer"),
+    ("3bdn", "homomer"),
+    ("9euu", "homomer"),
+    ("8cg3", "homomer"),
+    ("8xsf", "heteromer"),
+    ("9mxd", "heteromer"),
+    ("5ibp", "heteromer"),
+    ("7o7f", "heteromer"),
+    ("5ceg", "heteromer"),
+    ("9fda", "heteromer"),
+    ("9r2q", "heteromer"),
+    ("7vvb", "heteromer"),
+    ("9pn5", "heteromer"),
 ]
 
 
@@ -135,9 +158,26 @@ def main() -> None:
     scorer = ProteinMPNNScorer(MPNN_REPO, "v_48_020",
                                mode="unconditional", device="cpu")
 
+    # Resume: each system costs minutes and the host reclaims long jobs, so
+    # completed systems are reloaded and skipped.
     rows = []
-    guard_done = False
+    guard = None
+    if OUT.exists():
+        try:
+            prev = json.loads(OUT.read_text())
+            rows = prev.get("rows", [])
+            guard = prev.get("guard")
+            if rows:
+                print(f"resuming: {len(rows)} systems already measured")
+        except Exception:
+            rows, guard = [], None
+    seen = {r["pdb"] for r in rows}
+
+    guard_done = guard is not None
     for pdb, kind in SYSTEMS:
+        if pdb in seen:
+            print(f"{pdb} ({kind}): cached")
+            continue
         try:
             asm = load_assembly(fetch(pdb, "data/structures", fmt="cif"))
         except Exception as e:
