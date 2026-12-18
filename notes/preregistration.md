@@ -201,3 +201,45 @@ assembly. Mean minimum heavy-atom distance is reported per assay so the reader
 can judge how severe the clashes are.
 
 Analysis plan is unchanged from the main pre-registration. Tested once.
+
+---
+
+# Prediction 7 (added after §3.9; frozen before measurement)
+
+`in_register` was found retrospectively on 24 systems, where it separated two
+catastrophic leakers from 22 others. A retrospective separator is a hypothesis.
+This freezes a prospective test.
+
+A coordinate-only screen of 98 assemblies (`results/register_screen.json`, no
+model inference) found six with `in_register` > 0.5. Two already have measured
+leaks (`8cg3` 0.989 -> +0.820; `9euu` 0.984 -> +0.779). **Four are unmeasured:**
+
+| pdb | in_register | dominant offset | chains | L |
+|-----|-------------|-----------------|--------|---|
+| 8kf4 | 1.000 | **0** | 6 | 34 |
+| 5app | 0.877 | **+1** | 3 | 127 |
+| 3a5t | 0.786 | **+1** | 2 | 93 |
+| 6x8o | 0.619 | **0** | 4 | 26 |
+
+## The predictions
+
+**7a (the main claim).** All four exceed +0.118, the largest leak observed
+among the 22 low-register systems. *Falsified if any of the four falls at or
+below +0.118.*
+
+**7b (the sharper claim).** Offset matters, not merely register fraction. The
+two offset-**0** systems (`8kf4`, `6x8o`) exceed the two offset-**+1** systems
+(`5app`, `3a5t`). The reasoning: copying residue *i* requires the neighbour's
+residue *i*, and an offset of +1 supplies residue *i*-1 instead. TMV itself sits
+at offset +1 with `in_register` = 0.119 and leaks only +0.078, so offset +1 may
+confer little advantage even when the register fraction is high. *Falsified if
+either offset-+1 system exceeds either offset-0 system.*
+
+7b is the riskier prediction and the one worth having. If 7a holds but 7b fails,
+`in_register` is the right diagnostic and my mechanistic story about offset is
+wrong. If both hold, the diagnostic should be defined on offset-0 fraction
+rather than |offset| <= 1, and the paper's definition in §3.9 needs amending.
+
+**Measurement is identical to §3.8**: `scripts/sequence_leak.py`, k = 1,
+3 decoding orders, 2 scramble seeds, same guard. No parameter is tuned for
+these systems.
