@@ -23,7 +23,29 @@ prediction of where context can change a score *at all*: a residue with
 n_foreign = 0 is seen identically in both contexts, so any score difference it
 shows is pipeline noise, not assembly context.
 
-That makes this module double as a noise floor estimator.
+TWO CHANNELS, NOT ONE
+---------------------
+An earlier version of this module claimed that a residue with n_foreign = 0
+receives a "provably identical" input in both contexts, and could therefore
+serve as a geometric noise floor. Measurement refuted that
+(`scripts/control_identical_input.py`, TMV 6SAE, ProteinMPNN v_48_020):
+
+    at k = 1, the 53 residues with n_foreign = 0 still moved by up to
+    0.584 nats, against a 4.685 nat maximum across all residues.
+
+The k-NN graph is only the *first hop*. ProteinMPNN runs three encoder layers
+of message passing, so a residue's effective receptive field is roughly three
+hops and foreign context reaches residues that never touch a foreign neighbour
+directly. Assembly context therefore arrives through two channels:
+
+    direct   -- foreign residues inside the residue's own k-NN (n_foreign)
+    indirect -- foreign influence relayed through its own-chain neighbours
+
+`n_foreign` measures the direct channel exactly. Residues with n_foreign = 0
+isolate the indirect channel, which is what `indirect_only_positions` returns.
+Neither is a noise floor. The noise floor is separately known to be exactly
+zero: `unconditional_probs` at backbone_noise = 0 is bitwise deterministic, so
+any score difference between contexts is signal.
 """
 
 from __future__ import annotations
@@ -127,18 +149,21 @@ def displacement(
     }
 
 
-def noise_floor_positions(
+def indirect_only_positions(
     subunit_ctx: ContextStructure,
     context_ctx: ContextStructure,
     k: int,
 ) -> np.ndarray:
-    """Target residue indices whose k-NN graph is untouched by the context.
+    """Target residues with no foreign residue in their own k-NN graph.
 
-    These residues receive a *provably identical* local input in both contexts.
-    Any score difference at these positions is pipeline noise or decoding-order
-    variance, never assembly context. Scoring them under both contexts gives a
-    free, per-system, per-model noise floor -- which is the number every
-    Delta-rho has to clear to mean anything.
+    These are NOT a noise floor -- see the module docstring; measurement showed
+    they still move by a sizeable fraction of the full effect. What they are is
+    the clean probe for the *indirect* channel: whatever assembly context does
+    to these residues, it did without a single foreign neighbour in their own
+    graph, so it arrived by multi-hop message passing.
+
+    Comparing their score shift against that of residues with n_foreign > 0
+    separates the two channels without needing any extra forward passes.
     """
     d = displacement(subunit_ctx, context_ctx, k)
     return np.flatnonzero(d["n_foreign"] == 0)

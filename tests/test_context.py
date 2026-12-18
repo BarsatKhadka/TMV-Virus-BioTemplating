@@ -118,10 +118,10 @@ class TestKnnDisplacement:
             totals.append(int(np.maximum(d["n_foreign"], 0).sum()))
         assert totals == sorted(totals), f"intrusion not monotone in k: {totals}"
 
-    def test_noise_floor_positions_see_nothing(self, ring_assembly):
+    def test_indirect_only_positions_see_nothing(self, ring_assembly):
         sub = ctxmod.subunit(ring_assembly, "A")
         asm = ctxmod.full_assembly(ring_assembly, "A")
-        idx = knn.noise_floor_positions(sub, asm, k=48)
+        idx = knn.indirect_only_positions(sub, asm, k=48)
         d = knn.displacement(sub, asm, k=48)
         assert (d["n_foreign"][idx] == 0).all()
 

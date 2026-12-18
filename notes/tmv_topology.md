@@ -69,3 +69,64 @@ rather than a marginal one.
 context, so the "zero-intrusion residues" trick for estimating pipeline noise
 is unavailable here. The noise floor must be imported from the benchmark
 systems or measured at k = 1, where 34.6 % of residues remain untouched.
+
+---
+
+# Control 1 results (ProteinMPNN v_48_020, TMV 6SAE)
+
+From `scripts/control_identical_input.py`. First end-to-end run with real weights.
+
+## A. The pipeline noise floor is exactly zero
+
+```
+identical = True    max|delta| = 0.000e+00
+```
+
+`unconditional_probs` at `backbone_noise = 0` has no sampled decoding order and
+is bitwise deterministic across repeat runs. **Any score difference between two
+contexts is signal, not noise.** No seed averaging is required and no variance
+threshold has to be cleared before a Δρ means something.
+
+This is a material simplification. It only holds for the unconditional protocol
+— the conditional (sequence-visible) arm decodes in a random order and *will*
+need order averaging with a seed set held identical across contexts.
+
+## B. Pipeline sanity
+
+Wild-type recovery **41.2 %** on a single TMV chain, inside the expected
+40–50 % band. Alphabet, residue indexing and coordinate handling are correct.
+
+## C. Context travels further than the k-NN graph
+
+A claim this project previously made — that residues with no foreign first-hop
+neighbour receive an identical input and so give a free geometric noise floor —
+is **false**, and was refuted by measurement:
+
+| k | chains | residues with n_foreign=0 | max abs Δ at those | max abs Δ overall | mean abs Δ |
+|---|--------|---------------------------|--------------------|-------------------|------------|
+| 1 | 2      | 53                        | **0.584**          | 4.685             | 0.205      |
+| 2 | 3      | 3                         | 0.207              | 4.674             | 0.378      |
+| 6 | 7      | 0                         | —                  | 4.675             | 0.447      |
+
+Residues with zero foreign neighbours still move by up to 0.584 nats, ~12 % of
+the maximum effect. ProteinMPNN's three encoder layers give a receptive field of
+roughly three hops, so foreign context reaches residues whose own k-NN graph is
+untouched.
+
+### This sharpens the mechanism rather than weakening it
+
+Assembly context arrives through **two separable channels**:
+
+- **direct** — foreign residues inside a residue's own k-NN, measured exactly by
+  `n_foreign`, and carrying the eviction cost (a foreign neighbour displaces an
+  own-chain one from the capped graph)
+- **indirect** — foreign influence relayed through own-chain neighbours, which
+  adds information *without* costing the residue any graph slots
+
+The two make opposite predictions about cost. The direct channel is zero-sum;
+the indirect channel is not. Residues with `n_foreign = 0` isolate the indirect
+channel at no extra compute, so the decomposition is free.
+
+Mean |Δ| rising with k (0.205 → 0.378 → 0.447) while max |Δ| stays flat (~4.68)
+says added subunits broaden the effect across residues rather than deepening it
+at the most-affected one.
