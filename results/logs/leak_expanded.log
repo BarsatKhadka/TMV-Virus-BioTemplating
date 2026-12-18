@@ -1,0 +1,47 @@
+resuming: 6 systems already measured
+6sae (homomer): cached
+9r5x (homomer): cached
+6ezm (homomer): cached
+1m4h: no contacting neighbour
+1brs (heteromer): cached
+1ay7 (heteromer): cached
+3hfm (heteromer): cached
+5kua (homomer   ) chains=2 L= 161  uncond=0.242  cond_true=0.286  cond_scram=0.273  LEAK=+0.012
+5v6z (homomer   ) chains=2 L= 201  uncond=0.423  cond_true=0.597  cond_scram=0.530  LEAK=+0.067
+1gri (homomer   ) chains=2 L= 211  uncond=0.422  cond_true=0.569  cond_scram=0.491  LEAK=+0.078
+resuming: 9 systems already measured
+6sae (homomer): cached
+9r5x (homomer): cached
+6ezm (homomer): cached
+1m4h: no contacting neighbour
+1brs (heteromer): cached
+1ay7 (heteromer): cached
+3hfm (heteromer): cached
+5kua (homomer): cached
+5v6z (homomer): cached
+1gri (homomer): cached
+8xsf (heteromer ) chains=2 L= 195  uncond=0.477  cond_true=0.513  cond_scram=0.508  LEAK=+0.005
+9mxd (heteromer ) chains=2 L= 143  uncond=0.524  cond_true=0.615  cond_scram=0.580  LEAK=+0.035
+5ibp (heteromer ) chains=2 L= 240  uncond=0.479  cond_true=0.637  cond_scram=0.544  LEAK=+0.094
+7o7f (heteromer ) chains=2 L= 219  uncond=0.315  cond_true=0.406  cond_scram=0.404  LEAK=+0.002
+5ceg (heteromer ) chains=2 L=  85  uncond=0.388  cond_true=0.400  cond_scram=0.300  LEAK=+0.100
+9fda (heteromer ) chains=2 L= 129  uncond=0.504  cond_true=0.574  cond_scram=0.554  LEAK=+0.019
+9r2q (heteromer ) chains=2 L= 102  uncond=0.363  cond_true=0.373  cond_scram=0.368  LEAK=+0.005
+7vvb (heteromer ) chains=2 L=  77  uncond=0.377  cond_true=0.468  cond_scram=0.442  LEAK=+0.026
+9pn5 (heteromer ) chains=2 L= 129  uncond=0.450  cond_true=0.550  cond_scram=0.516  LEAK=+0.035
+8qa4 (homomer   ) chains=2 L= 230  uncond=0.470  cond_true=0.535  cond_scram=0.493  LEAK=+0.041
+7b67 (homomer   ) chains=2 L= 154  uncond=0.591  cond_true=0.656  cond_scram=0.562  LEAK=+0.094
+2g3o (homomer   ) chains=2 L= 211  uncond=0.445  cond_true=0.573  cond_scram=0.524  LEAK=+0.050
+3bdn (homomer   ) chains=2 L= 234  uncond=0.321  cond_true=0.397  cond_scram=0.280  LEAK=+0.118
+9euu (homomer   ) chains=2 L=  61  uncond=0.344  cond_true=0.984  cond_scram=0.205  LEAK=+0.779
+8cg3 (homomer   ) chains=2 L=  89  uncond=0.382  cond_true=0.989  cond_scram=0.169  LEAK=+0.820
+
+=== leak by assembly kind ===
+  homomer    n=12  mean leak +0.1877  values ['+0.078', '+0.079', '+0.035', '+0.012', '+0.067', '+0.078', '+0.041', '+0.094', '+0.050', '+0.118', '+0.779', '+0.820']
+  heteromer  n=12  mean leak +0.0329  values ['+0.028', '+0.031', '+0.014', '+0.005', '+0.035', '+0.094', '+0.002', '+0.100', '+0.019', '+0.005', '+0.026', '+0.035']
+
+  homomer minus heteromer: +0.1549
+  (positive = homomers gain from neighbour sequence in a way heteromers do not,
+   i.e. copying across the symmetry)
+
+wrote results/sequence_leak.json

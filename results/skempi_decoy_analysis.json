@@ -1,0 +1,25 @@
+{
+  "n": 44,
+  "min_dist_mean": 3.1713645963520363,
+  "native_vs_subunit": {
+    "mean": 0.18341098185291588,
+    "ci_low": 0.11512903074391412,
+    "ci_high": 0.2527356749421012,
+    "n_clusters": 44,
+    "n_positive": 33
+  },
+  "decoy_vs_subunit": {
+    "mean": -0.007681564203328833,
+    "ci_low": -0.024368884675476,
+    "ci_high": 0.00790303366553068,
+    "n_clusters": 44,
+    "n_positive": 18
+  },
+  "native_minus_decoy": {
+    "mean": 0.19109254605624473,
+    "ci_low": 0.12471251801411239,
+    "ci_high": 0.2581637007896504,
+    "n_clusters": 44,
+    "n_positive": 37
+  }
+}

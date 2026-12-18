@@ -1,0 +1,93 @@
+sets=['primary_homomer', 'secondary_heteromer']  assays=70  model=esmif
+resuming: 36 assays already scored in results/benchmark_stratified_esmif.json
+  [1/70] A0A1I9GEU1_NEIME_Kennouche_2019          cached
+  [2/70] skipped
+  [3/70] A4_HUMAN_Seuma_2022                      cached
+  [4/70] skipped
+  [5/70] ADRB2_HUMAN_Jones_2020                   cached
+  [6/70] skipped
+  [7/70] AMIE_PSEAE_Wrenbeck_2017                 cached
+  [8/70] C6KNH7_9INFA_Lee_2018                    cached
+  [9/70] CALM1_HUMAN_Weile_2017                   cached
+  [10/70] CAPSD_AAV2S_Sinai_2021                   cached
+  [11/70] CASP3_HUMAN_Roychowdhury_2020            cached
+  [12/70] CASP7_HUMAN_Roychowdhury_2020            cached
+  [13/70] CBS_HUMAN_Sun_2020                       cached
+  [14/70] skipped
+  [15/70] DLG4_RAT_McLaughlin_2012                 cached
+  [16/70] skipped
+  [17/70] F7YBW8_MESOW_Aakre_2015                  cached
+  [18/70] F7YBW8_MESOW_Ding_2023                   cached
+  [19/70] skipped
+  [20/70] GRB2_HUMAN_Faure_2021                    cached
+  [21/70] HIS7_YEAST_Pokusaeva_2019                cached
+  [22/70] skipped
+  [23/70] skipped
+  [24/70] skipped
+  [25/70] skipped
+  [26/70] skipped
+  [27/70] KCNH2_HUMAN_Kozek_2020                   cached
+  [28/70] KCNJ2_MOUSE_Coyote-Maestas_2022_function cached
+  [29/70] KCNJ2_MOUSE_Coyote-Maestas_2022_surface  cached
+  [30/70] KKA2_KLEPN_Melnikov_2014                 cached
+  [31/70] LGK_LIPST_Klesmith_2015                  cached
+  [32/70] skipped
+  [33/70] MSH2_HUMAN_Jia_2020                      cached
+  [34/70] skipped
+  [35/70] NPC1_HUMAN_Erwood_2022_HEK293T           cached
+  [36/70] NPC1_HUMAN_Erwood_2022_RPE1              cached
+  [37/70] NUD15_HUMAN_Suiter_2020                  cached
+  [38/70] OTC_HUMAN_Lo_2023                        cached
+  [39/70] OXDA_RHOTO_Vanella_2023_activity         cached
+  [40/70] OXDA_RHOTO_Vanella_2023_expression       cached
+  [41/70] skipped
+  [42/70] skipped
+  [43/70] skipped
+  [44/70] skipped
+  [45/70] skipped
+  [46/70] skipped
+  [47/70] Q53Z42_HUMAN_McShan_2019_binding-TAPBPR  cached
+  [48/70] Q53Z42_HUMAN_McShan_2019_expression      cached
+  [49/70] Q6WV12_9MAXI_Somermeyer_2022             cached
+  [50/70] skipped
+  [51/70] Q837P5_ENTFA_Meier_2023                  cached
+  [52/70] skipped
+  [53/70] skipped
+  [54/70] skipped
+  [55/70] skipped
+  [56/70] skipped
+  [57/70] skipped
+  [58/70] RPC1_LAMBD_Li_2019_high-expression       cached
+  [59/70] RPC1_LAMBD_Li_2019_low-expression        cached
+  [60/70] SC6A4_HUMAN_Young_2021                   cached
+  [61/70] SERC_HUMAN_Xie_2023                      cached
+  [62/70] skipped
+  [63/70] SPIKE_SARS2_Starr_2020_binding           cached
+  [64/70] SPIKE_SARS2_Starr_2020_expression        iface=10.5%  d_glob=+0.0160 d_iface=+0.0031 d_non=+0.0161
+  [65/70] skipped
+  [66/70] skipped
+  [67/70] TADBP_HUMAN_Bolognesi_2019               iface=100.0%  d_glob=-0.0951 d_iface=-0.0951 d_non=+nan
+  [68/70] TPK1_HUMAN_Weile_2017                    iface=15.2%  d_glob=-0.0094 d_iface=-0.0411 d_non=-0.0002
+  [69/70] skipped
+  [70/70] UBC9_HUMAN_Weile_2017                    iface=11.4%  d_glob=-0.0052 d_iface=+0.0228 d_non=-0.0059
+
+=== 40 assays ===
+mean interface fraction: 33.5%
+
+global:  n=40 clusters=33
+  mean +0.0114  95% CI [-0.0089, +0.0401]  excludes zero: False
+  improved 21  worsened 19
+
+INTERFACE residues:  n=38 clusters=32
+  mean +0.0290  95% CI [-0.0024, +0.0634]  excludes zero: False
+  improved 19  worsened 19
+
+non-interface residues:  n=36 clusters=30
+  mean -0.0015  95% CI [-0.0084, +0.0049]  excludes zero: False
+  improved 13  worsened 23
+
+PAIRED interface minus non-interface, within assay: n=34
+  mean +0.0250  95% CI [-0.0012, +0.0511]  excludes zero: False
+  interface better in 16/34 assays
+
+wrote results/benchmark_stratified_esmif.json

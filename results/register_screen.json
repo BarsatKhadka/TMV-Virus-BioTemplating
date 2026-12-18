@@ -1,0 +1,786 @@
+[
+  {
+    "chain": "A",
+    "L": 364,
+    "in_register": 0.08333333333333333,
+    "dominant_offset": -61,
+    "pdb": "1c0p",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 409,
+    "in_register": 0.022727272727272728,
+    "dominant_offset": -49,
+    "pdb": "1dqa",
+    "n_chains": 4
+  },
+  {
+    "chain": "A",
+    "L": 303,
+    "in_register": 0.02702702702702703,
+    "dominant_offset": -211,
+    "pdb": "1dtd",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 211,
+    "in_register": 0.015384615384615385,
+    "dominant_offset": -155,
+    "pdb": "1gri",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 255,
+    "in_register": 0.0,
+    "dominant_offset": -135,
+    "pdb": "1nd4",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 321,
+    "in_register": 0.06521739130434782,
+    "dominant_offset": -196,
+    "pdb": "1oth",
+    "n_chains": 3
+  },
+  {
+    "chain": "L",
+    "L": 63,
+    "in_register": 0.18181818181818182,
+    "dominant_offset": -2,
+    "pdb": "1per",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 155,
+    "in_register": 0.037037037037037035,
+    "dominant_offset": -57,
+    "pdb": "1pin",
+    "n_chains": 2
+  },
+  {
+    "chain": "C",
+    "L": 159,
+    "in_register": 0.0,
+    "dominant_offset": -55,
+    "pdb": "1qd7",
+    "n_chains": 8
+  },
+  {
+    "chain": "F",
+    "L": 71,
+    "in_register": 0.21052631578947367,
+    "dominant_offset": 0,
+    "pdb": "1xxa",
+    "n_chains": 6
+  },
+  {
+    "chain": "A",
+    "L": 405,
+    "in_register": 0.08,
+    "dominant_offset": 16,
+    "pdb": "2cge",
+    "n_chains": 6
+  },
+  {
+    "chain": "B",
+    "L": 212,
+    "in_register": 0.10204081632653061,
+    "dominant_offset": -51,
+    "pdb": "2g3o",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 101,
+    "in_register": 0.0,
+    "dominant_offset": -70,
+    "pdb": "2ghj",
+    "n_chains": 2
+  },
+  {
+    "chain": "B",
+    "L": 157,
+    "in_register": 0.05263157894736842,
+    "dominant_offset": 7,
+    "pdb": "2grr",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 638,
+    "in_register": 0.0,
+    "dominant_offset": -519,
+    "pdb": "2win",
+    "n_chains": 8
+  },
+  {
+    "chain": "B",
+    "L": 718,
+    "in_register": 0.0924956369982548,
+    "dominant_offset": 4,
+    "pdb": "2xkx",
+    "n_chains": 2
+  },
+  {
+    "chain": "J",
+    "L": 309,
+    "in_register": 0.16666666666666666,
+    "dominant_offset": 145,
+    "pdb": "2xky",
+    "n_chains": 4
+  },
+  {
+    "chain": "A",
+    "L": 1193,
+    "in_register": 0.0,
+    "dominant_offset": -443,
+    "pdb": "37lu",
+    "n_chains": 2
+  },
+  {
+    "chain": "B",
+    "L": 93,
+    "in_register": 0.7857142857142857,
+    "dominant_offset": 1,
+    "pdb": "3a5t",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 43,
+    "in_register": 0.21739130434782608,
+    "dominant_offset": 0,
+    "pdb": "3b0f",
+    "n_chains": 2
+  },
+  {
+    "chain": "B",
+    "L": 234,
+    "in_register": 0.11904761904761904,
+    "dominant_offset": -1,
+    "pdb": "3bdn",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 365,
+    "in_register": 0.058823529411764705,
+    "dominant_offset": -241,
+    "pdb": "3dva",
+    "n_chains": 5
+  },
+  {
+    "chain": "A",
+    "L": 302,
+    "in_register": 0.0,
+    "dominant_offset": 47,
+    "pdb": "3dzy",
+    "n_chains": 2
+  },
+  {
+    "chain": "C",
+    "L": 39,
+    "in_register": 0.25,
+    "dominant_offset": 0,
+    "pdb": "3fyr",
+    "n_chains": 3
+  },
+  {
+    "chain": "A",
+    "L": 152,
+    "in_register": 0.0,
+    "dominant_offset": -54,
+    "pdb": "3l1z",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 145,
+    "in_register": 0.0,
+    "dominant_offset": -103,
+    "pdb": "3qrx",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 197,
+    "in_register": 0.07317073170731707,
+    "dominant_offset": -118,
+    "pdb": "3zrt",
+    "n_chains": 2
+  },
+  {
+    "chain": "O",
+    "L": 94,
+    "in_register": 0.0,
+    "dominant_offset": -63,
+    "pdb": "4c4k",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 163,
+    "in_register": 0.06060606060606061,
+    "dominant_offset": -15,
+    "pdb": "4jqu",
+    "n_chains": 2
+  },
+  {
+    "chain": "B",
+    "L": 80,
+    "in_register": 0.26666666666666666,
+    "dominant_offset": -4,
+    "pdb": "4jup",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 154,
+    "in_register": 0.0,
+    "dominant_offset": 23,
+    "pdb": "4lad",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 567,
+    "in_register": 0.0,
+    "dominant_offset": -220,
+    "pdb": "4lc9",
+    "n_chains": 2
+  },
+  {
+    "chain": "B",
+    "L": 220,
+    "in_register": 0.06382978723404255,
+    "dominant_offset": 2,
+    "pdb": "4llg",
+    "n_chains": 7
+  },
+  {
+    "chain": "H",
+    "L": 220,
+    "in_register": 0.09090909090909091,
+    "dominant_offset": -45,
+    "pdb": "4r4h",
+    "n_chains": 4
+  },
+  {
+    "chain": "A",
+    "L": 206,
+    "in_register": 0.03278688524590164,
+    "dominant_offset": -101,
+    "pdb": "4re1",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 436,
+    "in_register": 0.023255813953488372,
+    "dominant_offset": -2,
+    "pdb": "4zfv",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 127,
+    "in_register": 0.8765432098765432,
+    "dominant_offset": 1,
+    "pdb": "5app",
+    "n_chains": 3
+  },
+  {
+    "chain": "D",
+    "L": 101,
+    "in_register": 0.08333333333333333,
+    "dominant_offset": 62,
+    "pdb": "5ceg",
+    "n_chains": 8
+  },
+  {
+    "chain": "A",
+    "L": 110,
+    "in_register": 0.0,
+    "dominant_offset": 38,
+    "pdb": "5gpg",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 240,
+    "in_register": 0.03333333333333333,
+    "dominant_offset": 70,
+    "pdb": "5ibp",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 161,
+    "in_register": 0.0,
+    "dominant_offset": 24,
+    "pdb": "5kua",
+    "n_chains": 26
+  },
+  {
+    "chain": "A",
+    "L": 201,
+    "in_register": 0.0,
+    "dominant_offset": 63,
+    "pdb": "5v6z",
+    "n_chains": 2
+  },
+  {
+    "chain": "B",
+    "L": 543,
+    "in_register": 0.0,
+    "dominant_offset": 232,
+    "pdb": "5w1c",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 1320,
+    "in_register": 0.0,
+    "dominant_offset": -1235,
+    "pdb": "5xbl",
+    "n_chains": 2
+  },
+  {
+    "chain": "B",
+    "L": 510,
+    "in_register": 0.03614457831325301,
+    "dominant_offset": -323,
+    "pdb": "6e9d",
+    "n_chains": 60
+  },
+  {
+    "chain": "A",
+    "L": 212,
+    "in_register": 0.21052631578947367,
+    "dominant_offset": -1,
+    "pdb": "6ezm",
+    "n_chains": 24
+  },
+  {
+    "chain": "A",
+    "L": 1040,
+    "in_register": 0.0,
+    "dominant_offset": -744,
+    "pdb": "6r5k",
+    "n_chains": 6
+  },
+  {
+    "chain": "1",
+    "L": 110,
+    "in_register": 0.375,
+    "dominant_offset": 0,
+    "pdb": "6x7k",
+    "n_chains": 60
+  },
+  {
+    "chain": "A",
+    "L": 26,
+    "in_register": 0.6190476190476191,
+    "dominant_offset": 0,
+    "pdb": "6x8o",
+    "n_chains": 4
+  },
+  {
+    "chain": "B",
+    "L": 500,
+    "in_register": 0.05952380952380952,
+    "dominant_offset": -87,
+    "pdb": "6xog",
+    "n_chains": 3
+  },
+  {
+    "chain": "D",
+    "L": 72,
+    "in_register": 0.3333333333333333,
+    "dominant_offset": 0,
+    "pdb": "6zqu",
+    "n_chains": 360
+  },
+  {
+    "chain": "A",
+    "L": 173,
+    "in_register": 0.0,
+    "dominant_offset": -42,
+    "pdb": "6zrn",
+    "n_chains": 2
+  },
+  {
+    "chain": "B",
+    "L": 159,
+    "in_register": 0.038461538461538464,
+    "dominant_offset": -44,
+    "pdb": "7b67",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 84,
+    "in_register": 0.0425531914893617,
+    "dominant_offset": 20,
+    "pdb": "7bqf",
+    "n_chains": 2
+  },
+  {
+    "chain": "B",
+    "L": 204,
+    "in_register": 0.018867924528301886,
+    "dominant_offset": 156,
+    "pdb": "7jic",
+    "n_chains": 4
+  },
+  {
+    "chain": "C",
+    "L": 213,
+    "in_register": 0.029850746268656716,
+    "dominant_offset": -128,
+    "pdb": "7ldg",
+    "n_chains": 6
+  },
+  {
+    "chain": "B",
+    "L": 579,
+    "in_register": 0.058823529411764705,
+    "dominant_offset": -15,
+    "pdb": "7mn5",
+    "n_chains": 3
+  },
+  {
+    "chain": "D",
+    "L": 305,
+    "in_register": 0.041666666666666664,
+    "dominant_offset": -181,
+    "pdb": "7mo9",
+    "n_chains": 3
+  },
+  {
+    "chain": "G",
+    "L": 58,
+    "in_register": 0.11764705882352941,
+    "dominant_offset": -2,
+    "pdb": "7o7f",
+    "n_chains": 7
+  },
+  {
+    "chain": "C",
+    "L": 108,
+    "in_register": 0.2,
+    "dominant_offset": 238,
+    "pdb": "7ocy",
+    "n_chains": 3
+  },
+  {
+    "chain": "GB",
+    "L": 89,
+    "in_register": 0.2702702702702703,
+    "dominant_offset": -1,
+    "pdb": "7uio",
+    "n_chains": 78
+  },
+  {
+    "chain": "A",
+    "L": 276,
+    "in_register": 0.0,
+    "dominant_offset": -223,
+    "pdb": "7um2",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 174,
+    "in_register": 0.0,
+    "dominant_offset": 114,
+    "pdb": "7upi",
+    "n_chains": 3
+  },
+  {
+    "chain": "B",
+    "L": 40,
+    "in_register": 0.0,
+    "dominant_offset": 103,
+    "pdb": "7uz3",
+    "n_chains": 4
+  },
+  {
+    "chain": "A",
+    "L": 167,
+    "in_register": 0.047619047619047616,
+    "dominant_offset": -45,
+    "pdb": "7vvb",
+    "n_chains": 2
+  },
+  {
+    "chain": "D",
+    "L": 365,
+    "in_register": 0.075,
+    "dominant_offset": -1,
+    "pdb": "8a5v",
+    "n_chains": 2
+  },
+  {
+    "chain": "U",
+    "L": 89,
+    "in_register": 0.9887640449438202,
+    "dominant_offset": 0,
+    "pdb": "8cg3",
+    "n_chains": 5
+  },
+  {
+    "chain": "E",
+    "L": 122,
+    "in_register": 0.13333333333333333,
+    "dominant_offset": -108,
+    "pdb": "8cxq",
+    "n_chains": 6
+  },
+  {
+    "chain": "B",
+    "L": 1689,
+    "in_register": 0.02727272727272727,
+    "dominant_offset": -107,
+    "pdb": "8e0q",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 379,
+    "in_register": 0.0,
+    "dominant_offset": -222,
+    "pdb": "8enk",
+    "n_chains": 3
+  },
+  {
+    "chain": "A",
+    "L": 151,
+    "in_register": 0.0,
+    "dominant_offset": -58,
+    "pdb": "8g04",
+    "n_chains": 3
+  },
+  {
+    "chain": "G",
+    "L": 420,
+    "in_register": 0.0,
+    "dominant_offset": 10,
+    "pdb": "8i1v",
+    "n_chains": 14
+  },
+  {
+    "chain": "D",
+    "L": 431,
+    "in_register": 0.1,
+    "dominant_offset": 0,
+    "pdb": "8io4",
+    "n_chains": 4
+  },
+  {
+    "chain": "A",
+    "L": 270,
+    "in_register": 0.0,
+    "dominant_offset": -153,
+    "pdb": "8jxs",
+    "n_chains": 5
+  },
+  {
+    "chain": "D",
+    "L": 34,
+    "in_register": 1.0,
+    "dominant_offset": 0,
+    "pdb": "8kf4",
+    "n_chains": 6
+  },
+  {
+    "chain": "A",
+    "L": 99,
+    "in_register": 0.0,
+    "dominant_offset": -49,
+    "pdb": "8pxx",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 230,
+    "in_register": 0.05,
+    "dominant_offset": -9,
+    "pdb": "8qa4",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 895,
+    "in_register": 0.021739130434782608,
+    "dominant_offset": -28,
+    "pdb": "8rb1",
+    "n_chains": 2
+  },
+  {
+    "chain": "C",
+    "L": 487,
+    "in_register": 0.1568627450980392,
+    "dominant_offset": 0,
+    "pdb": "8ut7",
+    "n_chains": 5
+  },
+  {
+    "chain": "D",
+    "L": 284,
+    "in_register": 0.041666666666666664,
+    "dominant_offset": -53,
+    "pdb": "8w28",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 596,
+    "in_register": 0.0,
+    "dominant_offset": 144,
+    "pdb": "8xsf",
+    "n_chains": 4
+  },
+  {
+    "chain": "C",
+    "L": 371,
+    "in_register": 0.0625,
+    "dominant_offset": -114,
+    "pdb": "8yb5",
+    "n_chains": 24
+  },
+  {
+    "chain": "A",
+    "L": 449,
+    "in_register": 0.0,
+    "dominant_offset": -14,
+    "pdb": "9ehl",
+    "n_chains": 18
+  },
+  {
+    "chain": "C",
+    "L": 61,
+    "in_register": 0.9836065573770492,
+    "dominant_offset": 0,
+    "pdb": "9euu",
+    "n_chains": 18
+  },
+  {
+    "chain": "F",
+    "L": 101,
+    "in_register": 0.10526315789473684,
+    "dominant_offset": -85,
+    "pdb": "9fda",
+    "n_chains": 14
+  },
+  {
+    "chain": "A",
+    "L": 541,
+    "in_register": 0.0,
+    "dominant_offset": -27,
+    "pdb": "9hco",
+    "n_chains": 3
+  },
+  {
+    "chain": "A",
+    "L": 243,
+    "in_register": 0.08771929824561403,
+    "dominant_offset": 0,
+    "pdb": "9hjc",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 143,
+    "in_register": 0.0,
+    "dominant_offset": -137,
+    "pdb": "9mxd",
+    "n_chains": 2
+  },
+  {
+    "chain": "BB",
+    "L": 214,
+    "in_register": 0.07142857142857142,
+    "dominant_offset": -23,
+    "pdb": "9pn5",
+    "n_chains": 74
+  },
+  {
+    "chain": "A",
+    "L": 287,
+    "in_register": 0.07692307692307693,
+    "dominant_offset": -34,
+    "pdb": "9q3l",
+    "n_chains": 2
+  },
+  {
+    "chain": "C",
+    "L": 131,
+    "in_register": 0.0,
+    "dominant_offset": 290,
+    "pdb": "9qbj",
+    "n_chains": 8
+  },
+  {
+    "chain": "E",
+    "L": 96,
+    "in_register": 0.04,
+    "dominant_offset": 13,
+    "pdb": "9r2q",
+    "n_chains": 12
+  },
+  {
+    "chain": "B",
+    "L": 340,
+    "in_register": 0.015151515151515152,
+    "dominant_offset": -40,
+    "pdb": "9r5x",
+    "n_chains": 6
+  },
+  {
+    "chain": "A",
+    "L": 140,
+    "in_register": 0.08108108108108109,
+    "dominant_offset": 7,
+    "pdb": "9s3p",
+    "n_chains": 7
+  },
+  {
+    "chain": "B",
+    "L": 194,
+    "in_register": 0.09375,
+    "dominant_offset": -172,
+    "pdb": "9sjp",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 507,
+    "in_register": 0.0425531914893617,
+    "dominant_offset": -13,
+    "pdb": "9sq0",
+    "n_chains": 2
+  },
+  {
+    "chain": "A",
+    "L": 636,
+    "in_register": 0.0,
+    "dominant_offset": -152,
+    "pdb": "9tja",
+    "n_chains": 6
+  },
+  {
+    "chain": "J",
+    "L": 353,
+    "in_register": 0.23529411764705882,
+    "dominant_offset": 0,
+    "pdb": "9vec",
+    "n_chains": 12
+  }
+]

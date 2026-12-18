@@ -1,0 +1,114 @@
+{
+  "rows": {
+    "mpnn": [
+      {
+        "mutation": "E50Q",
+        "group": "criterion",
+        "s_subunit": -0.44527387619018555,
+        "s_neighbourhood": 0.05921363830566406,
+        "context_minus_subunit": 0.5044875144958496
+      },
+      {
+        "mutation": "E50R",
+        "group": "criterion",
+        "s_subunit": -0.7038857936859131,
+        "s_neighbourhood": 1.6014360189437866,
+        "context_minus_subunit": 2.3053218126296997
+      },
+      {
+        "mutation": "D77R",
+        "group": "criterion",
+        "s_subunit": 1.5426225662231445,
+        "s_neighbourhood": 1.0160818099975586,
+        "context_minus_subunit": -0.5265407562255859
+      },
+      {
+        "mutation": "D77N",
+        "group": "criterion",
+        "s_subunit": 0.0719304084777832,
+        "s_neighbourhood": -0.3856620788574219,
+        "context_minus_subunit": -0.4575924873352051
+      },
+      {
+        "mutation": "S3C",
+        "group": "descriptive",
+        "s_subunit": -1.5135176181793213,
+        "s_neighbourhood": -1.7307922840118408,
+        "context_minus_subunit": -0.21727466583251953
+      },
+      {
+        "mutation": "T103C",
+        "group": "descriptive",
+        "s_subunit": -4.080950975418091,
+        "s_neighbourhood": -3.6634517908096313,
+        "context_minus_subunit": 0.4174991846084595
+      },
+      {
+        "mutation": "T158K",
+        "group": "descriptive",
+        "error": "\"residue 158'' not present in chain A_18\""
+      }
+    ],
+    "mif": [
+      {
+        "mutation": "E50Q",
+        "group": "criterion",
+        "s_subunit": -0.4754171371459961,
+        "s_neighbourhood": -1.1786417961120605,
+        "context_minus_subunit": -0.7032246589660645
+      },
+      {
+        "mutation": "E50R",
+        "group": "criterion",
+        "s_subunit": -0.6966502666473389,
+        "s_neighbourhood": -0.0449371337890625,
+        "context_minus_subunit": 0.6517131328582764
+      },
+      {
+        "mutation": "D77R",
+        "group": "criterion",
+        "s_subunit": 1.4152097702026367,
+        "s_neighbourhood": -0.1961507797241211,
+        "context_minus_subunit": -1.6113605499267578
+      },
+      {
+        "mutation": "D77N",
+        "group": "criterion",
+        "s_subunit": 0.9433732032775879,
+        "s_neighbourhood": -0.4413838386535649,
+        "context_minus_subunit": -1.3847570419311528
+      },
+      {
+        "mutation": "S3C",
+        "group": "descriptive",
+        "s_subunit": -1.8125667572021484,
+        "s_neighbourhood": -2.381769895553589,
+        "context_minus_subunit": -0.5692031383514404
+      },
+      {
+        "mutation": "T103C",
+        "group": "descriptive",
+        "s_subunit": -3.4113922119140625,
+        "s_neighbourhood": -2.440542221069336,
+        "context_minus_subunit": 0.9708499908447266
+      },
+      {
+        "mutation": "T158K",
+        "group": "descriptive",
+        "error": "\"residue 158'' not present in chain A_18\""
+      }
+    ]
+  },
+  "verdict": {
+    "mpnn": {
+      "n_scored": 4,
+      "n_positive": 2,
+      "result": "MIXED (not falsified)"
+    },
+    "mif": {
+      "n_scored": 4,
+      "n_positive": 1,
+      "result": "FALSIFIED"
+    }
+  }
+}

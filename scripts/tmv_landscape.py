@@ -23,11 +23,20 @@ PD = set("DCTE")
 IFACE = {"support", "core", "rim"}
 RASA_MIN, COMPAT = 0.25, -1.0
 LIT = {("E", 50, "Q"), ("E", 50, "R"), ("D", 77, "R"), ("D", 77, "N")}
-OUT = Path("results/tmv_landscape"); OUT.mkdir(parents=True, exist_ok=True)
+import os
+PDB = os.environ.get("TMV_PDB", "6sae")
+OUT = Path(os.environ.get("TMV_OUT", "results/tmv_landscape")); OUT.mkdir(parents=True, exist_ok=True)
 
-path = fetch("6sae", "data/structures", fmt="cif")
+path = fetch(PDB, "data/structures", fmt="cif")
 asm = load_assembly(path)
 target, n_nb = pick_target(asm)
+if os.environ.get("TMV_ALT") == "1":
+    # a different subunit with the same number of contacting neighbours
+    from asmctx.structure import rank_neighbours
+    same = [c for c in asm.chain_ids[:40]
+            if c != target and sum(1 for _, _, k in rank_neighbours(asm, c) if k > 0) == n_nb]
+    assert same, "no symmetry-equivalent chain found"
+    target = same[len(same) // 2]
 chain = asm.chain(target)
 L = len(chain)
 print(f"target {target}, {n_nb} neighbours, {L} residues", flush=True)

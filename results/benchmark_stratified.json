@@ -1,0 +1,1057 @@
+[
+  {
+    "DMS_id": "A0A1I9GEU1_NEIME_Kennouche_2019",
+    "pdb_id": "5kua",
+    "endpoint": "Activity",
+    "cluster": "A0A1I9GEU1_NEIME",
+    "n_variants": 922,
+    "interface_fraction": 0.5379609544468547,
+    "drho_global": -0.004142781783656759,
+    "drho_interface": -0.003342147302352874,
+    "drho_noninterface": -0.008877573155481863,
+    "n_interface": 496,
+    "strata": {
+      "core": {
+        "n": 278,
+        "drho": -0.013638107164222757,
+        "rho_baseline": 0.05900341978995916,
+        "rho_context": 0.045365312625736405
+      },
+      "interior": {
+        "n": 298,
+        "drho": -0.014119803389300967,
+        "rho_baseline": -0.07208862945000065,
+        "rho_context": -0.08620843283930162
+      },
+      "rim": {
+        "n": 101,
+        "drho": -0.04186371578334304,
+        "rho_baseline": 0.05433896330809551,
+        "rho_context": 0.012475247524752476
+      },
+      "support": {
+        "n": 117,
+        "drho": 0.013378816063032872,
+        "rho_baseline": -0.15792697661860122,
+        "rho_context": -0.14454816055556835
+      },
+      "surface": {
+        "n": 128,
+        "drho": 0.0017510554257700595,
+        "rho_baseline": 0.014082834649738949,
+        "rho_context": 0.01583389007550901
+      }
+    }
+  },
+  {
+    "DMS_id": "A4_HUMAN_Seuma_2022",
+    "pdb_id": "8kf4",
+    "endpoint": "Stability",
+    "cluster": "A4_HUMAN",
+    "n_variants": 9905,
+    "interface_fraction": 1.0,
+    "drho_global": 0.03152332204814515,
+    "drho_interface": 0.03152332204814515,
+    "drho_noninterface": NaN,
+    "n_interface": 9905,
+    "strata": {
+      "core": {
+        "n": 8590,
+        "drho": 0.02357979224604209,
+        "rho_baseline": 0.09788607775557506,
+        "rho_context": 0.12146587000161715
+      },
+      "rim": {
+        "n": 1315,
+        "drho": 0.057137926496265506,
+        "rho_baseline": 0.15078104768914555,
+        "rho_context": 0.20791897418541105
+      }
+    }
+  },
+  {
+    "DMS_id": "ADRB2_HUMAN_Jones_2020",
+    "pdb_id": "9q3l",
+    "endpoint": "Activity",
+    "cluster": "ADRB2_HUMAN",
+    "n_variants": 5383,
+    "interface_fraction": 0.10235927921233513,
+    "drho_global": 0.0009509138972282893,
+    "drho_interface": 0.0698160010903639,
+    "drho_noninterface": -0.0021681656184665554,
+    "n_interface": 551,
+    "strata": {
+      "core": {
+        "n": 190,
+        "drho": 0.08041744850783156,
+        "rho_baseline": 0.305966486897873,
+        "rho_context": 0.38638393540570454
+      },
+      "interior": {
+        "n": 2824,
+        "drho": -0.0007964396631044424,
+        "rho_baseline": 0.28504689940727923,
+        "rho_context": 0.2842504597441748
+      },
+      "rim": {
+        "n": 304,
+        "drho": 0.06758899358443182,
+        "rho_baseline": 0.2928694077345612,
+        "rho_context": 0.36045840131899304
+      },
+      "support": {
+        "n": 57,
+        "drho": -0.07246564687581022,
+        "rho_baseline": 0.1131708581799326,
+        "rho_context": 0.04070521130412238
+      },
+      "surface": {
+        "n": 2008,
+        "drho": -0.0026152835528137075,
+        "rho_baseline": 0.3045746673630725,
+        "rho_context": 0.3019593838102588
+      }
+    }
+  },
+  {
+    "DMS_id": "AMIE_PSEAE_Wrenbeck_2017",
+    "pdb_id": "9r5x",
+    "endpoint": "Activity",
+    "cluster": "AMIE_PSEAE",
+    "n_variants": 6170,
+    "interface_fraction": 0.4808752025931929,
+    "drho_global": -0.049029153385710456,
+    "drho_interface": -0.024785170779065557,
+    "drho_noninterface": 0.00354700135635605,
+    "n_interface": 2967,
+    "strata": {
+      "core": {
+        "n": 1486,
+        "drho": 0.0270207891958614,
+        "rho_baseline": 0.13485884095123,
+        "rho_context": 0.1618796301470914
+      },
+      "interior": {
+        "n": 2325,
+        "drho": 0.008701143894573993,
+        "rho_baseline": 0.3161726742063065,
+        "rho_context": 0.3248738181008805
+      },
+      "rim": {
+        "n": 519,
+        "drho": 0.028654007538276183,
+        "rho_baseline": 0.2166650650659741,
+        "rho_context": 0.2453190726042503
+      },
+      "support": {
+        "n": 962,
+        "drho": -0.016742437573331714,
+        "rho_baseline": 0.12284960387667367,
+        "rho_context": 0.10610716630334195
+      },
+      "surface": {
+        "n": 878,
+        "drho": 0.008115177097575976,
+        "rho_baseline": 0.3074239860968288,
+        "rho_context": 0.3155391631944048
+      }
+    }
+  },
+  {
+    "DMS_id": "CAPSD_AAV2S_Sinai_2021",
+    "pdb_id": "6e9d",
+    "endpoint": "OrganismalFitness",
+    "cluster": "CAPSD_AAV2S",
+    "n_variants": 42328,
+    "interface_fraction": 0.9911642411642412,
+    "drho_global": 0.026045393580241882,
+    "drho_interface": 0.02795570651397261,
+    "drho_noninterface": -0.012316269279725955,
+    "n_interface": 41954,
+    "strata": {
+      "core": {
+        "n": 32524,
+        "drho": 0.04494480929447714,
+        "rho_baseline": 0.4792741666853499,
+        "rho_context": 0.524218975979827
+      },
+      "interior": {
+        "n": 355,
+        "drho": -0.010123224030194833,
+        "rho_baseline": 0.3928514478598945,
+        "rho_context": 0.3827282238296997
+      },
+      "rim": {
+        "n": 1791,
+        "drho": -0.021691634636528193,
+        "rho_baseline": 0.11588387747104578,
+        "rho_context": 0.09419224283451759
+      },
+      "support": {
+        "n": 7639,
+        "drho": 0.018061976121933332,
+        "rho_baseline": 0.3555202894648703,
+        "rho_context": 0.37358226558680363
+      },
+      "surface": {
+        "n": 19,
+        "drho": null,
+        "reason": "too_few"
+      }
+    }
+  },
+  {
+    "DMS_id": "CASP7_HUMAN_Roychowdhury_2020",
+    "pdb_id": "5v6z",
+    "endpoint": "Activity",
+    "cluster": "CASP7_HUMAN",
+    "n_variants": 1202,
+    "interface_fraction": 0.13227953410981697,
+    "drho_global": 0.010266243103921102,
+    "drho_interface": 0.07653451158347269,
+    "drho_noninterface": -0.004340452560123331,
+    "n_interface": 159,
+    "strata": {
+      "core": {
+        "n": 89,
+        "drho": 0.06356826693905346,
+        "rho_baseline": 0.2157133129043242,
+        "rho_context": 0.27928157984337765
+      },
+      "interior": {
+        "n": 625,
+        "drho": -0.004517571884984084,
+        "rho_baseline": 0.3036608503317769,
+        "rho_context": 0.29914327844679284
+      },
+      "rim": {
+        "n": 29,
+        "drho": null,
+        "reason": "too_few"
+      },
+      "support": {
+        "n": 41,
+        "drho": 0.12473867595818816,
+        "rho_baseline": 0.16219512195121955,
+        "rho_context": 0.2869337979094077
+      },
+      "surface": {
+        "n": 418,
+        "drho": 0.0015637054709728426,
+        "rho_baseline": 0.2544059418507605,
+        "rho_context": 0.25596964732173333
+      }
+    }
+  },
+  {
+    "DMS_id": "CBS_HUMAN_Sun_2020",
+    "pdb_id": "9sq0",
+    "endpoint": "OrganismalFitness",
+    "cluster": "CBS_HUMAN",
+    "n_variants": 6659,
+    "interface_fraction": 0.18366121039195074,
+    "drho_global": 0.006086037228501928,
+    "drho_interface": 0.03710314380387836,
+    "drho_noninterface": -0.0014387999335596646,
+    "n_interface": 1223,
+    "strata": {
+      "core": {
+        "n": 461,
+        "drho": 0.03236822503982631,
+        "rho_baseline": 0.07549868045196911,
+        "rho_context": 0.10786690549179542
+      },
+      "interior": {
+        "n": 3293,
+        "drho": 0.004366279891732078,
+        "rho_baseline": 0.10465070798378724,
+        "rho_context": 0.10901698787551932
+      },
+      "rim": {
+        "n": 373,
+        "drho": 0.021928322530083547,
+        "rho_baseline": 0.11226990202495334,
+        "rho_context": 0.13419822455503688
+      },
+      "support": {
+        "n": 389,
+        "drho": 0.02856739060683583,
+        "rho_baseline": 0.22292296571384057,
+        "rho_context": 0.2514903563206764
+      },
+      "surface": {
+        "n": 2143,
+        "drho": -0.0006743534913302707,
+        "rho_baseline": 0.1278473433899661,
+        "rho_context": 0.12717298989863582
+      }
+    }
+  },
+  {
+    "DMS_id": "DLG4_RAT_McLaughlin_2012",
+    "pdb_id": "2xkx",
+    "endpoint": "Binding",
+    "cluster": "DLG4_RAT",
+    "n_variants": 1576,
+    "interface_fraction": 0.6865482233502538,
+    "drho_global": 0.0,
+    "drho_interface": 0.0,
+    "drho_noninterface": 0.0,
+    "n_interface": 1082,
+    "strata": {
+      "core": {
+        "n": 494,
+        "drho": 0.0,
+        "rho_baseline": -0.013825367262810065,
+        "rho_context": -0.013825367262810065
+      },
+      "interior": {
+        "n": 57,
+        "drho": 0.0,
+        "rho_baseline": -0.220961887477314,
+        "rho_context": -0.220961887477314
+      },
+      "rim": {
+        "n": 228,
+        "drho": 0.0,
+        "rho_baseline": 0.28652159147814327,
+        "rho_context": 0.28652159147814327
+      },
+      "support": {
+        "n": 360,
+        "drho": 0.0,
+        "rho_baseline": -0.04241209235821096,
+        "rho_context": -0.04241209235821096
+      },
+      "surface": {
+        "n": 437,
+        "drho": 0.0,
+        "rho_baseline": -0.06476558871713668,
+        "rho_context": -0.06476558871713668
+      }
+    }
+  },
+  {
+    "DMS_id": "GRB2_HUMAN_Faure_2021",
+    "pdb_id": "1gri",
+    "endpoint": "OrganismalFitness",
+    "cluster": "GRB2_HUMAN",
+    "n_variants": 63366,
+    "interface_fraction": 0.6468610926995549,
+    "drho_global": -0.0379927083446821,
+    "drho_interface": -0.04445426924033691,
+    "drho_noninterface": -0.0010564626518095865,
+    "n_interface": 40989,
+    "strata": {
+      "core": {
+        "n": 15574,
+        "drho": -0.07332595437059714,
+        "rho_baseline": 0.5480912740639785,
+        "rho_context": 0.47476531969338137
+      },
+      "interior": {
+        "n": 19355,
+        "drho": -0.0009139453468908765,
+        "rho_baseline": 0.43997800578522306,
+        "rho_context": 0.4390640604383322
+      },
+      "rim": {
+        "n": 15149,
+        "drho": -0.01107148504903177,
+        "rho_baseline": 0.5803641755918783,
+        "rho_context": 0.5692926905428465
+      },
+      "support": {
+        "n": 10266,
+        "drho": -0.01924887050203883,
+        "rho_baseline": 0.5262570487007774,
+        "rho_context": 0.5070081781987386
+      },
+      "surface": {
+        "n": 3022,
+        "drho": 0.004261876259869957,
+        "rho_baseline": 0.6099892070261487,
+        "rho_context": 0.6142510832860186
+      }
+    }
+  },
+  {
+    "DMS_id": "HIS7_YEAST_Pokusaeva_2019",
+    "pdb_id": "6ezm",
+    "endpoint": "OrganismalFitness",
+    "cluster": "HIS7_YEAST",
+    "n_variants": 496137,
+    "interface_fraction": 0.9094826630547611,
+    "drho_global": 0.001910061685387876,
+    "drho_interface": 0.005052421514457561,
+    "drho_noninterface": 0.006659216382693511,
+    "n_interface": 451228,
+    "strata": {
+      "core": {
+        "n": 373012,
+        "drho": 0.03368541450776047,
+        "rho_baseline": 0.347935520439871,
+        "rho_context": 0.3816209349476315
+      },
+      "interior": {
+        "n": 44799,
+        "drho": 0.006698122262471573,
+        "rho_baseline": 0.662498984641619,
+        "rho_context": 0.6691971069040906
+      },
+      "rim": {
+        "n": 51137,
+        "drho": -0.032879188944909266,
+        "rho_baseline": 0.5359986141617652,
+        "rho_context": 0.5031194252168559
+      },
+      "support": {
+        "n": 27079,
+        "drho": -0.05827118315410079,
+        "rho_baseline": 0.324587040487731,
+        "rho_context": 0.2663158573336302
+      },
+      "surface": {
+        "n": 110,
+        "drho": -0.0020016725687505704,
+        "rho_baseline": 0.08002182003451123,
+        "rho_context": 0.07802014746576066
+      }
+    }
+  },
+  {
+    "DMS_id": "KCNH2_HUMAN_Kozek_2020",
+    "pdb_id": "8io4",
+    "endpoint": "Activity",
+    "cluster": "KCNH2_HUMAN",
+    "n_variants": 200,
+    "interface_fraction": 0.185,
+    "drho_global": 0.044665116627915724,
+    "drho_interface": 0.09696538643907071,
+    "drho_noninterface": 0.020904339922744875,
+    "n_interface": 37,
+    "strata": {
+      "core": {
+        "n": 19,
+        "drho": null,
+        "reason": "too_few"
+      },
+      "interior": {
+        "n": 36,
+        "drho": 0.03783783783783781,
+        "rho_baseline": 0.216988416988417,
+        "rho_context": 0.2548262548262548
+      },
+      "rim": {
+        "n": 18,
+        "drho": null,
+        "reason": "too_few"
+      },
+      "surface": {
+        "n": 127,
+        "drho": 0.01560156542932134,
+        "rho_baseline": 0.275385498687664,
+        "rho_context": 0.29098706411698533
+      }
+    }
+  },
+  {
+    "DMS_id": "KCNJ2_MOUSE_Coyote-Maestas_2022_function",
+    "pdb_id": "2xky",
+    "endpoint": "Activity",
+    "cluster": "KCNJ2_MOUSE",
+    "n_variants": 4874,
+    "interface_fraction": 0.03364792778005745,
+    "drho_global": 0.0,
+    "drho_interface": 0.0,
+    "drho_noninterface": 0.0,
+    "n_interface": 164,
+    "strata": {
+      "core": {
+        "n": 38,
+        "drho": 0.0,
+        "rho_baseline": 0.15614399824926142,
+        "rho_context": 0.15614399824926142
+      },
+      "interior": {
+        "n": 1287,
+        "drho": 0.0,
+        "rho_baseline": -0.04858681094052021,
+        "rho_context": -0.04858681094052021
+      },
+      "rim": {
+        "n": 107,
+        "drho": 0.0,
+        "rho_baseline": -0.08620280053321737,
+        "rho_context": -0.08620280053321737
+      },
+      "support": {
+        "n": 19,
+        "drho": null,
+        "reason": "too_few"
+      },
+      "surface": {
+        "n": 3423,
+        "drho": 0.0,
+        "rho_baseline": -0.03392983846738022,
+        "rho_context": -0.03392983846738022
+      }
+    }
+  },
+  {
+    "DMS_id": "KCNJ2_MOUSE_Coyote-Maestas_2022_surface",
+    "pdb_id": "2xky",
+    "endpoint": "Expression",
+    "cluster": "KCNJ2_MOUSE",
+    "n_variants": 4843,
+    "interface_fraction": 0.03303737352880446,
+    "drho_global": 0.0,
+    "drho_interface": 0.0,
+    "drho_noninterface": 0.0,
+    "n_interface": 160,
+    "strata": {
+      "core": {
+        "n": 37,
+        "drho": 0.0,
+        "rho_baseline": -0.2871028923660502,
+        "rho_context": -0.2871028923660502
+      },
+      "interior": {
+        "n": 1274,
+        "drho": 0.0,
+        "rho_baseline": -0.0028399834176186444,
+        "rho_context": -0.0028399834176186444
+      },
+      "rim": {
+        "n": 104,
+        "drho": 0.0,
+        "rho_baseline": -0.245472805135717,
+        "rho_context": -0.245472805135717
+      },
+      "support": {
+        "n": 19,
+        "drho": null,
+        "reason": "too_few"
+      },
+      "surface": {
+        "n": 3409,
+        "drho": 0.0,
+        "rho_baseline": 0.08147993178513295,
+        "rho_context": 0.08147993178513295
+      }
+    }
+  },
+  {
+    "DMS_id": "KKA2_KLEPN_Melnikov_2014",
+    "pdb_id": "1nd4",
+    "endpoint": "OrganismalFitness",
+    "cluster": "KKA2_KLEPN",
+    "n_variants": 4796,
+    "interface_fraction": 0.042952460383653045,
+    "drho_global": -0.0026269777666660388,
+    "drho_interface": -0.11636208890581942,
+    "drho_noninterface": 0.0009144299017405655,
+    "n_interface": 206,
+    "strata": {
+      "core": {
+        "n": 94,
+        "drho": -0.20366289780731855,
+        "rho_baseline": 0.5971968356030777,
+        "rho_context": 0.3935339377957591
+      },
+      "interior": {
+        "n": 2329,
+        "drho": 0.0011518203082200307,
+        "rho_baseline": 0.3002662689192306,
+        "rho_context": 0.3014180892274506
+      },
+      "rim": {
+        "n": 55,
+        "drho": 0.052813852813852834,
+        "rho_baseline": 0.05396825396825398,
+        "rho_context": 0.10678210678210681
+      },
+      "support": {
+        "n": 57,
+        "drho": -0.026056520611874516,
+        "rho_baseline": -0.048872180451127824,
+        "rho_context": -0.07492870106300234
+      },
+      "surface": {
+        "n": 2261,
+        "drho": 0.0019381009492004941,
+        "rho_baseline": 0.25181748040021396,
+        "rho_context": 0.25375558134941445
+      }
+    }
+  },
+  {
+    "DMS_id": "LGK_LIPST_Klesmith_2015",
+    "pdb_id": "4zfv",
+    "endpoint": "Activity",
+    "cluster": "LGK_LIPST",
+    "n_variants": 7684,
+    "interface_fraction": 0.13560645497136908,
+    "drho_global": 0.001766383848221642,
+    "drho_interface": -0.01026463659494481,
+    "drho_noninterface": -0.004335890031012424,
+    "n_interface": 1042,
+    "strata": {
+      "core": {
+        "n": 427,
+        "drho": 0.046177742994796,
+        "rho_baseline": 0.10027501523074293,
+        "rho_context": 0.14645275822553894
+      },
+      "interior": {
+        "n": 4564,
+        "drho": -0.0012696919908642135,
+        "rho_baseline": 0.20796761648988651,
+        "rho_context": 0.2066979244990223
+      },
+      "rim": {
+        "n": 215,
+        "drho": 0.019007962346323515,
+        "rho_baseline": 0.5455002645866645,
+        "rho_context": 0.564508226932988
+      },
+      "support": {
+        "n": 400,
+        "drho": -0.03807650579587535,
+        "rho_baseline": 0.27696390899579293,
+        "rho_context": 0.23888740319991758
+      },
+      "surface": {
+        "n": 2078,
+        "drho": -0.0049463042771815124,
+        "rho_baseline": 0.3261982173008538,
+        "rho_context": 0.3212519130236723
+      }
+    }
+  },
+  {
+    "DMS_id": "NUD15_HUMAN_Suiter_2020",
+    "pdb_id": "7b67",
+    "endpoint": "Expression",
+    "cluster": "NUD15_HUMAN",
+    "n_variants": 2669,
+    "interface_fraction": 0.2356687898089172,
+    "drho_global": 0.07242121232293297,
+    "drho_interface": 0.2616707002994001,
+    "drho_noninterface": -0.00296995712182635,
+    "n_interface": 629,
+    "strata": {
+      "core": {
+        "n": 218,
+        "drho": 0.3325837204467098,
+        "rho_baseline": 0.1581860796713209,
+        "rho_context": 0.4907698001180307
+      },
+      "interior": {
+        "n": 1181,
+        "drho": -0.00753427446805921,
+        "rho_baseline": 0.4755638237507269,
+        "rho_context": 0.4680295492826677
+      },
+      "rim": {
+        "n": 167,
+        "drho": 0.07082564646953943,
+        "rho_baseline": 0.20428849701629442,
+        "rho_context": 0.27511414348583385
+      },
+      "support": {
+        "n": 244,
+        "drho": 0.20283095630480485,
+        "rho_baseline": 0.1670958122168114,
+        "rho_context": 0.36992676852161627
+      },
+      "surface": {
+        "n": 859,
+        "drho": -0.0013717175966410644,
+        "rho_baseline": 0.2730346378856003,
+        "rho_context": 0.2716629202889592
+      }
+    }
+  },
+  {
+    "DMS_id": "OTC_HUMAN_Lo_2023",
+    "pdb_id": "1oth",
+    "endpoint": "Activity",
+    "cluster": "OTC_HUMAN",
+    "n_variants": 1558,
+    "interface_fraction": 0.16174582798459564,
+    "drho_global": -0.002725395692731114,
+    "drho_interface": 0.015504085237588783,
+    "drho_noninterface": 0.006683268762022521,
+    "n_interface": 252,
+    "strata": {
+      "core": {
+        "n": 122,
+        "drho": 0.10483896285730526,
+        "rho_baseline": 0.42345675141364764,
+        "rho_context": 0.5282957142709529
+      },
+      "interior": {
+        "n": 871,
+        "drho": 0.009429829728718642,
+        "rho_baseline": 0.4793654220004318,
+        "rho_context": 0.48879525172915045
+      },
+      "rim": {
+        "n": 50,
+        "drho": -0.0821148167059424,
+        "rho_baseline": 0.3946313237949911,
+        "rho_context": 0.3125165070890487
+      },
+      "support": {
+        "n": 80,
+        "drho": 0.018202596192653575,
+        "rho_baseline": 0.19815395443206804,
+        "rho_context": 0.21635655062472162
+      },
+      "surface": {
+        "n": 435,
+        "drho": 0.006361760885895129,
+        "rho_baseline": 0.626679916725742,
+        "rho_context": 0.6330416776116371
+      }
+    }
+  },
+  {
+    "DMS_id": "OXDA_RHOTO_Vanella_2023_activity",
+    "pdb_id": "1c0p",
+    "endpoint": "Activity",
+    "cluster": "OXDA_RHOTO",
+    "n_variants": 6320,
+    "interface_fraction": 0.10806962025316456,
+    "drho_global": 0.0028608648538152592,
+    "drho_interface": 0.04065377455020025,
+    "drho_noninterface": -0.0027082728168129344,
+    "n_interface": 683,
+    "strata": {
+      "core": {
+        "n": 314,
+        "drho": -0.03584263706115237,
+        "rho_baseline": 0.3071139613913681,
+        "rho_context": 0.2712713243302157
+      },
+      "interior": {
+        "n": 3722,
+        "drho": -0.0020643333613816206,
+        "rho_baseline": 0.16744013986378223,
+        "rho_context": 0.1653758065024006
+      },
+      "rim": {
+        "n": 261,
+        "drho": 0.14084475671735477,
+        "rho_baseline": 0.16529923529133847,
+        "rho_context": 0.30614399200869324
+      },
+      "support": {
+        "n": 108,
+        "drho": 0.01730067545037972,
+        "rho_baseline": 0.4195318528680442,
+        "rho_context": 0.4368325283184239
+      },
+      "surface": {
+        "n": 1915,
+        "drho": -0.001852432410809901,
+        "rho_baseline": 0.28235241649393195,
+        "rho_context": 0.28049998408312204
+      }
+    }
+  },
+  {
+    "DMS_id": "OXDA_RHOTO_Vanella_2023_expression",
+    "pdb_id": "1c0p",
+    "endpoint": "Expression",
+    "cluster": "OXDA_RHOTO",
+    "n_variants": 6693,
+    "interface_fraction": 0.10727625877782758,
+    "drho_global": -0.015026066294677343,
+    "drho_interface": -0.12272039584950908,
+    "drho_noninterface": 0.0020084952264987632,
+    "n_interface": 718,
+    "strata": {
+      "core": {
+        "n": 329,
+        "drho": -0.02885920514358501,
+        "rho_baseline": 0.07945059610861376,
+        "rho_context": 0.050591390965028744
+      },
+      "interior": {
+        "n": 3970,
+        "drho": 0.004026211918207567,
+        "rho_baseline": 0.26033421705573057,
+        "rho_context": 0.26436042897393813
+      },
+      "rim": {
+        "n": 277,
+        "drho": -0.26350798187380087,
+        "rho_baseline": 0.3579252435439813,
+        "rho_context": 0.09441726167018041
+      },
+      "support": {
+        "n": 112,
+        "drho": -0.10105237981344173,
+        "rho_baseline": 0.36494174326032736,
+        "rho_context": 0.2638893634468856
+      },
+      "surface": {
+        "n": 2005,
+        "drho": 0.00027201385971548087,
+        "rho_baseline": 0.3470604150634393,
+        "rho_context": 0.3473324289231548
+      }
+    }
+  },
+  {
+    "DMS_id": "Q6WV12_9MAXI_Somermeyer_2022",
+    "pdb_id": "2g3o",
+    "endpoint": "Activity",
+    "cluster": "Q6WV12_9MAXI",
+    "n_variants": 27020,
+    "interface_fraction": 0.3533678756476684,
+    "drho_global": 0.0011039729440794899,
+    "drho_interface": 0.018400243919463766,
+    "drho_noninterface": -0.008071147329409917,
+    "n_interface": 9548,
+    "strata": {
+      "core": {
+        "n": 4694,
+        "drho": 0.04522989758711052,
+        "rho_baseline": 0.21748540336089114,
+        "rho_context": 0.26271530094800166
+      },
+      "interior": {
+        "n": 14619,
+        "drho": -0.005334825629547485,
+        "rho_baseline": 0.20550420294386582,
+        "rho_context": 0.20016937731431833
+      },
+      "rim": {
+        "n": 2649,
+        "drho": -0.035932338529258145,
+        "rho_baseline": 0.3008935831135338,
+        "rho_context": 0.26496124458427567
+      },
+      "support": {
+        "n": 2205,
+        "drho": -0.01183319278499595,
+        "rho_baseline": 0.24462109547773533,
+        "rho_context": 0.23278790269273938
+      },
+      "surface": {
+        "n": 2853,
+        "drho": -0.006092761961793369,
+        "rho_baseline": 0.3018652184224166,
+        "rho_context": 0.2957724564606232
+      }
+    }
+  },
+  {
+    "DMS_id": "RPC1_LAMBD_Li_2019_high-expression",
+    "pdb_id": "3bdn",
+    "endpoint": "Activity",
+    "cluster": "RPC1_LAMBD",
+    "n_variants": 351,
+    "interface_fraction": 0.23931623931623933,
+    "drho_global": -0.027321289821289813,
+    "drho_interface": -0.06437177280550774,
+    "drho_noninterface": -0.014747585045121636,
+    "n_interface": 84,
+    "strata": {
+      "core": {
+        "n": 8,
+        "drho": null,
+        "reason": "too_few"
+      },
+      "interior": {
+        "n": 117,
+        "drho": -0.008571985193843779,
+        "rho_baseline": 0.3416130917592051,
+        "rho_context": 0.33304110656536134
+      },
+      "rim": {
+        "n": 37,
+        "drho": -0.054291133238501654,
+        "rho_baseline": -0.3366524419155998,
+        "rho_context": -0.39094357515410144
+      },
+      "support": {
+        "n": 39,
+        "drho": 0.10020242914979755,
+        "rho_baseline": 0.2765182186234818,
+        "rho_context": 0.37672064777327935
+      },
+      "surface": {
+        "n": 150,
+        "drho": -0.025185119338637277,
+        "rho_baseline": 0.10302146762078315,
+        "rho_context": 0.07783634828214588
+      }
+    }
+  },
+  {
+    "DMS_id": "RPC1_LAMBD_Li_2019_low-expression",
+    "pdb_id": "3bdn",
+    "endpoint": "Activity",
+    "cluster": "RPC1_LAMBD",
+    "n_variants": 351,
+    "interface_fraction": 0.23931623931623933,
+    "drho_global": 0.024643689643689626,
+    "drho_interface": 0.1659005770983092,
+    "drho_noninterface": -0.009915783925687108,
+    "n_interface": 84,
+    "strata": {
+      "core": {
+        "n": 8,
+        "drho": null,
+        "reason": "too_few"
+      },
+      "interior": {
+        "n": 117,
+        "drho": 0.00241274408428116,
+        "rho_baseline": 0.3776768721245635,
+        "rho_context": 0.3800896162088447
+      },
+      "rim": {
+        "n": 37,
+        "drho": 0.041014698909435765,
+        "rho_baseline": 0.26481744902797527,
+        "rho_context": 0.30583214793741104
+      },
+      "support": {
+        "n": 39,
+        "drho": 0.061336032388663975,
+        "rho_baseline": 0.33137651821862346,
+        "rho_context": 0.39271255060728744
+      },
+      "surface": {
+        "n": 150,
+        "drho": -0.02300902262322771,
+        "rho_baseline": -0.18934352637895016,
+        "rho_context": -0.21235254900217787
+      }
+    }
+  },
+  {
+    "DMS_id": "SERC_HUMAN_Xie_2023",
+    "pdb_id": "8a5v",
+    "endpoint": "OrganismalFitness",
+    "cluster": "SERC_HUMAN",
+    "n_variants": 1892,
+    "interface_fraction": 0.16754756871035942,
+    "drho_global": 0.01632252756517677,
+    "drho_interface": 0.0878605779191865,
+    "drho_noninterface": 0.004421621717914936,
+    "n_interface": 317,
+    "strata": {
+      "core": {
+        "n": 121,
+        "drho": 0.14529874000812898,
+        "rho_baseline": 0.4094160682834303,
+        "rho_context": 0.5547148082915593
+      },
+      "interior": {
+        "n": 999,
+        "drho": 0.008190061805292248,
+        "rho_baseline": 0.27421537369032356,
+        "rho_context": 0.2824054354956158
+      },
+      "rim": {
+        "n": 60,
+        "drho": 0.17604890247290916,
+        "rho_baseline": -0.1771603223117533,
+        "rho_context": -0.0011114198388441235
+      },
+      "support": {
+        "n": 136,
+        "drho": 0.06118028720003818,
+        "rho_baseline": 0.2010400267162826,
+        "rho_context": 0.2622203139163208
+      },
+      "surface": {
+        "n": 576,
+        "drho": 0.0011343656594579865,
+        "rho_baseline": 0.19200663099992465,
+        "rho_context": 0.19314099665938264
+      }
+    }
+  },
+  {
+    "DMS_id": "TADBP_HUMAN_Bolognesi_2019",
+    "pdb_id": "8cg3",
+    "endpoint": "OrganismalFitness",
+    "cluster": "TADBP_HUMAN",
+    "n_variants": 1010,
+    "interface_fraction": 1.0,
+    "drho_global": 0.007094721994513498,
+    "drho_interface": 0.007094721994513498,
+    "drho_noninterface": NaN,
+    "n_interface": 1010,
+    "strata": {
+      "core": {
+        "n": 832,
+        "drho": 0.043984901652968866,
+        "rho_baseline": 0.16408613570393446,
+        "rho_context": 0.20807103735690333
+      },
+      "rim": {
+        "n": 162,
+        "drho": -0.09045375062979766,
+        "rho_baseline": 0.4204479219149798,
+        "rho_context": 0.32999417128518216
+      },
+      "support": {
+        "n": 16,
+        "drho": null,
+        "reason": "too_few"
+      }
+    }
+  },
+  {
+    "DMS_id": "TPK1_HUMAN_Weile_2017",
+    "pdb_id": "9hjc",
+    "endpoint": "OrganismalFitness",
+    "cluster": "TPK1_HUMAN",
+    "n_variants": 3181,
+    "interface_fraction": 0.15215341087708267,
+    "drho_global": -0.005317266419255173,
+    "drho_interface": 0.02793671020719629,
+    "drho_noninterface": -0.00126068276898475,
+    "n_interface": 484,
+    "strata": {
+      "core": {
+        "n": 106,
+        "drho": 0.10100511373655438,
+        "rho_baseline": -0.02743280348640955,
+        "rho_context": 0.07357231025014484
+      },
+      "interior": {
+        "n": 1684,
+        "drho": -0.0012161270929502144,
+        "rho_baseline": 0.1925978941291769,
+        "rho_context": 0.1913817670362267
+      },
+      "rim": {
+        "n": 194,
+        "drho": 0.005676882809514616,
+        "rho_baseline": 0.08877155641751548,
+        "rho_context": 0.0944484392270301
+      },
+      "support": {
+        "n": 184,
+        "drho": 0.020581379669048994,
+        "rho_baseline": 0.2549421124617133,
+        "rho_context": 0.27552349213076227
+      },
+      "surface": {
+        "n": 1013,
+        "drho": 0.00023811068083777476,
+        "rho_baseline": 0.10691565526096324,
+        "rho_context": 0.10715376594180101
+      }
+    }
+  }
+]

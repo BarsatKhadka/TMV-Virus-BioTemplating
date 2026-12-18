@@ -1,0 +1,84 @@
+decoy mode: DISTANCE-MATCHED
+  [1/70] A0A1I9GEU1_NEIME_Kennouche_2019        native=+0.0205 decoy=-0.0008 diff=+0.0213 clash=2.6A
+  [2/70] skipped
+  [3/70] A4_HUMAN_Seuma_2022                    native=+0.0458 decoy=+0.0423 diff=+0.0035 clash=2.8A
+  [4/70] skipped
+  [5/70] ADRB2_HUMAN_Jones_2020                 native=+0.0698 decoy=-0.0003 diff=+0.0701 clash=6.0A
+  [6/70] skipped
+  [7/70] AMIE_PSEAE_Wrenbeck_2017               native=-0.0248 decoy=+0.0028 diff=-0.0276 clash=3.1A
+  [8/70] C6KNH7_9INFA_Lee_2018                  native=+0.0190 decoy=-0.0019 diff=+0.0209 clash=4.0A
+  [9/70] CALM1_HUMAN_Weile_2017                 native=+0.0135 decoy=+0.0014 diff=+0.0121 clash=3.9A
+  [10/70] CAPSD_AAV2S_Sinai_2021                 native=+0.0292 decoy=+0.0008 diff=+0.0284 clash=2.7A
+  [11/70] CASP3_HUMAN_Roychowdhury_2020          native=+0.1642 decoy=-0.0000 diff=+0.1643 clash=2.8A
+  [12/70] CASP7_HUMAN_Roychowdhury_2020          native=+0.0765 decoy=-0.0263 diff=+0.1028 clash=2.8A
+  [13/70] CBS_HUMAN_Sun_2020                     native=+0.0371 decoy=-0.0007 diff=+0.0378 clash=3.0A
+  [14/70] skipped
+  [15/70] DLG4_RAT_McLaughlin_2012               native=+0.0000 decoy=+0.0000 diff=+0.0000 clash=0.7A
+  [16/70] skipped
+  [17/70] F7YBW8_MESOW_Aakre_2015                native=-0.0065 decoy=+0.0391 diff=-0.0456 clash=2.7A
+  [18/70] F7YBW8_MESOW_Ding_2023                 native=+0.0435 decoy=-0.0000 diff=+0.0436 clash=2.7A
+  [19/70] skipped
+  [20/70] GRB2_HUMAN_Faure_2021                  native=-0.0445 decoy=-0.0007 diff=-0.0437 clash=2.9A
+  [21/70] HIS7_YEAST_Pokusaeva_2019              native=-0.0027 decoy=-0.0244 diff=+0.0217 clash=3.4A
+  [22/70] skipped
+  [23/70] skipped
+  [24/70] skipped
+  [25/70] skipped
+  [26/70] skipped
+  [27/70] KCNH2_HUMAN_Kozek_2020                 native=+0.0970 decoy=+0.0031 diff=+0.0939 clash=3.1A
+  [28/70] KCNJ2_MOUSE_Coyote-Maestas_2022_functi native=+0.0000 decoy=+0.0000 diff=+0.0000 clash=4.3A
+  [29/70] KCNJ2_MOUSE_Coyote-Maestas_2022_surfac native=+0.0000 decoy=+0.0000 diff=+0.0000 clash=4.3A
+  [30/70] KKA2_KLEPN_Melnikov_2014               native=-0.1164 decoy=-0.0002 diff=-0.1162 clash=6.9A
+  [31/70] LGK_LIPST_Klesmith_2015                native=-0.0103 decoy=-0.0018 diff=-0.0084 clash=2.9A
+  [32/70] skipped
+  [33/70] MSH2_HUMAN_Jia_2020                    native=+0.1234 decoy=+0.0060 diff=+0.1175 clash=3.0A
+  [34/70] skipped
+  [35/70] skipped
+  [36/70] skipped
+  [37/70] NUD15_HUMAN_Suiter_2020                native=+0.2617 decoy=-0.0032 diff=+0.2649 clash=2.9A
+  [38/70] OTC_HUMAN_Lo_2023                      native=+0.0155 decoy=-0.0083 diff=+0.0238 clash=2.9A
+  [39/70] OXDA_RHOTO_Vanella_2023_activity       native=+0.0407 decoy=+0.0010 diff=+0.0397 clash=2.8A
+  [40/70] OXDA_RHOTO_Vanella_2023_expression     native=-0.1227 decoy=+0.0045 diff=-0.1272 clash=2.8A
+  [41/70] skipped
+  [42/70] skipped
+  [43/70] skipped
+  [44/70] skipped
+  [45/70] skipped
+  [46/70] skipped
+  [47/70] Q53Z42_HUMAN_McShan_2019_binding-TAPBP native=+0.1087 decoy=+0.0079 diff=+0.1008 clash=3.9A
+  [48/70] Q53Z42_HUMAN_McShan_2019_expression    native=+0.1108 decoy=+0.0056 diff=+0.1052 clash=3.9A
+  [49/70] Q6WV12_9MAXI_Somermeyer_2022           native=+0.0184 decoy=-0.0008 diff=+0.0192 clash=3.2A
+  [50/70] skipped
+  [51/70] Q837P5_ENTFA_Meier_2023                native=+0.1499 decoy=+0.0002 diff=+0.1497 clash=2.6A
+  [52/70] skipped
+  [53/70] skipped
+  [54/70] skipped
+  [55/70] skipped
+  [56/70] skipped
+  [57/70] skipped
+  [58/70] RPC1_LAMBD_Li_2019_high-expression     native=-0.0644 decoy=+0.0002 diff=-0.0646 clash=2.2A
+  [59/70] RPC1_LAMBD_Li_2019_low-expression      native=+0.1659 decoy=-0.0001 diff=+0.1660 clash=2.2A
+  [60/70] SC6A4_HUMAN_Young_2021                 native=+0.0280 decoy=-0.0016 diff=+0.0296 clash=5.8A
+  [61/70] SERC_HUMAN_Xie_2023                    native=+0.0879 decoy=-0.0001 diff=+0.0880 clash=3.2A
+  [62/70] skipped
+  [63/70] skipped
+  [64/70] skipped
+  [65/70] skipped
+  [66/70] skipped
+  [67/70] TADBP_HUMAN_Bolognesi_2019             native=+0.0071 decoy=-0.0188 diff=+0.0259 clash=2.8A
+  [68/70] TPK1_HUMAN_Weile_2017                  native=+0.0279 decoy=+0.0014 diff=+0.0266 clash=3.4A
+  [69/70] skipped
+  [70/70] UBC9_HUMAN_Weile_2017                  native=+0.0187 decoy=-0.0026 diff=+0.0213 clash=4.8A
+
+=== 36 assays ===
+  native interface drho    +0.0386 [+0.0154,+0.0628]  n=36 cl=31 excludes0=True
+  decoy interface drho     +0.0007 [-0.0033,+0.0046]  n=36 cl=31 excludes0=False
+  native MINUS decoy       +0.0379 [+0.0146,+0.0621]  n=36 cl=31 excludes0=True
+
+  native > decoy in 26/36 assays
+  mean native-decoy distance: 3.2 A vs decoy 3.3 A
+
+==============================================================
+PREDICTION 6 VERDICT: HELD
+
+wrote results/decoy_control_matched.json

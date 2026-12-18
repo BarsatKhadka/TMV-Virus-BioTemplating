@@ -18,3 +18,11 @@ runs; Jaccard of set 1; Jaccard of set 3; fraction of set-1 positions shared.
 Frozen reading: **stable** if Δ Spearman ≥ 0.90 and set-1 Jaccard ≥ 0.70. Below that,
 the sets are reported as sensitive to the choice and §3.18 is revised to say so.
 A numerical-noise floor is not subtracted; thread count is pinned to 4.
+
+## Result, test 1 (chain) — appended after the run
+Second chain `A_21` (6 contacting neighbours, 153 residues). Δ Spearman 0.99998; set 1,
+set 2 and set 3 identical (Jaccard 1.0; 95/99/37 mutations); verdict **STABLE** by the
+frozen rule. **This is a weak test and is reported as one:** the rod is a symmetry
+expansion, so equivalent chains are the same coordinates up to a rigid motion, and
+identical sets are expected. It rules out chain-specific bugs and numerical noise at
+this level; it is not independent evidence. Test 2 (a second TMV entry) is pending.

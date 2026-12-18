@@ -1,0 +1,11 @@
+{
+  "rho_h_vs_model": 0.08299222415561767,
+  "rho_ci_low": -0.03365313959546271,
+  "rho_ci_high": 0.19997717575959534,
+  "top95_overlap_with_set1": 31,
+  "overlap_fraction": 0.3263157894736842,
+  "overlap_null_expected": 3.104575163398693,
+  "hypergeom_p": 9.93949581569728e-25,
+  "top95_model_overlap_with_set1": 31,
+  "set1_median_h_percentile": 0.9250085999312005
+}

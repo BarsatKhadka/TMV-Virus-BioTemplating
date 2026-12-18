@@ -1,0 +1,82 @@
+{
+  "n_mutations": 2907,
+  "n_positions": 153,
+  "agreement_mpnn_vs_mif": {
+    "s_sub": {
+      "rho": 0.8219735982210652,
+      "ci": [
+        0.7711148059359055,
+        0.8623923865200123
+      ],
+      "sign_agreement": 0.8789129686962505
+    },
+    "s_pair": {
+      "rho": 0.7949659143950955,
+      "ci": [
+        0.7376278192256577,
+        0.8434469770175276
+      ],
+      "sign_agreement": 0.8710010319917441
+    },
+    "s_asm": {
+      "rho": 0.7684805667526273,
+      "ci": [
+        0.7118450340606784,
+        0.814988756563904
+      ],
+      "sign_agreement": 0.8699690402476781
+    },
+    "delta": {
+      "rho": 0.5444936098251071,
+      "ci": [
+        0.45904900992785247,
+        0.620819760459357
+      ],
+      "sign_agreement": 0.6494668042655659
+    }
+  },
+  "sets": {
+    "set1": 95,
+    "set1_specific": 92,
+    "set2": 99,
+    "set3": 37,
+    "set3_strict": 15
+  },
+  "set_overlap": {
+    "set1_and_set3": 1,
+    "set2_and_set3": 11,
+    "set1_and_set2": 0
+  },
+  "set1_interface_fraction": 0.9894736842105263,
+  "baseline_interface_fraction": 0.6339869281045751,
+  "literature": [
+    {
+      "mutation": "E50Q",
+      "delta_mpnn": 0.504462480545044,
+      "delta_mif": -0.7033326625823975,
+      "set1": false,
+      "set2": false
+    },
+    {
+      "mutation": "E50R",
+      "delta_mpnn": 2.3053659200668335,
+      "delta_mif": 0.6519689559936523,
+      "set1": false,
+      "set2": false
+    },
+    {
+      "mutation": "D77N",
+      "delta_mpnn": -0.4576411247253418,
+      "delta_mif": -1.384653806686401,
+      "set1": true,
+      "set2": false
+    },
+    {
+      "mutation": "D77R",
+      "delta_mpnn": -0.5265495777130127,
+      "delta_mif": -1.6114525794982906,
+      "set1": false,
+      "set2": false
+    }
+  ]
+}

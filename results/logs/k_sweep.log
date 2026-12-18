@@ -1,0 +1,32 @@
+=== k=16 ===
+model=mpnn weights=v_48_020 out=results/skempi_k16.json
+=== 45 complexes ===
+  mean +0.0537  95% CI [-0.0043, +0.1136]  excludes zero: False
+INTERFACE (COR/SUP/RIM): n=44 clusters=44  8a/8b
+  mean +0.0848  95% CI [+0.0085, +0.1599]  excludes zero: True
+  mean -0.0049  95% CI [-0.0470, +0.0360]  excludes zero: False
+-rwxrwxrwx 1 root root 14689 Dec 18 13:27 results/skempi_k16.json
+=== k=24 ===
+model=mpnn weights=v_48_020 out=results/skempi_k24.json
+=== 45 complexes ===
+  mean +0.0961  95% CI [+0.0277, +0.1663]  excludes zero: True
+INTERFACE (COR/SUP/RIM): n=44 clusters=44  8a/8b
+  mean +0.1010  95% CI [+0.0185, +0.1856]  excludes zero: True
+  mean +0.0130  95% CI [-0.0155, +0.0476]  excludes zero: False
+-rwxrwxrwx 1 root root 14722 Dec 18 13:27 results/skempi_k24.json
+=== k=32 ===
+model=mpnn weights=v_48_020 out=results/skempi_k32.json
+=== 45 complexes ===
+  mean +0.1408  95% CI [+0.0748, +0.2085]  excludes zero: True
+INTERFACE (COR/SUP/RIM): n=44 clusters=44  8a/8b
+  mean +0.1497  95% CI [+0.0693, +0.2302]  excludes zero: True
+  mean +0.0225  95% CI [-0.0098, +0.0561]  excludes zero: False
+-rwxrwxrwx 1 root root 14749 Dec 18 13:28 results/skempi_k32.json
+=== k=48 ===
+model=mpnn weights=v_48_020 out=results/skempi_k48.json
+=== 45 complexes ===
+  mean +0.1744  95% CI [+0.1148, +0.2364]  excludes zero: True
+INTERFACE (COR/SUP/RIM): n=44 clusters=44  8a/8b
+  mean +0.1834  95% CI [+0.1151, +0.2527]  excludes zero: True
+  mean +0.0347  95% CI [+0.0117, +0.0622]  excludes zero: True
+-rwxrwxrwx 1 root root 14650 Dec 18 13:28 results/skempi_k48.json

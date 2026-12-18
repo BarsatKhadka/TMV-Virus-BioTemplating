@@ -1,0 +1,87 @@
+4956 usable single mutations; 60 complexes >= 20
+resuming: 8 complexes already scored
+  [1/60] 1a22 cached
+      only 16 mutations on target chain
+  [2/60] 1a4y skipped
+  [3/60] 1ao7 cached
+  [4/60] 1b41 cached
+  [5/60] 1bp3 cached
+  [6/60] 1brs cached
+  [7/60] 1c4z cached
+      target chain 'I' absent from {'D', 'C', 'B'}
+  [8/60] 1cbw skipped
+  [9/60] 1cho cached
+  [10/60] 1dan cached
+      only 16 mutations on target chain
+  [11/60] 1dqj skipped
+      only 16 mutations on target chain
+  [12/60] 1dvf skipped
+      only 15 mutations on target chain
+  [13/60] 1e50 skipped
+  [14/60] 1eaw n= 20 iface= 10 d_glob=-0.0369 d_iface=-0.1455 d_non=+0.0000
+  [15/60] 1emv n= 34 iface= 21 d_glob=+0.2668 d_iface=+0.3377 d_non=+0.0165
+  [16/60] 1fc2 n= 23 iface= 17 d_glob=-0.0218 d_iface=-0.0590 d_non=+nan
+  [17/60] 1fss n= 25 iface= 25 d_glob=+0.5143 d_iface=+0.5143 d_non=+nan
+  [18/60] 1gc1 n= 54 iface= 18 d_glob=+0.0127 d_iface=+0.0970 d_non=-0.0126
+  [19/60] 1iar n= 36 iface= 27 d_glob=+0.5340 d_iface=+0.5769 d_non=+nan
+  [20/60] 1jrh n= 43 iface= 39 d_glob=+0.0669 d_iface=+0.1242 d_non=+nan
+  [21/60] 1jtd n= 25 iface= 25 d_glob=+0.0762 d_iface=+0.0762 d_non=+nan
+  [22/60] 1jtg n= 96 iface= 93 d_glob=+0.0594 d_iface=+0.0465 d_non=+nan
+  [23/60] 1ktz n= 22 iface= 15 d_glob=+0.1886 d_iface=+0.0214 d_non=+nan
+  [24/60] 1lfd n= 63 iface= 37 d_glob=+0.0794 d_iface=+0.0969 d_non=+0.0639
+  [25/60] 1mhp n= 41 iface= 23 d_glob=+0.2350 d_iface=+0.3902 d_non=+0.0491
+  [26/60] 1mi5 n= 21 iface= 16 d_glob=+0.3433 d_iface=+0.4329 d_non=+nan
+  [27/60] 1oga n= 27 iface= 27 d_glob=+0.2642 d_iface=+0.2642 d_non=+nan
+  [28/60] 1ppf n=203 iface=203 d_glob=+0.5266 d_iface=+0.5266 d_non=+nan
+  [29/60] 1r0r n=205 iface=204 d_glob=+0.1892 d_iface=+0.1900 d_non=+nan
+  [30/60] 1tm1 n= 22 iface= 19 d_glob=-0.1669 d_iface=-0.1934 d_non=+nan
+  [31/60] 1vfb n= 27 iface= 21 d_glob=+0.0513 d_iface=-0.0039 d_non=+nan
+      only 10 mutations on target chain
+  [32/60] 2ak4 skipped
+  [33/60] 2bnr n= 25 iface= 18 d_glob=+0.1523 d_iface=+0.2850 d_non=+nan
+  [34/60] 2ftl n= 32 iface= 29 d_glob=+0.7462 d_iface=+0.7826 d_non=+nan
+  [35/60] 2g2u n= 25 iface= 24 d_glob=-0.1246 d_iface=-0.1165 d_non=+nan
+  [36/60] 2jel n= 44 iface= 22 d_glob=+0.1162 d_iface=+0.1575 d_non=+0.0000
+      only 19 mutations on target chain
+  [37/60] 2nyy skipped
+  [38/60] 2wpt n= 26 iface= 26 d_glob=+0.2240 d_iface=+0.2240 d_non=+nan
+  [39/60] 3bn9 n= 20 iface= 13 d_glob=+0.4092 d_iface=+0.5502 d_non=+nan
+  [40/60] 3bt1 n=245 iface= 51 d_glob=+0.0184 d_iface=+0.0534 d_non=+0.0113
+  [41/60] 3c60 n= 24 iface= 11 d_glob=+0.0515 d_iface=+0.1797 d_non=+0.0891
+  [42/60] 3hfm n= 67 iface= 67 d_glob=-0.0676 d_iface=-0.0676 d_non=+nan
+  [43/60] 3mzg n= 73 iface= 45 d_glob=+0.0000 d_iface=+0.0000 d_non=+0.0000
+  [44/60] 3ngb n= 31 iface= 31 d_glob=+0.0637 d_iface=+0.0637 d_non=+nan
+  [45/60] 3nps n= 20 iface=  9 d_glob=+0.1722 d_iface=+nan d_non=+0.0319
+  [46/60] 3qhy n= 25 iface= 25 d_glob=-0.0319 d_iface=-0.0319 d_non=+nan
+      only 9 mutations on target chain
+  [47/60] 3qib skipped
+  [48/60] 3s9d n=108 iface= 60 d_glob=+0.1362 d_iface=-0.0223 d_non=+0.0062
+      only 14 mutations on target chain
+  [49/60] 3se4 skipped
+      only 17 mutations survived wt check
+  [50/60] 3se8 skipped
+      only 19 mutations on target chain
+  [51/60] 3se9 skipped
+  [52/60] 3sgb n=204 iface=203 d_glob=+0.5907 d_iface=+0.5885 d_non=+nan
+      target chain 'C' absent from {'D', 'E', 'F'}
+  [53/60] 3szk skipped
+  [54/60] 4g0n n= 31 iface= 30 d_glob=-0.1880 d_iface=-0.1921 d_non=+nan
+      only 18 mutations on target chain
+  [55/60] 4i77 skipped
+  [56/60] 4nkq n= 31 iface= 13 d_glob=+0.0246 d_iface=-0.0661 d_non=+0.0062
+  [57/60] 4p23 n= 24 iface= 10 d_glob=+0.1114 d_iface=+0.0245 d_non=+0.0326
+      target chain 'D' absent from {'A', 'B'}
+  [58/60] 4p5t skipped
+      only 12 mutations on target chain
+  [59/60] 4pwx skipped
+  [60/60] 4rs1 n= 27 iface= 26 d_glob=+0.3005 d_iface=+0.2914 d_non=+nan
+
+=== 45 complexes ===
+global: n=45 clusters=45  
+  mean +0.1744  95% CI [+0.1148, +0.2364]  excludes zero: True
+INTERFACE (COR/SUP/RIM): n=44 clusters=44  8a/8b
+  mean +0.1834  95% CI [+0.1151, +0.2527]  excludes zero: True
+non-interface (SUR/INT): n=17 clusters=17  8c
+  mean +0.0347  95% CI [+0.0117, +0.0622]  excludes zero: True
+
+wrote results/skempi_arm.json

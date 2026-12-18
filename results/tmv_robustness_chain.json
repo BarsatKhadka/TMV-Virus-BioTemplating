@@ -1,0 +1,28 @@
+{
+  "n_common": 2907,
+  "rho_delta_mean": 0.9999765191643768,
+  "rho_delta_mpnn": 0.999999968737322,
+  "rho_s_asm_mpnn": 0.9999999872995371,
+  "rho_delta_mif": 0.9999623274961703,
+  "rho_s_asm_mif": 0.9999914204709524,
+  "set1": {
+    "jaccard": 1.0,
+    "n_a": 95,
+    "n_b": 95,
+    "n_both": 95
+  },
+  "set2": {
+    "jaccard": 1.0,
+    "n_a": 99,
+    "n_b": 99,
+    "n_both": 99
+  },
+  "set3": {
+    "jaccard": 1.0,
+    "n_a": 37,
+    "n_b": 37,
+    "n_both": 37
+  },
+  "set1_positions_shared": 1.0,
+  "verdict": "STABLE"
+}

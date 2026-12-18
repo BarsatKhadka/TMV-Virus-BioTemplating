@@ -1,0 +1,703 @@
+[
+  {
+    "pdb": "6sae",
+    "label": "H   TMV 2130-mer (reference)",
+    "target": "A_18",
+    "n_neighbours": 6,
+    "baseline": 0.5294117647058824,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 153,
+        "recovery": 0.5294117647058824,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 306,
+        "recovery": 0.5359477124183006,
+        "d_recovery": 0.006535947712418277,
+        "step_gain": 0.006535947712418277,
+        "added_residues": 153,
+        "added_contacts": 231,
+        "contact_density": 1.5098039215686274
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 459,
+        "recovery": 0.5359477124183006,
+        "d_recovery": 0.006535947712418277,
+        "step_gain": 0.0,
+        "added_residues": 153,
+        "added_contacts": 231,
+        "contact_density": 1.5098039215686274
+      },
+      {
+        "k": 3,
+        "chains": 4,
+        "residues": 612,
+        "recovery": 0.5228758169934641,
+        "d_recovery": -0.006535947712418277,
+        "step_gain": -0.013071895424836555,
+        "added_residues": 153,
+        "added_contacts": 77,
+        "contact_density": 0.5032679738562091
+      },
+      {
+        "k": 4,
+        "chains": 5,
+        "residues": 765,
+        "recovery": 0.5294117647058824,
+        "d_recovery": 0.0,
+        "step_gain": 0.006535947712418277,
+        "added_residues": 153,
+        "added_contacts": 77,
+        "contact_density": 0.5032679738562091
+      },
+      {
+        "k": 5,
+        "chains": 6,
+        "residues": 918,
+        "recovery": 0.5098039215686274,
+        "d_recovery": -0.019607843137254943,
+        "step_gain": -0.019607843137254943,
+        "added_residues": 153,
+        "added_contacts": 23,
+        "contact_density": 0.1503267973856209
+      },
+      {
+        "k": 6,
+        "chains": 7,
+        "residues": 1071,
+        "recovery": 0.49673202614379086,
+        "d_recovery": -0.0326797385620915,
+        "step_gain": -0.013071895424836555,
+        "added_residues": 153,
+        "added_contacts": 23,
+        "contact_density": 0.1503267973856209
+      }
+    ],
+    "peak_k": 1,
+    "monotone": false,
+    "decline_from_peak": 0.039215686274509776
+  },
+  {
+    "pdb": "6e9d",
+    "label": "I   AAV2 capsid 60-mer [CAPSD_AAV2S_Sinai_2021]",
+    "target": "A",
+    "n_neighbours": 7,
+    "baseline": 0.5666666666666667,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 510,
+        "recovery": 0.5666666666666667,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 1020,
+        "recovery": 0.5588235294117647,
+        "d_recovery": -0.007843137254901933,
+        "step_gain": -0.007843137254901933,
+        "added_residues": 510,
+        "added_contacts": 362,
+        "contact_density": 0.7098039215686275
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 1530,
+        "recovery": 0.5647058823529412,
+        "d_recovery": -0.0019607843137254832,
+        "step_gain": 0.00588235294117645,
+        "added_residues": 510,
+        "added_contacts": 361,
+        "contact_density": 0.707843137254902
+      },
+      {
+        "k": 3,
+        "chains": 4,
+        "residues": 2040,
+        "recovery": 0.5980392156862745,
+        "d_recovery": 0.03137254901960784,
+        "step_gain": 0.033333333333333326,
+        "added_residues": 510,
+        "added_contacts": 906,
+        "contact_density": 1.776470588235294
+      },
+      {
+        "k": 4,
+        "chains": 5,
+        "residues": 2550,
+        "recovery": 0.5745098039215686,
+        "d_recovery": 0.007843137254901933,
+        "step_gain": -0.02352941176470591,
+        "added_residues": 510,
+        "added_contacts": 905,
+        "contact_density": 1.7745098039215685
+      },
+      {
+        "k": 5,
+        "chains": 6,
+        "residues": 3060,
+        "recovery": 0.5647058823529412,
+        "d_recovery": -0.0019607843137254832,
+        "step_gain": -0.009803921568627416,
+        "added_residues": 510,
+        "added_contacts": 175,
+        "contact_density": 0.3431372549019608
+      },
+      {
+        "k": 6,
+        "chains": 7,
+        "residues": 3570,
+        "recovery": 0.5607843137254902,
+        "d_recovery": -0.00588235294117645,
+        "step_gain": -0.0039215686274509665,
+        "added_residues": 510,
+        "added_contacts": 9,
+        "contact_density": 0.01764705882352941
+      },
+      {
+        "k": 7,
+        "chains": 8,
+        "residues": 4080,
+        "recovery": 0.5529411764705883,
+        "d_recovery": -0.013725490196078383,
+        "step_gain": -0.007843137254901933,
+        "added_residues": 510,
+        "added_contacts": 9,
+        "contact_density": 0.01764705882352941
+      }
+    ],
+    "peak_k": 3,
+    "monotone": false,
+    "decline_from_peak": 0.045098039215686225
+  },
+  {
+    "pdb": "5kua",
+    "label": "H   pilin filament 26-mer [A0A1I9GEU1_NEIME_Kennouche_2019]",
+    "target": "H",
+    "n_neighbours": 8,
+    "baseline": 0.422360248447205,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 161,
+        "recovery": 0.422360248447205,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 322,
+        "recovery": 0.3416149068322981,
+        "d_recovery": -0.08074534161490687,
+        "step_gain": -0.08074534161490687,
+        "added_residues": 161,
+        "added_contacts": 187,
+        "contact_density": 1.1614906832298137
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 483,
+        "recovery": 0.32298136645962733,
+        "d_recovery": -0.09937888198757766,
+        "step_gain": -0.018633540372670787,
+        "added_residues": 161,
+        "added_contacts": 187,
+        "contact_density": 1.1614906832298137
+      },
+      {
+        "k": 3,
+        "chains": 4,
+        "residues": 644,
+        "recovery": 0.32919254658385094,
+        "d_recovery": -0.09316770186335405,
+        "step_gain": 0.006211180124223614,
+        "added_residues": 161,
+        "added_contacts": 50,
+        "contact_density": 0.3105590062111801
+      },
+      {
+        "k": 4,
+        "chains": 5,
+        "residues": 805,
+        "recovery": 0.32919254658385094,
+        "d_recovery": -0.09316770186335405,
+        "step_gain": 0.0,
+        "added_residues": 161,
+        "added_contacts": 50,
+        "contact_density": 0.3105590062111801
+      },
+      {
+        "k": 5,
+        "chains": 6,
+        "residues": 966,
+        "recovery": 0.2981366459627329,
+        "d_recovery": -0.12422360248447206,
+        "step_gain": -0.031055900621118016,
+        "added_residues": 161,
+        "added_contacts": 139,
+        "contact_density": 0.8633540372670807
+      },
+      {
+        "k": 6,
+        "chains": 7,
+        "residues": 1127,
+        "recovery": 0.30434782608695654,
+        "d_recovery": -0.11801242236024845,
+        "step_gain": 0.006211180124223614,
+        "added_residues": 161,
+        "added_contacts": 139,
+        "contact_density": 0.8633540372670807
+      },
+      {
+        "k": 7,
+        "chains": 8,
+        "residues": 1288,
+        "recovery": 0.2981366459627329,
+        "d_recovery": -0.12422360248447206,
+        "step_gain": -0.006211180124223614,
+        "added_residues": 161,
+        "added_contacts": 31,
+        "contact_density": 0.19254658385093168
+      },
+      {
+        "k": 8,
+        "chains": 9,
+        "residues": 1449,
+        "recovery": 0.2919254658385093,
+        "d_recovery": -0.13043478260869568,
+        "step_gain": -0.006211180124223614,
+        "added_residues": 161,
+        "added_contacts": 31,
+        "contact_density": 0.19254658385093168
+      }
+    ],
+    "peak_k": 0,
+    "monotone": false,
+    "decline_from_peak": 0.13043478260869568
+  },
+  {
+    "pdb": "6ezm",
+    "label": "O   HIS7 24-mer [HIS7_YEAST_Pokusaeva_2019]",
+    "target": "U",
+    "n_neighbours": 5,
+    "baseline": 0.6037735849056604,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 212,
+        "recovery": 0.6037735849056604,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 424,
+        "recovery": 0.5660377358490566,
+        "d_recovery": -0.037735849056603765,
+        "step_gain": -0.037735849056603765,
+        "added_residues": 212,
+        "added_contacts": 69,
+        "contact_density": 0.32547169811320753
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 636,
+        "recovery": 0.5613207547169812,
+        "d_recovery": -0.04245283018867918,
+        "step_gain": -0.004716981132075415,
+        "added_residues": 212,
+        "added_contacts": 69,
+        "contact_density": 0.32547169811320753
+      },
+      {
+        "k": 3,
+        "chains": 4,
+        "residues": 848,
+        "recovery": 0.5801886792452831,
+        "d_recovery": -0.023584905660377298,
+        "step_gain": 0.018867924528301883,
+        "added_residues": 212,
+        "added_contacts": 44,
+        "contact_density": 0.20754716981132076
+      },
+      {
+        "k": 4,
+        "chains": 5,
+        "residues": 1060,
+        "recovery": 0.5754716981132075,
+        "d_recovery": -0.028301886792452824,
+        "step_gain": -0.004716981132075526,
+        "added_residues": 212,
+        "added_contacts": 115,
+        "contact_density": 0.5424528301886793
+      },
+      {
+        "k": 5,
+        "chains": 6,
+        "residues": 1272,
+        "recovery": 0.589622641509434,
+        "d_recovery": -0.014150943396226356,
+        "step_gain": 0.014150943396226467,
+        "added_residues": 212,
+        "added_contacts": 112,
+        "contact_density": 0.5283018867924528
+      }
+    ],
+    "peak_k": 0,
+    "monotone": false,
+    "decline_from_peak": 0.014150943396226356
+  },
+  {
+    "pdb": "9euu",
+    "label": "C2  a-synuclein fibril 18-mer [SYUA_HUMAN_Newberry_2020]",
+    "target": "C",
+    "n_neighbours": 8,
+    "baseline": 0.4426229508196721,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 61,
+        "recovery": 0.4426229508196721,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 122,
+        "recovery": 0.36065573770491804,
+        "d_recovery": -0.08196721311475408,
+        "step_gain": -0.08196721311475408,
+        "added_residues": 61,
+        "added_contacts": 399,
+        "contact_density": 6.540983606557377
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 183,
+        "recovery": 0.3770491803278688,
+        "d_recovery": -0.0655737704918033,
+        "step_gain": 0.016393442622950782,
+        "added_residues": 61,
+        "added_contacts": 400,
+        "contact_density": 6.557377049180328
+      },
+      {
+        "k": 3,
+        "chains": 4,
+        "residues": 244,
+        "recovery": 0.4426229508196721,
+        "d_recovery": 0.0,
+        "step_gain": 0.0655737704918033,
+        "added_residues": 61,
+        "added_contacts": 23,
+        "contact_density": 0.3770491803278688
+      },
+      {
+        "k": 4,
+        "chains": 5,
+        "residues": 305,
+        "recovery": 0.4426229508196721,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 61,
+        "added_contacts": 23,
+        "contact_density": 0.3770491803278688
+      },
+      {
+        "k": 5,
+        "chains": 6,
+        "residues": 366,
+        "recovery": 0.4098360655737705,
+        "d_recovery": -0.03278688524590162,
+        "step_gain": -0.03278688524590162,
+        "added_residues": 61,
+        "added_contacts": 90,
+        "contact_density": 1.4754098360655739
+      },
+      {
+        "k": 6,
+        "chains": 7,
+        "residues": 427,
+        "recovery": 0.4098360655737705,
+        "d_recovery": -0.03278688524590162,
+        "step_gain": 0.0,
+        "added_residues": 61,
+        "added_contacts": 89,
+        "contact_density": 1.459016393442623
+      },
+      {
+        "k": 7,
+        "chains": 8,
+        "residues": 488,
+        "recovery": 0.4098360655737705,
+        "d_recovery": -0.03278688524590162,
+        "step_gain": 0.0,
+        "added_residues": 61,
+        "added_contacts": 10,
+        "contact_density": 0.16393442622950818
+      },
+      {
+        "k": 8,
+        "chains": 9,
+        "residues": 549,
+        "recovery": 0.4098360655737705,
+        "d_recovery": -0.03278688524590162,
+        "step_gain": 0.0,
+        "added_residues": 61,
+        "added_contacts": 8,
+        "contact_density": 0.13114754098360656
+      }
+    ],
+    "peak_k": 0,
+    "monotone": false,
+    "decline_from_peak": 0.03278688524590162
+  },
+  {
+    "pdb": "9r5x",
+    "label": "D3  amidase 6-mer [AMIE_PSEAE_Wrenbeck_2017]",
+    "target": "B",
+    "n_neighbours": 4,
+    "baseline": 0.5764705882352941,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 340,
+        "recovery": 0.5764705882352941,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 680,
+        "recovery": 0.6441176470588236,
+        "d_recovery": 0.0676470588235295,
+        "step_gain": 0.0676470588235295,
+        "added_residues": 340,
+        "added_contacts": 755,
+        "contact_density": 2.2205882352941178
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 1020,
+        "recovery": 0.6470588235294118,
+        "d_recovery": 0.07058823529411773,
+        "step_gain": 0.002941176470588225,
+        "added_residues": 340,
+        "added_contacts": 176,
+        "contact_density": 0.5176470588235295
+      },
+      {
+        "k": 3,
+        "chains": 4,
+        "residues": 1360,
+        "recovery": 0.65,
+        "d_recovery": 0.07352941176470595,
+        "step_gain": 0.002941176470588225,
+        "added_residues": 340,
+        "added_contacts": 176,
+        "contact_density": 0.5176470588235295
+      },
+      {
+        "k": 4,
+        "chains": 5,
+        "residues": 1700,
+        "recovery": 0.6558823529411765,
+        "d_recovery": 0.0794117647058824,
+        "step_gain": 0.00588235294117645,
+        "added_residues": 340,
+        "added_contacts": 146,
+        "contact_density": 0.4294117647058823
+      }
+    ],
+    "peak_k": 4,
+    "monotone": true,
+    "decline_from_peak": 0.0
+  },
+  {
+    "pdb": "1xxa",
+    "label": "D3  ArgR 6-mer [ARGR_ECOLI_Tsuboyama_2023]",
+    "target": "A",
+    "n_neighbours": 4,
+    "baseline": 0.4647887323943662,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 71,
+        "recovery": 0.4647887323943662,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 142,
+        "recovery": 0.4788732394366197,
+        "d_recovery": 0.014084507042253502,
+        "step_gain": 0.014084507042253502,
+        "added_residues": 71,
+        "added_contacts": 51,
+        "contact_density": 0.7183098591549296
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 215,
+        "recovery": 0.4507042253521127,
+        "d_recovery": -0.014084507042253502,
+        "step_gain": -0.028169014084507005,
+        "added_residues": 73,
+        "added_contacts": 88,
+        "contact_density": 1.2054794520547945
+      },
+      {
+        "k": 3,
+        "chains": 4,
+        "residues": 287,
+        "recovery": 0.5070422535211268,
+        "d_recovery": 0.04225352112676056,
+        "step_gain": 0.056338028169014065,
+        "added_residues": 72,
+        "added_contacts": 88,
+        "contact_density": 1.2222222222222223
+      },
+      {
+        "k": 4,
+        "chains": 5,
+        "residues": 358,
+        "recovery": 0.49295774647887325,
+        "d_recovery": 0.02816901408450706,
+        "step_gain": -0.014084507042253502,
+        "added_residues": 71,
+        "added_contacts": 4,
+        "contact_density": 0.056338028169014086
+      }
+    ],
+    "peak_k": 3,
+    "monotone": false,
+    "decline_from_peak": 0.014084507042253502
+  },
+  {
+    "pdb": "2cge",
+    "label": "D3  Hsp90 6-mer [HSP82_YEAST x3 assays]",
+    "target": "A",
+    "n_neighbours": 5,
+    "baseline": 0.4962962962962963,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 405,
+        "recovery": 0.4962962962962963,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 810,
+        "recovery": 0.47901234567901235,
+        "d_recovery": -0.01728395061728394,
+        "step_gain": -0.01728395061728394,
+        "added_residues": 405,
+        "added_contacts": 78,
+        "contact_density": 0.1925925925925926
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 1215,
+        "recovery": 0.4740740740740741,
+        "d_recovery": -0.0222222222222222,
+        "step_gain": -0.00493827160493826,
+        "added_residues": 405,
+        "added_contacts": 85,
+        "contact_density": 0.20987654320987653
+      },
+      {
+        "k": 3,
+        "chains": 4,
+        "residues": 1620,
+        "recovery": 0.47160493827160493,
+        "d_recovery": -0.024691358024691357,
+        "step_gain": -0.002469135802469158,
+        "added_residues": 405,
+        "added_contacts": 228,
+        "contact_density": 0.562962962962963
+      },
+      {
+        "k": 4,
+        "chains": 5,
+        "residues": 2025,
+        "recovery": 0.4641975308641975,
+        "d_recovery": -0.032098765432098775,
+        "step_gain": -0.007407407407407418,
+        "added_residues": 405,
+        "added_contacts": 146,
+        "contact_density": 0.36049382716049383
+      },
+      {
+        "k": 5,
+        "chains": 6,
+        "residues": 2430,
+        "recovery": 0.4740740740740741,
+        "d_recovery": -0.0222222222222222,
+        "step_gain": 0.009876543209876576,
+        "added_residues": 405,
+        "added_contacts": 16,
+        "contact_density": 0.03950617283950617
+      }
+    ],
+    "peak_k": 0,
+    "monotone": false,
+    "decline_from_peak": 0.0222222222222222
+  }
+]

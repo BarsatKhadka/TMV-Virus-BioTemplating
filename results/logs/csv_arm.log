@@ -1,0 +1,102 @@
+model=mpnn weights=v_48_020 out=results/skempi_csv_arm.json
+4068 usable single mutations; 53 complexes >= 20
+      only 0 mutations survived wt check
+  [1/53] 1a22 skipped
+      only 16 mutations on target chain
+  [2/53] 1a4y skipped
+  [3/53] 1ao7 n= 23 iface= 23 d_glob=+0.0178 d_iface=+0.0178 d_non=+nan
+  [4/53] 1b41 n= 20 iface= 20 d_glob=+0.4498 d_iface=+0.4498 d_non=+nan
+  [5/53] 1bp3 n= 26 iface=  9 d_glob=+0.0918 d_iface=+nan d_non=-0.0111
+      numbering offset +2 applied (21/21 wt matches vs 0 unshifted)
+  [6/53] 1brs n= 21 iface= 20 d_glob=+0.1429 d_iface=+0.1655 d_non=+nan
+      numbering offset +3 applied (26/26 wt matches vs 0 unshifted)
+  [7/53] 1c4z n= 26 iface= 23 d_glob=+0.2496 d_iface=+0.2160 d_non=+nan
+      target chain 'I' absent from {'C', 'B', 'D'}
+  [8/53] 1cbw skipped
+      numbering offset +3 applied (190/190 wt matches vs 19 unshifted)
+  [9/53] 1cho n=190 iface=189 d_glob=+0.4250 d_iface=+0.4247 d_non=+nan
+      only 0 mutations survived wt check
+  [10/53] 1dan skipped
+      only 11 mutations on target chain
+  [11/53] 1dqj skipped
+      only 10 mutations on target chain
+  [12/53] 1dvf skipped
+      only 1 mutations survived wt check
+  [13/53] 1eaw skipped
+      numbering offset +2 applied (34/34 wt matches vs 2 unshifted)
+  [14/53] 1emv n= 34 iface= 21 d_glob=+0.2668 d_iface=+0.3377 d_non=+0.0165
+  [15/53] 1fss n= 20 iface= 20 d_glob=+0.4677 d_iface=+0.4677 d_non=+nan
+  [16/53] 1gc1 n= 54 iface= 18 d_glob=+0.0127 d_iface=+0.0970 d_non=-0.0126
+  [17/53] 1iar n= 36 iface= 27 d_glob=+0.5340 d_iface=+0.5769 d_non=+nan
+      numbering offset +10 applied (24/24 wt matches vs 4 unshifted)
+  [18/53] 1jrh n= 24 iface= 21 d_glob=+0.0426 d_iface=+0.0948 d_non=+nan
+      numbering offset +38 applied (25/25 wt matches vs 1 unshifted)
+  [19/53] 1jtd n= 25 iface= 25 d_glob=+0.0762 d_iface=+0.0762 d_non=+nan
+  [20/53] 1jtg n= 30 iface= 27 d_glob=+0.0467 d_iface=+0.0000 d_non=+nan
+      numbering offset +24 applied (22/22 wt matches vs 0 unshifted)
+  [21/53] 1ktz n= 22 iface= 15 d_glob=+0.1886 d_iface=+0.0214 d_non=+nan
+      numbering offset +13 applied (26/26 wt matches vs 0 unshifted)
+  [22/53] 1lfd n= 26 iface= 15 d_glob=+0.1258 d_iface=+0.1893 d_non=+0.1182
+  [23/53] 1mhp n= 28 iface= 19 d_glob=+0.2804 d_iface=+0.3631 d_non=+nan
+      only 13 mutations on target chain
+  [24/53] 1mi5 skipped
+  [25/53] 1oga n= 26 iface= 17 d_glob=+0.1029 d_iface=+0.1814 d_non=+nan
+  [26/53] 1ppf n=190 iface=190 d_glob=+0.5037 d_iface=+0.5037 d_non=+nan
+      numbering offset +5 applied (191/191 wt matches vs 0 unshifted)
+  [27/53] 1r0r n=191 iface=190 d_glob=+0.1730 d_iface=+0.1736 d_non=+nan
+  [28/53] 1vfb n= 22 iface= 16 d_glob=+0.0599 d_iface=+0.0382 d_non=+nan
+      only 9 mutations on target chain
+  [29/53] 2ak4 skipped
+  [30/53] 2bnr n= 25 iface= 18 d_glob=+0.1523 d_iface=+0.2850 d_non=+nan
+  [31/53] 2g2u n= 24 iface= 23 d_glob=-0.0583 d_iface=-0.0435 d_non=+nan
+  [32/53] 2jel n= 40 iface= 18 d_glob=+0.0707 d_iface=+0.2113 d_non=+0.0000
+      only 19 mutations on target chain
+  [33/53] 2nyy skipped
+      only 14 mutations on target chain
+  [34/53] 2wpt skipped
+      only 1 mutations survived wt check
+  [35/53] 3bn9 skipped
+  [36/53] 3bt1 n= 84 iface= 31 d_glob=+0.0376 d_iface=+0.1044 d_non=-0.0165
+      only 9 mutations survived wt check
+  [37/53] 3c60 skipped
+  [38/53] 3hfm n= 42 iface= 42 d_glob=-0.1488 d_iface=-0.1488 d_non=+nan
+      only 10 mutations survived wt check
+  [39/53] 3ngb skipped
+      only 1 mutations survived wt check
+  [40/53] 3nps skipped
+      numbering offset +40 applied (25/25 wt matches vs 2 unshifted)
+  [41/53] 3qhy n= 25 iface= 25 d_glob=-0.0319 d_iface=-0.0319 d_non=+nan
+      only 9 mutations on target chain
+  [42/53] 3qib skipped
+      only 2 mutations survived wt check
+  [43/53] 3s9d skipped
+      only 12 mutations on target chain
+  [44/53] 3se4 skipped
+      only 4 mutations survived wt check
+  [45/53] 3se8 skipped
+      only 19 mutations on target chain
+  [46/53] 3se9 skipped
+      numbering offset +6 applied (191/191 wt matches vs 0 unshifted)
+  [47/53] 3sgb n=191 iface=190 d_glob=+0.5787 d_iface=+0.5764 d_non=+nan
+      target chain 'C' absent from {'E', 'D', 'F'}
+  [48/53] 3szk skipped
+      only 17 mutations on target chain
+  [49/53] 4g0n skipped
+      only 0 mutations survived wt check
+  [50/53] 4nkq skipped
+      only 0 mutations survived wt check
+  [51/53] 4p23 skipped
+      target chain 'D' absent from {'B', 'A'}
+  [52/53] 4p5t skipped
+      only 0 mutations survived wt check
+  [53/53] 4rs1 skipped
+
+=== 27 complexes ===
+global: n=27 clusters=27  
+  mean +0.1799  95% CI [+0.1100, +0.2544]  excludes zero: True
+INTERFACE (COR/SUP/RIM): n=26 clusters=26  8a/8b
+  mean +0.2057  95% CI [+0.1307, +0.2827]  excludes zero: True
+non-interface (SUR/INT): n=6 clusters=6  8c
+  mean +0.0157  95% CI [-0.0116, +0.0591]  excludes zero: False
+
+wrote results/skempi_csv_arm.json

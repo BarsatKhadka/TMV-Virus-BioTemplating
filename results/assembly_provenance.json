@@ -1,0 +1,399 @@
+{
+  "counts": {
+    "author_and_software_defined_assembly": 42,
+    "software_defined_assembly": 5,
+    "author_defined_assembly": 31
+  },
+  "rows": [
+    {
+      "pdb": "1a22",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 2
+    },
+    {
+      "pdb": "1ao7",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 2
+    },
+    {
+      "pdb": "1b41",
+      "assembly1_details": "software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1bp3",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1brs",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 3
+    },
+    {
+      "pdb": "1c0p",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1c4z",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1cho",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1dan",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1eaw",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 2
+    },
+    {
+      "pdb": "1emv",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1fc2",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1fss",
+      "assembly1_details": "software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1gc1",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1gri",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1iar",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1jrh",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1jtd",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1jtg",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 2
+    },
+    {
+      "pdb": "1ktz",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1lfd",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 2
+    },
+    {
+      "pdb": "1mhp",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 2
+    },
+    {
+      "pdb": "1mi5",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1nd4",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1oga",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1oth",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1ppf",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1r0r",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "1tm1",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 2
+    },
+    {
+      "pdb": "1vfb",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "2bnr",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "2ftl",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 5
+    },
+    {
+      "pdb": "2g2u",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "2g3o",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 3
+    },
+    {
+      "pdb": "2grr",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "2jel",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "2wpt",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "2xkx",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "2xky",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "37lu",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "3bdn",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "3bn9",
+      "assembly1_details": "software_defined_assembly",
+      "n_assemblies": 2
+    },
+    {
+      "pdb": "3bt1",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "3c60",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 2
+    },
+    {
+      "pdb": "3hfm",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "3mzg",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "3ngb",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 4
+    },
+    {
+      "pdb": "3nps",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "3qhy",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "3s9d",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 2
+    },
+    {
+      "pdb": "3sgb",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "4g0n",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "4nkq",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "4p23",
+      "assembly1_details": "software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "4rs1",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "4zfv",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "5ceg",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "5ibp",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "5kua",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "5v6z",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "6e9d",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "6ezm",
+      "assembly1_details": "software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "7b67",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "7ocy",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "7um2",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "8a5v",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 4
+    },
+    {
+      "pdb": "8cg3",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "8cxq",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "8io4",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "8kf4",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "8rb1",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "8ut7",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "9hco",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "9hjc",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "9mxd",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "9q3l",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "9r5x",
+      "assembly1_details": "author_defined_assembly",
+      "n_assemblies": 1
+    },
+    {
+      "pdb": "9sq0",
+      "assembly1_details": "author_and_software_defined_assembly",
+      "n_assemblies": 1
+    }
+  ]
+}

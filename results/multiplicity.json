@@ -1,0 +1,596 @@
+{
+  "n_intervals": 84,
+  "n_excluding_zero": 50,
+  "expected_false_positives_global_null": 4.2,
+  "note": "Estimates are NOT independent: strata nest within the same assays, architectures score the same structures, checkpoints differ only in training noise. The expectation is a crude benchmark, not a calibrated null.",
+  "intervals": [
+    {
+      "path": "/proteingym_mpnn/global",
+      "mean": 0.004926482293503202,
+      "ci_low": -0.00231013191229803,
+      "ci_high": 0.013073118233670923,
+      "excludes_zero": false
+    },
+    {
+      "path": "/proteingym_mpnn/interface",
+      "mean": 0.029869297603207112,
+      "ci_low": 0.005021413021636865,
+      "ci_high": 0.05673675521097236,
+      "excludes_zero": true
+    },
+    {
+      "path": "/proteingym_mpnn/non_interface",
+      "mean": -0.0012312545917050283,
+      "ci_low": -0.003445989357298117,
+      "ci_high": 0.0010787720814524318,
+      "excludes_zero": false
+    },
+    {
+      "path": "/proteingym_mpnn/paired",
+      "mean": 0.03408256492953352,
+      "ci_low": 0.006070194887763251,
+      "ci_high": 0.06376153127683544,
+      "excludes_zero": true
+    },
+    {
+      "path": "/proteingym_esmif/global",
+      "mean": 0.011356151383169307,
+      "ci_low": -0.008883898640187394,
+      "ci_high": 0.039746528420644564,
+      "excludes_zero": false
+    },
+    {
+      "path": "/proteingym_esmif/interface",
+      "mean": 0.029033422072619584,
+      "ci_low": -0.0024693696884135856,
+      "ci_high": 0.06258359937879941,
+      "excludes_zero": false
+    },
+    {
+      "path": "/proteingym_esmif/non_interface",
+      "mean": -0.0014939732791154382,
+      "ci_low": -0.00843727567119404,
+      "ci_high": 0.004904684690962093,
+      "excludes_zero": false
+    },
+    {
+      "path": "/proteingym_esmif/paired",
+      "mean": 0.024976193504537367,
+      "ci_low": -0.0011609417716493774,
+      "ci_high": 0.051364822122358676,
+      "excludes_zero": false
+    },
+    {
+      "path": "/skempi_mpnn_v020/global",
+      "mean": 0.1744375309081092,
+      "ci_low": 0.11478509828384038,
+      "ci_high": 0.2363546308744553,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_v020/interface",
+      "mean": 0.18341098185291588,
+      "ci_low": 0.11512903074391412,
+      "ci_high": 0.2527356749421012,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_v020/non_interface",
+      "mean": 0.03467911908026896,
+      "ci_low": 0.011749867546058024,
+      "ci_high": 0.062226081032145816,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_v020/paired",
+      "mean": 0.07400710486853954,
+      "ci_low": 0.0040359679082811245,
+      "ci_high": 0.14782524805444483,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_v002/global",
+      "mean": 0.19035775158510376,
+      "ci_low": 0.12786776110744683,
+      "ci_high": 0.2545268679977481,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_v002/interface",
+      "mean": 0.2034444528332429,
+      "ci_low": 0.13189342305783222,
+      "ci_high": 0.2756659033780826,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_v002/non_interface",
+      "mean": 0.004084557384442358,
+      "ci_low": -0.02629211673333011,
+      "ci_high": 0.037791967113888755,
+      "excludes_zero": false
+    },
+    {
+      "path": "/skempi_mpnn_v002/paired",
+      "mean": 0.13438811905113732,
+      "ci_low": 0.04753160285803247,
+      "ci_high": 0.22312237375017538,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_v030/global",
+      "mean": 0.16590826756006605,
+      "ci_low": 0.1022591939333704,
+      "ci_high": 0.22839127891839214,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_v030/interface",
+      "mean": 0.17289782900068357,
+      "ci_low": 0.10027594991782769,
+      "ci_high": 0.2440729361458801,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_v030/non_interface",
+      "mean": -0.011245028210613383,
+      "ci_low": -0.04578303845497669,
+      "ci_high": 0.021426152398853857,
+      "excludes_zero": false
+    },
+    {
+      "path": "/skempi_mpnn_v030/paired",
+      "mean": 0.1338197053159909,
+      "ci_low": 0.020950290811984667,
+      "ci_high": 0.2495802347723465,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_soluble/global",
+      "mean": 0.1918177720847267,
+      "ci_low": 0.13166546272225224,
+      "ci_high": 0.2550315857459162,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_soluble/interface",
+      "mean": 0.186309151950058,
+      "ci_low": 0.11465948284883744,
+      "ci_high": 0.260708749243139,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mpnn_soluble/non_interface",
+      "mean": 0.009995360029090992,
+      "ci_low": -0.008359709170352916,
+      "ci_high": 0.03052923415091252,
+      "excludes_zero": false
+    },
+    {
+      "path": "/skempi_mpnn_soluble/paired",
+      "mean": 0.05386840071834367,
+      "ci_low": -0.03201731602142184,
+      "ci_high": 0.1409405855477269,
+      "excludes_zero": false
+    },
+    {
+      "path": "/skempi_esmif/global",
+      "mean": 0.12365033432181008,
+      "ci_low": 0.07420115934217465,
+      "ci_high": 0.17070021390121917,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_esmif/interface",
+      "mean": 0.1399564309532135,
+      "ci_low": 0.08817440359759479,
+      "ci_high": 0.19154262749569687,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_esmif/non_interface",
+      "mean": 0.028712846812584812,
+      "ci_low": -0.012811010923997853,
+      "ci_high": 0.07224535205250465,
+      "excludes_zero": false
+    },
+    {
+      "path": "/skempi_esmif/paired",
+      "mean": 0.10950366711289564,
+      "ci_low": -0.002358047431584693,
+      "ci_high": 0.2160928580931303,
+      "excludes_zero": false
+    },
+    {
+      "path": "/skempi_mif/global",
+      "mean": 0.0753606228161699,
+      "ci_low": 0.014719817263916347,
+      "ci_high": 0.1401311331552358,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mif/interface",
+      "mean": 0.07743822080209616,
+      "ci_low": 0.0067217392241735695,
+      "ci_high": 0.15192330530422074,
+      "excludes_zero": true
+    },
+    {
+      "path": "/skempi_mif/non_interface",
+      "mean": 0.023358091522018048,
+      "ci_low": -0.017761977891367988,
+      "ci_high": 0.06856136650655222,
+      "excludes_zero": false
+    },
+    {
+      "path": "/skempi_mif/paired",
+      "mean": -0.04550500761814391,
+      "ci_low": -0.14065536789934768,
+      "ci_high": 0.05259342825819391,
+      "excludes_zero": false
+    },
+    {
+      "path": "/subgroups/proteingym_mpnn_by_endpoint/Activity",
+      "mean": 0.048210110123949705,
+      "ci_low": 0.021980283548108596,
+      "ci_high": 0.07670776543888919,
+      "excludes_zero": true
+    },
+    {
+      "path": "/subgroups/proteingym_mpnn_by_endpoint/Binding",
+      "mean": 0.009545354840505926,
+      "ci_low": -0.08002656350768522,
+      "ci_high": 0.108662628029203,
+      "excludes_zero": false
+    },
+    {
+      "path": "/subgroups/proteingym_mpnn_by_endpoint/Expression",
+      "mean": 0.03038927128056007,
+      "ci_low": -0.08822711461311185,
+      "ci_high": 0.15700242017964006,
+      "excludes_zero": false
+    },
+    {
+      "path": "/subgroups/proteingym_mpnn_by_endpoint/OrganismalFitness",
+      "mean": 0.014269714795029692,
+      "ci_low": -0.013935913883249738,
+      "ci_high": 0.04284011538343289,
+      "excludes_zero": false
+    },
+    {
+      "path": "/subgroups/proteingym_mpnn_by_assembly_kind/homomer",
+      "mean": 0.023346863513875285,
+      "ci_low": -0.0019458685775581906,
+      "ci_high": 0.053415737355785135,
+      "excludes_zero": false
+    },
+    {
+      "path": "/subgroups/proteingym_mpnn_by_assembly_kind/heteromer",
+      "mean": 0.04241244008269139,
+      "ci_low": -0.008879276946511609,
+      "ci_high": 0.09675081309548592,
+      "excludes_zero": false
+    },
+    {
+      "path": "/subgroups/skempi_noninterface_by_distance/0-8A",
+      "mean": 0.08391934466832396,
+      "ci_low": -0.06627102689787104,
+      "ci_high": 0.31802906090284294,
+      "excludes_zero": false
+    },
+    {
+      "path": "/subgroups/skempi_noninterface_by_distance/8-12A",
+      "mean": 0.06692374484539346,
+      "ci_low": 0.01584347632982021,
+      "ci_high": 0.12807649194942197,
+      "excludes_zero": true
+    },
+    {
+      "path": "/subgroups/skempi_noninterface_by_distance/12-20A",
+      "mean": -0.010603878992898483,
+      "ci_low": -0.035281116998582794,
+      "ci_high": 0.003185779189634183,
+      "excludes_zero": false
+    },
+    {
+      "path": "/subgroups/skempi_noninterface_by_distance/20-infA",
+      "mean": -0.001419187880508807,
+      "ci_low": -0.004257563641526421,
+      "ci_high": 0.0,
+      "excludes_zero": false
+    },
+    {
+      "path": "/size_strata/proteingym_mpnn/dimer",
+      "mean": 0.023891864061738422,
+      "ci_low": -0.014762036260422834,
+      "ci_high": 0.07102796127087865,
+      "excludes_zero": false
+    },
+    {
+      "path": "/size_strata/proteingym_mpnn/3-5",
+      "mean": 0.06608340888861051,
+      "ci_low": 0.03406019762468292,
+      "ci_high": 0.10057109617834127,
+      "excludes_zero": true
+    },
+    {
+      "path": "/size_strata/proteingym_mpnn/6+",
+      "mean": -0.016501375160528162,
+      "ci_low": -0.05073136166178674,
+      "ci_high": 0.014211066527084874,
+      "excludes_zero": false
+    },
+    {
+      "path": "/size_strata/proteingym_esmif/dimer",
+      "mean": -0.0029230497689874736,
+      "ci_low": -0.0332097172828844,
+      "ci_high": 0.03437385411351054,
+      "excludes_zero": false
+    },
+    {
+      "path": "/size_strata/proteingym_esmif/3-5",
+      "mean": 0.05145402978899861,
+      "ci_low": 0.0048765773509001084,
+      "ci_high": 0.08746282597021054,
+      "excludes_zero": true
+    },
+    {
+      "path": "/size_strata/proteingym_esmif/6+",
+      "mean": 0.04741770758315286,
+      "ci_low": -0.03143510626512497,
+      "ci_high": 0.14478954874808883,
+      "excludes_zero": false
+    },
+    {
+      "path": "/provenance_robustness/proteingym_mpnn_interface/software-corroborated",
+      "mean": 0.05258302733558952,
+      "ci_low": 0.02457781918378381,
+      "ci_high": 0.08585859160999772,
+      "excludes_zero": true
+    },
+    {
+      "path": "/provenance_robustness/proteingym_mpnn_interface/author-only or software-only",
+      "mean": 0.0018111608749700266,
+      "ci_low": -0.03238215992666077,
+      "ci_high": 0.04195144048196465,
+      "excludes_zero": false
+    },
+    {
+      "path": "/provenance_robustness/skempi_mpnn_interface/software-corroborated",
+      "mean": 0.2227656581490265,
+      "ci_low": 0.12215795486144769,
+      "ci_high": 0.32508731640705774,
+      "excludes_zero": true
+    },
+    {
+      "path": "/provenance_robustness/skempi_mpnn_interface/author-only or software-only",
+      "mean": 0.13618537029758324,
+      "ci_low": 0.050768781185064234,
+      "ci_high": 0.22799200967126787,
+      "excludes_zero": true
+    },
+    {
+      "path": "/k_sweep/by_k/16",
+      "mean": 0.08481136009107683,
+      "ci_low": 0.008453049788867706,
+      "ci_high": 0.15991260235692217,
+      "excludes_zero": true
+    },
+    {
+      "path": "/k_sweep/by_k/24",
+      "mean": 0.10100509911872643,
+      "ci_low": 0.018527138802858053,
+      "ci_high": 0.18556782333985275,
+      "excludes_zero": true
+    },
+    {
+      "path": "/k_sweep/by_k/32",
+      "mean": 0.14972782349256955,
+      "ci_low": 0.06930162599031833,
+      "ci_high": 0.2302413427909475,
+      "excludes_zero": true
+    },
+    {
+      "path": "/k_sweep/by_k/48",
+      "mean": 0.18341098185291588,
+      "ci_low": 0.11512903074391412,
+      "ci_high": 0.2527356749421012,
+      "excludes_zero": true
+    },
+    {
+      "path": "/k_sweep/paired/48_minus_16",
+      "mean": 0.09859962176183906,
+      "ci_low": 0.027960587829238784,
+      "ci_high": 0.17010755968546282,
+      "excludes_zero": true
+    },
+    {
+      "path": "/k_sweep/paired/48_minus_24",
+      "mean": 0.0824058827341895,
+      "ci_low": 0.02863830550436297,
+      "ci_high": 0.13310036283310747,
+      "excludes_zero": true
+    },
+    {
+      "path": "/k_sweep/paired/48_minus_32",
+      "mean": 0.0336831583603464,
+      "ci_low": -0.010688585419757968,
+      "ci_high": 0.07230316165460016,
+      "excludes_zero": false
+    },
+    {
+      "path": "/k_sweep_proteingym/k=16",
+      "mean": 0.0035350620041851846,
+      "ci_low": -0.031203146638128815,
+      "ci_high": 0.03871980507204907,
+      "excludes_zero": false
+    },
+    {
+      "path": "/k_sweep_proteingym/k=48",
+      "mean": 0.029869297603207112,
+      "ci_low": 0.005021413021636865,
+      "ci_high": 0.05673675521097236,
+      "excludes_zero": true
+    },
+    {
+      "path": "/k_sweep_proteingym/paired_48_minus_16",
+      "mean": 0.026334235599021927,
+      "ci_low": 0.002850204505961416,
+      "ci_high": 0.05158379540162645,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/global/ours_complex",
+      "mean": 0.2093675035464964,
+      "ci_low": 0.12984130863974885,
+      "ci_high": 0.28761356884605727,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/global/ours_subunit",
+      "mean": 0.02943399980584249,
+      "ci_low": -0.04349028593239378,
+      "ci_high": 0.10184621321472292,
+      "excludes_zero": false
+    },
+    {
+      "path": "/csv_baselines/strata/global/FoldX",
+      "mean": 0.36724973387276416,
+      "ci_low": 0.290830032246645,
+      "ci_high": 0.4436554885785057,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/global/FlexddG",
+      "mean": 0.4184403161257071,
+      "ci_low": 0.35003237302007423,
+      "ci_high": 0.48703282562441785,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/global/ESM_ensemble",
+      "mean": -0.0012812009632083535,
+      "ci_low": -0.11023724701786211,
+      "ci_high": 0.10996032698824856,
+      "excludes_zero": false
+    },
+    {
+      "path": "/csv_baselines/strata/global/GearBind",
+      "mean": 0.36521805834912574,
+      "ci_low": 0.2769849858117276,
+      "ci_high": 0.44803520695549254,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/global/diff_vs_ours_subunit",
+      "mean": 0.17993350374065387,
+      "ci_low": 0.10999170097551626,
+      "ci_high": 0.25437252908665864,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/global/diff_vs_FoldX",
+      "mean": -0.15788223032626783,
+      "ci_low": -0.25592690689181796,
+      "ci_high": -0.06022721586153529,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/global/diff_vs_FlexddG",
+      "mean": -0.2090728125792108,
+      "ci_low": -0.3148085036071031,
+      "ci_high": -0.11142791115166248,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/global/diff_vs_ESM_ensemble",
+      "mean": 0.21064870450970463,
+      "ci_low": 0.04700786166630585,
+      "ci_high": 0.3693090237712326,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/global/diff_vs_GearBind",
+      "mean": -0.15585055480262933,
+      "ci_low": -0.2741639194537712,
+      "ci_high": -0.039663635168928645,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/interface/ours_complex",
+      "mean": 0.26401744994403314,
+      "ci_low": 0.17725959126268295,
+      "ci_high": 0.3495393670451177,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/interface/ours_subunit",
+      "mean": 0.058340576569607734,
+      "ci_low": -0.026889713648119363,
+      "ci_high": 0.14505970896624418,
+      "excludes_zero": false
+    },
+    {
+      "path": "/csv_baselines/strata/interface/FoldX",
+      "mean": 0.3854649020787412,
+      "ci_low": 0.311325568446016,
+      "ci_high": 0.45859896778871484,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/interface/FlexddG",
+      "mean": 0.40025380960302914,
+      "ci_low": 0.29932313143432493,
+      "ci_high": 0.49668697143990437,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/interface/ESM_ensemble",
+      "mean": -0.03380873433433896,
+      "ci_low": -0.15140086519193716,
+      "ci_high": 0.08641660063817787,
+      "excludes_zero": false
+    },
+    {
+      "path": "/csv_baselines/strata/interface/GearBind",
+      "mean": 0.3209590998493408,
+      "ci_low": 0.20540012136028923,
+      "ci_high": 0.42646079233921563,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/interface/diff_vs_ours_subunit",
+      "mean": 0.20567687337442536,
+      "ci_low": 0.13071806047690618,
+      "ci_high": 0.2827274843685011,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/interface/diff_vs_FoldX",
+      "mean": -0.12144745213470803,
+      "ci_low": -0.21809592260113614,
+      "ci_high": -0.015076279005651838,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/interface/diff_vs_FlexddG",
+      "mean": -0.136236359658996,
+      "ci_low": -0.2603275638576091,
+      "ci_high": -0.012362232356628504,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/interface/diff_vs_ESM_ensemble",
+      "mean": 0.29782618427837204,
+      "ci_low": 0.1167940600937907,
+      "ci_high": 0.4700177082705795,
+      "excludes_zero": true
+    },
+    {
+      "path": "/csv_baselines/strata/interface/diff_vs_GearBind",
+      "mean": -0.056941649905307666,
+      "ci_low": -0.20946180780525855,
+      "ci_high": 0.1047264093619282,
+      "excludes_zero": false
+    }
+  ]
+}

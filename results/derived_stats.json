@@ -1,0 +1,71 @@
+{
+  "leak_rank": {
+    "n_homomer": 16,
+    "n_heteromer": 12,
+    "median_homomer": 0.08678380443086325,
+    "median_heteromer": 0.02687590187590183,
+    "mannwhitney_U": 168.0,
+    "p_one_sided": 0.00045121037368748754,
+    "pairwise_wins": 168,
+    "pairwise_total": 192,
+    "p_without_two_fibrils": 0.0011053931862341027
+  },
+  "leak_partial": {
+    "rho_controlling_exposure": 0.4879321706996386,
+    "p": 0.015570542600947385,
+    "rho_no_fibrils": 0.47826086956521746,
+    "p_no_fibrils": 0.02435700069818023
+  },
+  "register": {
+    "n": 28,
+    "rho_leak_vs_in_register": 0.7827628755242101,
+    "p": 8.544159624939626e-07,
+    "rho_leak_vs_offset_concentration": 0.25123152709359603,
+    "p_offset_concentration": 0.19719550756771614
+  },
+  "checkpoint_agreement": {
+    "n_complexes": 45,
+    "pairs": {
+      "v_48_002|v_48_020": {
+        "rho": 0.7362931642001409,
+        "sign_agree": 38,
+        "n": 44
+      },
+      "v_48_002|v_48_030": {
+        "rho": 0.6897815362931641,
+        "sign_agree": 35,
+        "n": 44
+      },
+      "v_48_002|soluble_020": {
+        "rho": 0.7506694855532065,
+        "sign_agree": 34,
+        "n": 44
+      },
+      "v_48_020|v_48_030": {
+        "rho": 0.7450317124735729,
+        "sign_agree": 34,
+        "n": 44
+      },
+      "v_48_020|soluble_020": {
+        "rho": 0.7696969696969697,
+        "sign_agree": 34,
+        "n": 44
+      },
+      "v_48_030|soluble_020": {
+        "rho": 0.7412262156448203,
+        "sign_agree": 34,
+        "n": 44
+      }
+    },
+    "within_architecture_rho_min": 0.6897815362931641,
+    "within_architecture_rho_median": 0.7431289640591966,
+    "within_architecture_rho_max": 0.7696969696969697,
+    "cross_architecture_rho_proteingym": 0.393,
+    "means": {
+      "v_48_002": 0.2034444528332429,
+      "v_48_020": 0.18341098185291596,
+      "v_48_030": 0.17289782900068357,
+      "soluble_020": 0.186309151950058
+    }
+  }
+}

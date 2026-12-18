@@ -1,0 +1,57 @@
+{
+  "identity only (no structure)": {
+    "mean": 0.22769443791115662,
+    "median": 0.25761050644244604,
+    "ci_low": 0.16168238037043037,
+    "ci_high": 0.2919046861451327,
+    "n": 45,
+    "n_clusters": 45,
+    "n_improved": 39,
+    "n_worsened": 6,
+    "n_unchanged": 0
+  },
+  "complex vector + identity": {
+    "mean": 0.29455717500567796,
+    "median": 0.3062243685264838,
+    "ci_low": 0.23196984659053008,
+    "ci_high": 0.355177857114348,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 43,
+    "n_worsened": 3,
+    "n_unchanged": 0
+  },
+  "subunit vector + identity": {
+    "mean": 0.16159342243128072,
+    "median": 0.158291418532282,
+    "ci_low": 0.08484594247047848,
+    "ci_high": 0.2371660483987875,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 37,
+    "n_worsened": 9,
+    "n_unchanged": 0
+  },
+  "BOTH vectors + identity": {
+    "mean": 0.3189448796506652,
+    "median": 0.33418107237026407,
+    "ci_low": 0.25968294289812177,
+    "ci_high": 0.3770526801750361,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 44,
+    "n_worsened": 2,
+    "n_unchanged": 0
+  },
+  "BOTH + difference + identity": {
+    "mean": 0.35236530928593207,
+    "median": 0.3701293094848005,
+    "ci_low": 0.2899078490241054,
+    "ci_high": 0.41069514978791777,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 43,
+    "n_worsened": 3,
+    "n_unchanged": 0
+  }
+}

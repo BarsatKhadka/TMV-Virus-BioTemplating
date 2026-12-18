@@ -1,0 +1,38 @@
+{
+  "mpnn": {
+    "interface": {
+      "n": 96,
+      "charged_to_hydrophobic": 13,
+      "hydrophobic_to_charged": 7,
+      "net": 6
+    },
+    "non_interface": {
+      "n": 57,
+      "charged_to_hydrophobic": 0,
+      "hydrophobic_to_charged": 0,
+      "net": 0
+    },
+    "fisher_interface_enrichment": {
+      "odds_ratio": Infinity,
+      "p": 0.0016864387621380642
+    }
+  },
+  "mif": {
+    "interface": {
+      "n": 96,
+      "charged_to_hydrophobic": 18,
+      "hydrophobic_to_charged": 4,
+      "net": 14
+    },
+    "non_interface": {
+      "n": 57,
+      "charged_to_hydrophobic": 0,
+      "hydrophobic_to_charged": 2,
+      "net": -2
+    },
+    "fisher_interface_enrichment": {
+      "odds_ratio": Infinity,
+      "p": 0.00011743112454530379
+    }
+  }
+}

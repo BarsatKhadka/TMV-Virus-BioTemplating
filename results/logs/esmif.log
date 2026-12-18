@@ -1,0 +1,6 @@
+sets=['primary_homomer']  assays=28  model=esmif
+  [1/28] A0A1I9GEU1_NEIME_Kennouche_2019          iface=53.8%  d_glob=+0.0009 d_iface=+0.0078 d_non=+0.0093
+  [2/28] A4_HUMAN_Seuma_2022                      iface=100.0%  d_glob=-0.0717 d_iface=-0.0717 d_non=+nan
+  [3/28] ADRB2_HUMAN_Jones_2020                   iface=10.2%  d_glob=-0.0089 d_iface=-0.0326 d_non=-0.0075
+  [4/28] skipped
+  [5/28] AMIE_PSEAE_Wrenbeck_2017                 iface=48.1%  d_glob=-0.0489 d_iface=-0.0290 d_non=+0.0017

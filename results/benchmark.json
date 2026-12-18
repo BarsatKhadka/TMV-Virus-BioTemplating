@@ -1,0 +1,682 @@
+[
+  {
+    "DMS_id": "A0A1I9GEU1_NEIME_Kennouche_2019",
+    "pdb_id": "5kua",
+    "endpoint": "Activity",
+    "oligomeric_count": 26.0,
+    "symmetry": "H",
+    "target_chain": "H",
+    "n_neighbours": 8,
+    "identity": 1.0,
+    "mapped_fraction": 1.0,
+    "n_variants": 922,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": -0.026250275373559086,
+      "asm:1": -0.018792511543327742,
+      "asm:2": -0.019486191669925355,
+      "asm:8": -0.030393057157215846
+    },
+    "drho": {
+      "asm:1": 0.007457763830231345,
+      "asm:2": 0.006764083703633732,
+      "asm:8": -0.004142781783656759
+    },
+    "rho_sub": -0.026250275373559086,
+    "drho_full": -0.004142781783656759,
+    "full_label": "asm:8"
+  },
+  {
+    "DMS_id": "A4_HUMAN_Seuma_2022",
+    "pdb_id": "8kf4",
+    "endpoint": "Stability",
+    "oligomeric_count": 6.0,
+    "symmetry": "H",
+    "target_chain": "D",
+    "n_neighbours": 5,
+    "identity": 1.0,
+    "mapped_fraction": 0.6687597056241983,
+    "n_variants": 9905,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.12642970930416697,
+      "asm:1": 0.18830859493835173,
+      "asm:2": 0.11866208958331788,
+      "asm:5": 0.15795303135231212
+    },
+    "drho": {
+      "asm:1": 0.061878885634184755,
+      "asm:2": -0.007767619720849092,
+      "asm:5": 0.03152332204814515
+    },
+    "rho_sub": 0.12642970930416697,
+    "drho_full": 0.03152332204814515,
+    "full_label": "asm:5"
+  },
+  {
+    "DMS_id": "ADRB2_HUMAN_Jones_2020",
+    "pdb_id": "9q3l",
+    "endpoint": "Activity",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 0.9895470383275261,
+    "mapped_fraction": 0.6901282051282052,
+    "n_variants": 5383,
+    "n_wt_mismatch": 57,
+    "status": "ok",
+    "rho": {
+      "sub": 0.3323268296619289,
+      "asm:1": 0.3332777435591572
+    },
+    "drho": {
+      "asm:1": 0.0009509138972282893
+    },
+    "rho_sub": 0.3323268296619289,
+    "drho_full": 0.0009509138972282893,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "AICDA_HUMAN_Gajula_2014_3cycles",
+    "pdb_id": "5w1c",
+    "endpoint": "Activity",
+    "oligomeric_count": 4.0,
+    "symmetry": "C1",
+    "target_chain": "B",
+    "n_neighbours": 1,
+    "identity": 0.8977272727272727,
+    "mapped_fraction": 1.0,
+    "n_variants": 209,
+    "n_wt_mismatch": 0,
+    "status": "low_identity(0.90)"
+  },
+  {
+    "DMS_id": "AMIE_PSEAE_Wrenbeck_2017",
+    "pdb_id": "9r5x",
+    "endpoint": "Activity",
+    "oligomeric_count": 6.0,
+    "symmetry": "D3",
+    "target_chain": "B",
+    "n_neighbours": 4,
+    "identity": 0.9941176470588236,
+    "mapped_fraction": 0.9908463144371287,
+    "n_variants": 6170,
+    "n_wt_mismatch": 38,
+    "status": "ok",
+    "rho": {
+      "sub": 0.36171315723541875,
+      "asm:1": 0.3279995895915516,
+      "asm:2": 0.31497901225738467,
+      "asm:4": 0.3126840038497083
+    },
+    "drho": {
+      "asm:1": -0.033713567643867126,
+      "asm:2": -0.046734144978034076,
+      "asm:4": -0.049029153385710456
+    },
+    "rho_sub": 0.36171315723541875,
+    "drho_full": -0.049029153385710456,
+    "full_label": "asm:4"
+  },
+  {
+    "DMS_id": "CAPSD_AAV2S_Sinai_2021",
+    "pdb_id": "6e9d",
+    "endpoint": "OrganismalFitness",
+    "oligomeric_count": 60.0,
+    "symmetry": "I",
+    "target_chain": "A",
+    "n_neighbours": 7,
+    "identity": 0.9980392156862745,
+    "mapped_fraction": 1.0,
+    "n_variants": 42328,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.4555411906762572,
+      "asm:1": 0.4555417316104843,
+      "asm:2": 0.4555814783016352,
+      "asm:7": 0.4815865842564991
+    },
+    "drho": {
+      "asm:1": 5.40934227077905e-07,
+      "asm:2": 4.028762537799935e-05,
+      "asm:7": 0.026045393580241882
+    },
+    "rho_sub": 0.4555411906762572,
+    "drho_full": 0.026045393580241882,
+    "full_label": "asm:7"
+  },
+  {
+    "DMS_id": "CASP7_HUMAN_Roychowdhury_2020",
+    "pdb_id": "5v6z",
+    "endpoint": "Activity",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 1.0,
+    "mapped_fraction": 0.7154761904761905,
+    "n_variants": 1202,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.3376006700557117,
+      "asm:1": 0.3478669131596328
+    },
+    "drho": {
+      "asm:1": 0.010266243103921102
+    },
+    "rho_sub": 0.3376006700557117,
+    "drho_full": 0.010266243103921102,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "CBS_HUMAN_Sun_2020",
+    "pdb_id": "9sq0",
+    "endpoint": "OrganismalFitness",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 1.0,
+    "mapped_fraction": 0.9226825550782873,
+    "n_variants": 6659,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.16350391940727368,
+      "asm:1": 0.1695899566357756
+    },
+    "drho": {
+      "asm:1": 0.006086037228501928
+    },
+    "rho_sub": 0.16350391940727368,
+    "drho_full": 0.006086037228501928,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "DLG4_RAT_McLaughlin_2012",
+    "pdb_id": "2xkx",
+    "endpoint": "Binding",
+    "oligomeric_count": 2.0,
+    "symmetry": "C1",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 0.9958391123439667,
+    "mapped_fraction": 1.0,
+    "n_variants": 1576,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": -0.0030439016136560113,
+      "asm:1": -0.0030439016136560113
+    },
+    "drho": {
+      "asm:1": 0.0
+    },
+    "rho_sub": -0.0030439016136560113,
+    "drho_full": 0.0,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "GRB2_HUMAN_Faure_2021",
+    "pdb_id": "1gri",
+    "endpoint": "OrganismalFitness",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 1.0,
+    "mapped_fraction": 1.0,
+    "n_variants": 63366,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.5262122629251109,
+      "asm:1": 0.4882195545804288
+    },
+    "drho": {
+      "asm:1": -0.0379927083446821
+    },
+    "rho_sub": 0.5262122629251109,
+    "drho_full": -0.0379927083446821,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "HIS7_YEAST_Pokusaeva_2019",
+    "pdb_id": "6ezm",
+    "endpoint": "OrganismalFitness",
+    "oligomeric_count": 24.0,
+    "symmetry": "O",
+    "target_chain": "U",
+    "n_neighbours": 5,
+    "identity": 1.0,
+    "mapped_fraction": 1.0,
+    "n_variants": 496137,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.37486093205198423,
+      "asm:1": 0.4089446570257668,
+      "asm:2": 0.40952553089169635,
+      "asm:5": 0.3767709937373721
+    },
+    "drho": {
+      "asm:1": 0.03408372497378259,
+      "asm:2": 0.034664598839712124,
+      "asm:5": 0.001910061685387876
+    },
+    "rho_sub": 0.37486093205198423,
+    "drho_full": 0.001910061685387876,
+    "full_label": "asm:5"
+  },
+  {
+    "DMS_id": "KCNH2_HUMAN_Kozek_2020",
+    "pdb_id": "8io4",
+    "endpoint": "Activity",
+    "oligomeric_count": 4.0,
+    "symmetry": "C4",
+    "target_chain": "A",
+    "n_neighbours": 3,
+    "identity": 1.0,
+    "mapped_fraction": 1.0,
+    "n_variants": 200,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.2995544888622216,
+      "asm:1": 0.32185554638865976,
+      "asm:2": 0.339545488637216,
+      "asm:3": 0.3442196054901373
+    },
+    "drho": {
+      "asm:1": 0.022301057526438184,
+      "asm:2": 0.03999099977499443,
+      "asm:3": 0.044665116627915724
+    },
+    "rho_sub": 0.2995544888622216,
+    "drho_full": 0.044665116627915724,
+    "full_label": "asm:3"
+  },
+  {
+    "DMS_id": "KCNJ2_MOUSE_Coyote-Maestas_2022_function",
+    "pdb_id": "2xky",
+    "endpoint": "Activity",
+    "oligomeric_count": 4.0,
+    "symmetry": "C4",
+    "target_chain": "I",
+    "n_neighbours": 3,
+    "identity": 0.9967637540453075,
+    "mapped_fraction": 0.699985638374264,
+    "n_variants": 4874,
+    "n_wt_mismatch": 15,
+    "status": "ok",
+    "rho": {
+      "sub": -0.03282608612380205,
+      "asm:1": -0.03282608612380205,
+      "asm:2": -0.03282608612380205,
+      "asm:3": -0.03282608612380205
+    },
+    "drho": {
+      "asm:1": 0.0,
+      "asm:2": 0.0,
+      "asm:3": 0.0
+    },
+    "rho_sub": -0.03282608612380205,
+    "drho_full": 0.0,
+    "full_label": "asm:3"
+  },
+  {
+    "DMS_id": "KCNJ2_MOUSE_Coyote-Maestas_2022_surface",
+    "pdb_id": "2xky",
+    "endpoint": "Expression",
+    "oligomeric_count": 4.0,
+    "symmetry": "C4",
+    "target_chain": "I",
+    "n_neighbours": 3,
+    "identity": 0.9967637540453075,
+    "mapped_fraction": 0.7001590284805551,
+    "n_variants": 4843,
+    "n_wt_mismatch": 14,
+    "status": "ok",
+    "rho": {
+      "sub": 0.05251041485381504,
+      "asm:1": 0.05251041485381504,
+      "asm:2": 0.05251041485381504,
+      "asm:3": 0.05251041485381504
+    },
+    "drho": {
+      "asm:1": 0.0,
+      "asm:2": 0.0,
+      "asm:3": 0.0
+    },
+    "rho_sub": 0.05251041485381504,
+    "drho_full": 0.0,
+    "full_label": "asm:3"
+  },
+  {
+    "DMS_id": "KKA2_KLEPN_Melnikov_2014",
+    "pdb_id": "1nd4",
+    "endpoint": "OrganismalFitness",
+    "oligomeric_count": 2.0,
+    "symmetry": "C1",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 1.0,
+    "mapped_fraction": 0.9669354838709677,
+    "n_variants": 4796,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.44249848093271293,
+      "asm:1": 0.4398715031660469
+    },
+    "drho": {
+      "asm:1": -0.0026269777666660388
+    },
+    "rho_sub": 0.44249848093271293,
+    "drho_full": -0.0026269777666660388,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "LGK_LIPST_Klesmith_2015",
+    "pdb_id": "4zfv",
+    "endpoint": "Activity",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 0.9930232558139535,
+    "mapped_fraction": 0.9738910012674271,
+    "n_variants": 7684,
+    "n_wt_mismatch": 56,
+    "status": "ok",
+    "rho": {
+      "sub": 0.2946929013904829,
+      "asm:1": 0.2964592852387045
+    },
+    "drho": {
+      "asm:1": 0.001766383848221642
+    },
+    "rho_sub": 0.2946929013904829,
+    "drho_full": 0.001766383848221642,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "MTHR_HUMAN_Weile_2021",
+    "pdb_id": "8qa4",
+    "endpoint": "OrganismalFitness",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 0.991304347826087,
+    "mapped_fraction": 0.3475609756097561,
+    "n_variants": 4332,
+    "n_wt_mismatch": 38,
+    "status": "low_mapped_fraction(0.35)"
+  },
+  {
+    "DMS_id": "NUD15_HUMAN_Suiter_2020",
+    "pdb_id": "7b67",
+    "endpoint": "Expression",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 0.987012987012987,
+    "mapped_fraction": 0.9384669479606188,
+    "n_variants": 2669,
+    "n_wt_mismatch": 28,
+    "status": "ok",
+    "rho": {
+      "sub": 0.4335922149684984,
+      "asm:1": 0.5060134272914314
+    },
+    "drho": {
+      "asm:1": 0.07242121232293297
+    },
+    "rho_sub": 0.4335922149684984,
+    "drho_full": 0.07242121232293297,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "OTC_HUMAN_Lo_2023",
+    "pdb_id": "1oth",
+    "endpoint": "Activity",
+    "oligomeric_count": 3.0,
+    "symmetry": "C3",
+    "target_chain": "A",
+    "n_neighbours": 2,
+    "identity": 0.9968847352024922,
+    "mapped_fraction": 0.9923566878980892,
+    "n_variants": 1558,
+    "n_wt_mismatch": 5,
+    "status": "ok",
+    "rho": {
+      "sub": 0.5645420920685699,
+      "asm:1": 0.5619818020642626,
+      "asm:2": 0.5618166963758388
+    },
+    "drho": {
+      "asm:1": -0.002560290004307242,
+      "asm:2": -0.002725395692731114
+    },
+    "rho_sub": 0.5645420920685699,
+    "drho_full": -0.002725395692731114,
+    "full_label": "asm:2"
+  },
+  {
+    "DMS_id": "OXDA_RHOTO_Vanella_2023_activity",
+    "pdb_id": "1c0p",
+    "endpoint": "Activity",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 0.997229916897507,
+    "mapped_fraction": 0.9881175734834271,
+    "n_variants": 6320,
+    "n_wt_mismatch": 19,
+    "status": "ok",
+    "rho": {
+      "sub": 0.251450779853717,
+      "asm:1": 0.25431164470753226
+    },
+    "drho": {
+      "asm:1": 0.0028608648538152592
+    },
+    "rho_sub": 0.251450779853717,
+    "drho_full": 0.0028608648538152592,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "OXDA_RHOTO_Vanella_2023_expression",
+    "pdb_id": "1c0p",
+    "endpoint": "Expression",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 0.997229916897507,
+    "mapped_fraction": 0.9887723445117447,
+    "n_variants": 6693,
+    "n_wt_mismatch": 19,
+    "status": "ok",
+    "rho": {
+      "sub": 0.314898366959274,
+      "asm:1": 0.29987230066459664
+    },
+    "drho": {
+      "asm:1": -0.015026066294677343
+    },
+    "rho_sub": 0.314898366959274,
+    "drho_full": -0.015026066294677343,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "Q6WV12_9MAXI_Somermeyer_2022",
+    "pdb_id": "2g3o",
+    "endpoint": "Activity",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 1.0,
+    "mapped_fraction": 0.8604821502499921,
+    "n_variants": 27020,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.2471525079994917,
+      "asm:1": 0.2482564809435712
+    },
+    "drho": {
+      "asm:1": 0.0011039729440794899
+    },
+    "rho_sub": 0.2471525079994917,
+    "drho_full": 0.0011039729440794899,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "RPC1_LAMBD_Li_2019_high-expression",
+    "pdb_id": "3bdn",
+    "endpoint": "Activity",
+    "oligomeric_count": 4.0,
+    "symmetry": "C1",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 0.9957264957264957,
+    "mapped_fraction": 1.0,
+    "n_variants": 351,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.20676961926961926,
+      "asm:1": 0.17944832944832945
+    },
+    "drho": {
+      "asm:1": -0.027321289821289813
+    },
+    "rho_sub": 0.20676961926961926,
+    "drho_full": -0.027321289821289813,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "RPC1_LAMBD_Li_2019_low-expression",
+    "pdb_id": "3bdn",
+    "endpoint": "Activity",
+    "oligomeric_count": 4.0,
+    "symmetry": "C1",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 0.9957264957264957,
+    "mapped_fraction": 1.0,
+    "n_variants": 351,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.1471148296148296,
+      "asm:1": 0.17175851925851923
+    },
+    "drho": {
+      "asm:1": 0.024643689643689626
+    },
+    "rho_sub": 0.1471148296148296,
+    "drho_full": 0.024643689643689626,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "SERC_HUMAN_Xie_2023",
+    "pdb_id": "8a5v",
+    "endpoint": "OrganismalFitness",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "D",
+    "n_neighbours": 1,
+    "identity": 1.0,
+    "mapped_fraction": 0.9885057471264368,
+    "n_variants": 1892,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.3308842077040595,
+      "asm:1": 0.3472067352692363
+    },
+    "drho": {
+      "asm:1": 0.01632252756517677
+    },
+    "rho_sub": 0.3308842077040595,
+    "drho_full": 0.01632252756517677,
+    "full_label": "asm:1"
+  },
+  {
+    "DMS_id": "SYUA_HUMAN_Newberry_2020",
+    "pdb_id": "9euu",
+    "endpoint": "OrganismalFitness",
+    "oligomeric_count": 18.0,
+    "symmetry": "C2",
+    "target_chain": "C",
+    "n_neighbours": 8,
+    "identity": 0.9672131147540983,
+    "mapped_fraction": 0.4329195034040849,
+    "n_variants": 1081,
+    "n_wt_mismatch": 33,
+    "status": "low_mapped_fraction(0.43)"
+  },
+  {
+    "DMS_id": "TADBP_HUMAN_Bolognesi_2019",
+    "pdb_id": "8cg3",
+    "endpoint": "OrganismalFitness",
+    "oligomeric_count": 5.0,
+    "symmetry": "C1",
+    "target_chain": "U",
+    "n_neighbours": 4,
+    "identity": 1.0,
+    "mapped_fraction": 0.8444816053511706,
+    "n_variants": 1010,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.20317990103057265,
+      "asm:1": 0.18446306885822644,
+      "asm:2": 0.1715427154376659,
+      "asm:4": 0.21027462302508615
+    },
+    "drho": {
+      "asm:1": -0.01871683217234621,
+      "asm:2": -0.031637185592906764,
+      "asm:4": 0.007094721994513498
+    },
+    "rho_sub": 0.20317990103057265,
+    "drho_full": 0.007094721994513498,
+    "full_label": "asm:4"
+  },
+  {
+    "DMS_id": "TPK1_HUMAN_Weile_2017",
+    "pdb_id": "9hjc",
+    "endpoint": "OrganismalFitness",
+    "oligomeric_count": 2.0,
+    "symmetry": "C2",
+    "target_chain": "A",
+    "n_neighbours": 1,
+    "identity": 1.0,
+    "mapped_fraction": 1.0,
+    "n_variants": 3181,
+    "n_wt_mismatch": 0,
+    "status": "ok",
+    "rho": {
+      "sub": 0.18647143746134928,
+      "asm:1": 0.1811541710420941
+    },
+    "drho": {
+      "asm:1": -0.005317266419255173
+    },
+    "rho_sub": 0.18647143746134928,
+    "drho_full": -0.005317266419255173,
+    "full_label": "asm:1"
+  }
+]

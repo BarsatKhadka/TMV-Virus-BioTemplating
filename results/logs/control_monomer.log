@@ -1,0 +1,42 @@
+
+### PREDICTION 2 (monomer): 33 assays
+  [1/33] BLAT_ECOLX_Deng_2012                     no_contacting_neighbour    drho=+0.00000
+  [2/33] BLAT_ECOLX_Firnberg_2014                 no_contacting_neighbour    drho=+0.00000
+  [3/33] BLAT_ECOLX_Jacquier_2013                 no_contacting_neighbour    drho=+0.00000
+  [4/33] BLAT_ECOLX_Stiffler_2015                 no_contacting_neighbour    drho=+0.00000
+  [5/33] CAS9_STRP1_Spencer_2017_positive         no_contacting_neighbour    drho=+0.00000
+  [6/33] CP2C9_HUMAN_Amorosi_2021_abundance       no_contacting_neighbour    drho=+0.00000
+  [7/33] CP2C9_HUMAN_Amorosi_2021_activity        no_contacting_neighbour    drho=+0.00000
+  [8/33] D7PM05_CLYGR_Somermeyer_2022             no_contacting_neighbour    drho=+0.00000
+  [9/33] ESTA_BACSU_Nutschel_2020                 no_contacting_neighbour    drho=+0.00000
+  [10/33] GFP_AEQVI_Sarkisyan_2016                 no_contacting_neighbour    drho=+0.00000
+  [11/33] HEM3_HUMAN_Loggerenberg_2023             no_contacting_neighbour    drho=+0.00000
+  [12/33] I6TAH8_I68A0_Doud_2015                   no_contacting_neighbour    drho=+0.00000
+  [13/33] MLAC_ECOLI_MacRae_2023                   no_contacting_neighbour    drho=+0.00000
+  [14/33] MTH3_HAEAE_RockahShmuel_2015             no_contacting_neighbour    drho=+0.00000
+  [15/33] NCAP_I34A1_Doud_2015                     no_contacting_neighbour    drho=+0.00000
+  [16/33] OPSD_HUMAN_Wan_2019                      no_contacting_neighbour    drho=+0.00000
+  [17/33] P84126_THETH_Chan_2017                   no_contacting_neighbour    drho=+0.00000
+  [18/33] PAI1_HUMAN_Huttinger_2021                no_contacting_neighbour    drho=+0.00000
+  [19/33] PHOT_CHLRE_Chen_2023                     no_contacting_neighbour    drho=+0.00000
+  [20/33] PRKN_HUMAN_Clausen_2023                  no_contacting_neighbour    drho=+0.00000
+  [21/33] Q8WTC7_9CNID_Somermeyer_2022             no_contacting_neighbour    drho=+0.00000
+  [22/33] RASH_HUMAN_Bandaru_2017                  no_contacting_neighbour    drho=+0.00000
+  [23/33] S22A1_HUMAN_Yee_2023_abundance           no_contacting_neighbour    drho=+0.00000
+  [24/33] S22A1_HUMAN_Yee_2023_activity            no_contacting_neighbour    drho=+0.00000
+  [25/33] SCN5A_HUMAN_Glazer_2019                  no_contacting_neighbour    drho=+0.00000
+  [26/33] SRC_HUMAN_Ahler_2019                     no_contacting_neighbour    drho=+0.00000
+  [27/33] SRC_HUMAN_Chakraborty_2023_binding-DAS_2 no_contacting_neighbour    drho=+0.00000
+  [28/33] SRC_HUMAN_Nguyen_2022                    no_contacting_neighbour    drho=+0.00000
+  [29/33] TPMT_HUMAN_Matreyek_2018                 no_contacting_neighbour    drho=+0.00000
+  [30/33] TRPC_SACS2_Chan_2017                     no_contacting_neighbour    drho=+0.00000
+  [31/33] TRPC_THEMA_Chan_2017                     no_contacting_neighbour    drho=+0.00000
+  [32/33] VKOR1_HUMAN_Chiasson_2020_abundance      no_contacting_neighbour    drho=+0.00000
+  [33/33] VKOR1_HUMAN_Chiasson_2020_activity       no_contacting_neighbour    drho=+0.00000
+
+=== PREDICTION 2 (monomer): 0 scored of 33 ===
+
+==============================================================
+PREDICTION 2 (monomer control, |drho| must be 0):
+  assays with |drho| > 1e-9: 0
+  VERDICT: HELD

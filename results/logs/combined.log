@@ -1,0 +1,92 @@
+sets=['primary_homomer', 'secondary_heteromer']  assays=70  model=mpnn
+  [1/70] A0A1I9GEU1_NEIME_Kennouche_2019          iface=53.8%  d_glob=-0.0041 d_iface=-0.0033 d_non=-0.0089
+  [2/70] skipped
+  [3/70] A4_HUMAN_Seuma_2022                      iface=100.0%  d_glob=+0.0315 d_iface=+0.0315 d_non=+nan
+  [4/70] skipped
+  [5/70] ADRB2_HUMAN_Jones_2020                   iface=10.2%  d_glob=+0.0010 d_iface=+0.0698 d_non=-0.0022
+  [6/70] skipped
+  [7/70] AMIE_PSEAE_Wrenbeck_2017                 iface=48.1%  d_glob=-0.0490 d_iface=-0.0248 d_non=+0.0035
+  [8/70] C6KNH7_9INFA_Lee_2018                    iface=24.0%  d_glob=-0.0052 d_iface=+0.0190 d_non=+0.0005
+  [9/70] CALM1_HUMAN_Weile_2017                   iface=27.9%  d_glob=+0.0076 d_iface=+0.0135 d_non=-0.0031
+  [10/70] CAPSD_AAV2S_Sinai_2021                   iface=99.1%  d_glob=+0.0260 d_iface=+0.0280 d_non=-0.0123
+  [11/70] CASP3_HUMAN_Roychowdhury_2020            iface=21.2%  d_glob=+0.0494 d_iface=+0.1642 d_non=-0.0049
+  [12/70] CASP7_HUMAN_Roychowdhury_2020            iface=13.2%  d_glob=+0.0103 d_iface=+0.0765 d_non=-0.0043
+  [13/70] CBS_HUMAN_Sun_2020                       iface=18.4%  d_glob=+0.0061 d_iface=+0.0371 d_non=-0.0014
+  [14/70] skipped
+  [15/70] DLG4_RAT_McLaughlin_2012                 iface=68.7%  d_glob=+0.0000 d_iface=+0.0000 d_non=+0.0000
+  [16/70] skipped
+  [17/70] F7YBW8_MESOW_Aakre_2015                  iface=100.0%  d_glob=-0.0105 d_iface=-0.0105 d_non=+nan
+  [18/70] F7YBW8_MESOW_Ding_2023                   iface=100.0%  d_glob=+0.0034 d_iface=+0.0034 d_non=+nan
+  [19/70] skipped
+  [20/70] GRB2_HUMAN_Faure_2021                    iface=64.7%  d_glob=-0.0380 d_iface=-0.0445 d_non=-0.0011
+  [21/70] HIS7_YEAST_Pokusaeva_2019                iface=90.9%  d_glob=+0.0019 d_iface=+0.0051 d_non=+0.0067
+  [22/70] skipped
+  [23/70] skipped
+  [24/70] skipped
+  [25/70] skipped
+  [26/70] skipped
+  [27/70] KCNH2_HUMAN_Kozek_2020                   iface=18.5%  d_glob=+0.0447 d_iface=+0.0970 d_non=+0.0209
+  [28/70] KCNJ2_MOUSE_Coyote-Maestas_2022_function iface= 3.4%  d_glob=+0.0000 d_iface=+0.0000 d_non=+0.0000
+  [29/70] KCNJ2_MOUSE_Coyote-Maestas_2022_surface  iface= 3.3%  d_glob=+0.0000 d_iface=+0.0000 d_non=+0.0000
+  [30/70] KKA2_KLEPN_Melnikov_2014                 iface= 4.3%  d_glob=-0.0026 d_iface=-0.1164 d_non=+0.0009
+  [31/70] LGK_LIPST_Klesmith_2015                  iface=13.6%  d_glob=+0.0018 d_iface=-0.0103 d_non=-0.0043
+  [32/70] skipped
+  [33/70] MSH2_HUMAN_Jia_2020                      iface=11.6%  d_glob=+0.0202 d_iface=+0.1234 d_non=-0.0005
+  [34/70] skipped
+  [35/70] NPC1_HUMAN_Erwood_2022_HEK293T           iface= 4.6%  d_glob=-0.0076 d_iface=+nan d_non=+0.0000
+  [36/70] NPC1_HUMAN_Erwood_2022_RPE1              iface=46.0%  d_glob=-0.0391 d_iface=+nan d_non=+0.0110
+  [37/70] NUD15_HUMAN_Suiter_2020                  iface=23.6%  d_glob=+0.0724 d_iface=+0.2617 d_non=-0.0030
+  [38/70] OTC_HUMAN_Lo_2023                        iface=16.2%  d_glob=-0.0027 d_iface=+0.0155 d_non=+0.0067
+  [39/70] OXDA_RHOTO_Vanella_2023_activity         iface=10.8%  d_glob=+0.0029 d_iface=+0.0407 d_non=-0.0027
+  [40/70] OXDA_RHOTO_Vanella_2023_expression       iface=10.7%  d_glob=-0.0150 d_iface=-0.1227 d_non=+0.0020
+  [41/70] skipped
+  [42/70] skipped
+  [43/70] skipped
+  [44/70] skipped
+  [45/70] skipped
+  [46/70] skipped
+  [47/70] Q53Z42_HUMAN_McShan_2019_binding-TAPBPR  iface=13.4%  d_glob=+0.0160 d_iface=+0.1087 d_non=+0.0001
+  [48/70] Q53Z42_HUMAN_McShan_2019_expression      iface=13.4%  d_glob=+0.0145 d_iface=+0.1108 d_non=-0.0033
+  [49/70] Q6WV12_9MAXI_Somermeyer_2022             iface=35.3%  d_glob=+0.0011 d_iface=+0.0184 d_non=-0.0081
+  [50/70] skipped
+  [51/70] Q837P5_ENTFA_Meier_2023                  iface=54.5%  d_glob=+0.0690 d_iface=+0.1499 d_non=-0.0080
+  [52/70] skipped
+  [53/70] skipped
+  [54/70] skipped
+  [55/70] skipped
+  [56/70] skipped
+  [57/70] skipped
+  [58/70] RPC1_LAMBD_Li_2019_high-expression       iface=23.9%  d_glob=-0.0273 d_iface=-0.0644 d_non=-0.0147
+  [59/70] RPC1_LAMBD_Li_2019_low-expression        iface=23.9%  d_glob=+0.0246 d_iface=+0.1659 d_non=-0.0099
+  [60/70] SC6A4_HUMAN_Young_2021                   iface= 3.6%  d_glob=+0.0004 d_iface=+0.0280 d_non=-0.0003
+  [61/70] SERC_HUMAN_Xie_2023                      iface=16.8%  d_glob=+0.0163 d_iface=+0.0879 d_non=+0.0044
+  [62/70] skipped
+  [63/70] SPIKE_SARS2_Starr_2020_binding           iface=10.5%  d_glob=-0.0096 d_iface=-0.0800 d_non=-0.0036
+  [64/70] SPIKE_SARS2_Starr_2020_expression        iface=10.5%  d_glob=-0.0085 d_iface=-0.0978 d_non=-0.0015
+  [65/70] skipped
+  [66/70] skipped
+  [67/70] TADBP_HUMAN_Bolognesi_2019               iface=100.0%  d_glob=+0.0071 d_iface=+0.0071 d_non=+nan
+  [68/70] TPK1_HUMAN_Weile_2017                    iface=15.2%  d_glob=-0.0053 d_iface=+0.0279 d_non=-0.0013
+  [69/70] skipped
+  [70/70] UBC9_HUMAN_Weile_2017                    iface=11.4%  d_glob=-0.0064 d_iface=+0.0187 d_non=-0.0017
+
+=== 40 assays ===
+mean interface fraction: 33.5%
+
+global:  n=40 clusters=33
+  mean +0.0049  95% CI [-0.0021, +0.0128]  excludes zero: False
+  improved 22  worsened 15
+
+INTERFACE residues:  n=38 clusters=32
+  mean +0.0299  95% CI [+0.0048, +0.0567]  excludes zero: True
+  improved 25  worsened 10
+
+non-interface residues:  n=36 clusters=30
+  mean -0.0012  95% CI [-0.0034, +0.0011]  excludes zero: False
+  improved 11  worsened 22
+
+PAIRED interface minus non-interface, within assay: n=34
+  mean +0.0341  95% CI [+0.0065, +0.0639]  excludes zero: True
+  interface better in 22/34 assays
+
+wrote results/benchmark_combined.json

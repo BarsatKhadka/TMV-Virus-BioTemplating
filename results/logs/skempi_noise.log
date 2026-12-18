@@ -1,0 +1,26 @@
+=== v_48_002 ===
+  [59/60] 4pwx skipped
+  [60/60] 4rs1 n= 27 iface= 26 d_glob=+0.0910 d_iface=+0.0951 d_non=+nan
+
+=== 45 complexes ===
+global: n=45 clusters=45  
+  mean +0.1904  95% CI [+0.1279, +0.2545]  excludes zero: True
+INTERFACE (COR/SUP/RIM): n=44 clusters=44  8a/8b
+  mean +0.2034  95% CI [+0.1319, +0.2757]  excludes zero: True
+non-interface (SUR/INT): n=17 clusters=17  8c
+  mean +0.0041  95% CI [-0.0263, +0.0378]  excludes zero: False
+
+wrote results/skempi_v_48_002.json
+=== v_48_030 ===
+  [59/60] 4pwx skipped
+  [60/60] 4rs1 n= 27 iface= 26 d_glob=+0.1814 d_iface=+0.1621 d_non=+nan
+
+=== 45 complexes ===
+global: n=45 clusters=45  
+  mean +0.1659  95% CI [+0.1023, +0.2284]  excludes zero: True
+INTERFACE (COR/SUP/RIM): n=44 clusters=44  8a/8b
+  mean +0.1729  95% CI [+0.1003, +0.2441]  excludes zero: True
+non-interface (SUR/INT): n=17 clusters=17  8c
+  mean -0.0112  95% CI [-0.0458, +0.0214]  excludes zero: False
+
+wrote results/skempi_v_48_030.json

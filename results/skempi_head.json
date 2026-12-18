@@ -1,0 +1,112 @@
+{
+  "ridge|raw subunit log-odds        ": {
+    "mean": -0.04090732059735803,
+    "median": -0.03684658393369718,
+    "ci_low": -0.10789005586759313,
+    "ci_high": 0.02509134685566507,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 21,
+    "n_worsened": 25,
+    "n_unchanged": 0
+  },
+  "gbdt |raw subunit log-odds        ": {
+    "mean": 0.020325548513928145,
+    "median": 0.048098849484416825,
+    "ci_low": -0.04303665729201309,
+    "ci_high": 0.07807744097439295,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 31,
+    "n_worsened": 15,
+    "n_unchanged": 0
+  },
+  "ridge|raw complex log-odds        ": {
+    "mean": 0.20990098361275045,
+    "median": 0.1854930846478521,
+    "ci_low": 0.13305501309938492,
+    "ci_high": 0.2838048688006527,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 37,
+    "n_worsened": 9,
+    "n_unchanged": 0
+  },
+  "gbdt |raw complex log-odds        ": {
+    "mean": 0.1735502743955242,
+    "median": 0.16934753111869166,
+    "ci_low": 0.10147700533837405,
+    "ci_high": 0.2442846862020154,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 35,
+    "n_worsened": 11,
+    "n_unchanged": 0
+  },
+  "ridge|both + difference           ": {
+    "mean": 0.2541340002485115,
+    "median": 0.3012572094896706,
+    "ci_low": 0.17670234798290024,
+    "ci_high": 0.32769563946588565,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 37,
+    "n_worsened": 9,
+    "n_unchanged": 0
+  },
+  "gbdt |both + difference           ": {
+    "mean": 0.29570316292009763,
+    "median": 0.3232717585249855,
+    "ci_low": 0.22380593878198093,
+    "ci_high": 0.3655424635138122,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 41,
+    "n_worsened": 5,
+    "n_unchanged": 0
+  },
+  "ridge|both + diff + wt/mut identity": {
+    "mean": 0.2616557270924682,
+    "median": 0.28195447065572454,
+    "ci_low": 0.1955038819964361,
+    "ci_high": 0.32549342113206864,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 40,
+    "n_worsened": 6,
+    "n_unchanged": 0
+  },
+  "gbdt |both + diff + wt/mut identity": {
+    "mean": 0.3371508822749248,
+    "median": 0.336342722527364,
+    "ci_low": 0.2678270762417832,
+    "ci_high": 0.40343267985903614,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 43,
+    "n_worsened": 3,
+    "n_unchanged": 0
+  },
+  "ridge|full log-prob vectors       ": {
+    "mean": 0.2990832075639693,
+    "median": 0.2749630002666861,
+    "ci_low": 0.23968925426010632,
+    "ci_high": 0.35707837971407885,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 41,
+    "n_worsened": 5,
+    "n_unchanged": 0
+  },
+  "gbdt |full log-prob vectors       ": {
+    "mean": 0.35236530928593207,
+    "median": 0.3701293094848005,
+    "ci_low": 0.2899078490241054,
+    "ci_high": 0.41069514978791777,
+    "n": 46,
+    "n_clusters": 46,
+    "n_improved": 43,
+    "n_worsened": 3,
+    "n_unchanged": 0
+  }
+}

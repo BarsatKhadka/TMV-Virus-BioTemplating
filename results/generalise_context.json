@@ -1,0 +1,332 @@
+[
+  {
+    "pdb": "1m40",
+    "label": "C1  monomer (TEM-1 beta-lactamase) - negative control",
+    "target": "A",
+    "baseline": 0.49809885931558934,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 263,
+        "recovery": 0.49809885931558934,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      }
+    ],
+    "peak_k": 0,
+    "monotone": true,
+    "n_contacting": 0
+  },
+  {
+    "pdb": "6sae",
+    "label": "H   helical virus (TMV) - reference system",
+    "target": "A_18",
+    "baseline": 0.4117647058823529,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 153,
+        "recovery": 0.4117647058823529,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 306,
+        "recovery": 0.46405228758169936,
+        "d_recovery": 0.05228758169934644,
+        "step_gain": 0.05228758169934644,
+        "added_residues": 153,
+        "added_contacts": 231,
+        "contact_density": 1.5098039215686274
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 459,
+        "recovery": 0.5294117647058824,
+        "d_recovery": 0.11764705882352944,
+        "step_gain": 0.065359477124183,
+        "added_residues": 153,
+        "added_contacts": 231,
+        "contact_density": 1.5098039215686274
+      },
+      {
+        "k": 3,
+        "chains": 4,
+        "residues": 612,
+        "recovery": 0.5163398692810458,
+        "d_recovery": 0.10457516339869288,
+        "step_gain": -0.013071895424836555,
+        "added_residues": 153,
+        "added_contacts": 77,
+        "contact_density": 0.5032679738562091
+      },
+      {
+        "k": 4,
+        "chains": 5,
+        "residues": 765,
+        "recovery": 0.5228758169934641,
+        "d_recovery": 0.11111111111111116,
+        "step_gain": 0.006535947712418277,
+        "added_residues": 153,
+        "added_contacts": 77,
+        "contact_density": 0.5032679738562091
+      },
+      {
+        "k": 6,
+        "chains": 7,
+        "residues": 1071,
+        "recovery": 0.5163398692810458,
+        "d_recovery": 0.10457516339869288,
+        "step_gain": -0.006535947712418277,
+        "added_residues": 306,
+        "added_contacts": 23,
+        "contact_density": 0.07516339869281045
+      }
+    ],
+    "peak_k": 2,
+    "monotone": false,
+    "n_contacting": 6
+  },
+  {
+    "pdb": "10dv",
+    "label": "C2  homomer",
+    "target": "A",
+    "baseline": 0.5049833887043189,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 301,
+        "recovery": 0.5049833887043189,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 602,
+        "recovery": 0.5282392026578073,
+        "d_recovery": 0.023255813953488413,
+        "step_gain": 0.023255813953488413,
+        "added_residues": 301,
+        "added_contacts": 249,
+        "contact_density": 0.8272425249169435
+      }
+    ],
+    "peak_k": 1,
+    "monotone": true,
+    "n_contacting": 1
+  },
+  {
+    "pdb": "10ee",
+    "label": "C2  homomer",
+    "target": "A",
+    "baseline": 0.4943502824858757,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 354,
+        "recovery": 0.4943502824858757,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 708,
+        "recovery": 0.5112994350282486,
+        "d_recovery": 0.01694915254237289,
+        "step_gain": 0.01694915254237289,
+        "added_residues": 354,
+        "added_contacts": 599,
+        "contact_density": 1.692090395480226
+      }
+    ],
+    "peak_k": 1,
+    "monotone": true,
+    "n_contacting": 1
+  },
+  {
+    "pdb": "10kd",
+    "label": "C3  homomer",
+    "target": "A",
+    "baseline": 0.46564885496183206,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 262,
+        "recovery": 0.46564885496183206,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 524,
+        "recovery": 0.5,
+        "d_recovery": 0.03435114503816794,
+        "step_gain": 0.03435114503816794,
+        "added_residues": 262,
+        "added_contacts": 369,
+        "contact_density": 1.4083969465648856
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 786,
+        "recovery": 0.5763358778625954,
+        "d_recovery": 0.11068702290076338,
+        "step_gain": 0.07633587786259544,
+        "added_residues": 262,
+        "added_contacts": 369,
+        "contact_density": 1.4083969465648856
+      }
+    ],
+    "peak_k": 2,
+    "monotone": true,
+    "n_contacting": 2
+  },
+  {
+    "pdb": "10rt",
+    "label": "C3  homomer",
+    "target": "A",
+    "baseline": 0.5131578947368421,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 76,
+        "recovery": 0.5131578947368421,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 152,
+        "recovery": 0.5526315789473685,
+        "d_recovery": 0.03947368421052633,
+        "step_gain": 0.03947368421052633,
+        "added_residues": 76,
+        "added_contacts": 49,
+        "contact_density": 0.6447368421052632
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 228,
+        "recovery": 0.5657894736842105,
+        "d_recovery": 0.05263157894736836,
+        "step_gain": 0.013157894736842035,
+        "added_residues": 76,
+        "added_contacts": 48,
+        "contact_density": 0.631578947368421
+      }
+    ],
+    "peak_k": 2,
+    "monotone": true,
+    "n_contacting": 2
+  },
+  {
+    "pdb": "11bg",
+    "label": "D2  homomer",
+    "target": "A",
+    "baseline": 0.45161290322580644,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 124,
+        "recovery": 0.45161290322580644,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 248,
+        "recovery": 0.4838709677419355,
+        "d_recovery": 0.03225806451612906,
+        "step_gain": 0.03225806451612906,
+        "added_residues": 124,
+        "added_contacts": 301,
+        "contact_density": 2.4274193548387095
+      }
+    ],
+    "peak_k": 1,
+    "monotone": true,
+    "n_contacting": 1
+  },
+  {
+    "pdb": "12ck",
+    "label": "D2  homomer",
+    "target": "A",
+    "baseline": 0.538961038961039,
+    "rows": [
+      {
+        "k": 0,
+        "chains": 1,
+        "residues": 308,
+        "recovery": 0.538961038961039,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 0,
+        "added_contacts": 0,
+        "contact_density": null
+      },
+      {
+        "k": 1,
+        "chains": 2,
+        "residues": 615,
+        "recovery": 0.538961038961039,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 307,
+        "added_contacts": 197,
+        "contact_density": 0.6416938110749185
+      },
+      {
+        "k": 2,
+        "chains": 3,
+        "residues": 922,
+        "recovery": 0.538961038961039,
+        "d_recovery": 0.0,
+        "step_gain": 0.0,
+        "added_residues": 307,
+        "added_contacts": 102,
+        "contact_density": 0.3322475570032573
+      }
+    ],
+    "peak_k": 0,
+    "monotone": true,
+    "n_contacting": 2
+  }
+]

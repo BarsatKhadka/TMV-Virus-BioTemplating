@@ -1,0 +1,226 @@
+[
+  {
+    "pdb": "6sae",
+    "kind": "homomer",
+    "leak": 0.07843137254901955,
+    "in_register": 0.11864406779661017,
+    "dominant_offset": 1.0,
+    "offset_concentration": 0.05084745762711865
+  },
+  {
+    "pdb": "9r5x",
+    "kind": "homomer",
+    "leak": 0.07941176470588229,
+    "in_register": 0.015151515151515152,
+    "dominant_offset": -40.0,
+    "offset_concentration": 0.022727272727272728
+  },
+  {
+    "pdb": "6ezm",
+    "kind": "homomer",
+    "leak": 0.035377358490566,
+    "in_register": 0.13043478260869565,
+    "dominant_offset": -27.0,
+    "offset_concentration": 0.08695652173913043
+  },
+  {
+    "pdb": "1brs",
+    "kind": "heteromer",
+    "leak": 0.02777777777777768,
+    "in_register": 0.0,
+    "dominant_offset": -69.0,
+    "offset_concentration": 0.08
+  },
+  {
+    "pdb": "1ay7",
+    "kind": "heteromer",
+    "leak": 0.03125,
+    "in_register": 0.0,
+    "dominant_offset": -7.0,
+    "offset_concentration": 0.1111111111111111
+  },
+  {
+    "pdb": "3hfm",
+    "kind": "heteromer",
+    "leak": 0.014018691588784993,
+    "in_register": 0.07936507936507936,
+    "dominant_offset": -42.0,
+    "offset_concentration": 0.047619047619047616
+  },
+  {
+    "pdb": "5kua",
+    "kind": "homomer",
+    "leak": 0.012422360248447228,
+    "in_register": 0.0,
+    "dominant_offset": -24.0,
+    "offset_concentration": 0.11627906976744186
+  },
+  {
+    "pdb": "5v6z",
+    "kind": "homomer",
+    "leak": 0.06716417910447758,
+    "in_register": 0.0,
+    "dominant_offset": 63.0,
+    "offset_concentration": 0.13157894736842105
+  },
+  {
+    "pdb": "1gri",
+    "kind": "homomer",
+    "leak": 0.0781990521327014,
+    "in_register": 0.015384615384615385,
+    "dominant_offset": -155.0,
+    "offset_concentration": 0.03076923076923077
+  },
+  {
+    "pdb": "8xsf",
+    "kind": "heteromer",
+    "leak": 0.00512820512820511,
+    "in_register": 0.0,
+    "dominant_offset": -28.0,
+    "offset_concentration": 0.13043478260869565
+  },
+  {
+    "pdb": "9mxd",
+    "kind": "heteromer",
+    "leak": 0.034965034965035,
+    "in_register": 0.0,
+    "dominant_offset": -137.0,
+    "offset_concentration": 0.037037037037037035
+  },
+  {
+    "pdb": "5ibp",
+    "kind": "heteromer",
+    "leak": 0.09375,
+    "in_register": 0.03333333333333333,
+    "dominant_offset": 70.0,
+    "offset_concentration": 0.05
+  },
+  {
+    "pdb": "7o7f",
+    "kind": "heteromer",
+    "leak": 0.002283105022831078,
+    "in_register": 0.0,
+    "dominant_offset": 93.0,
+    "offset_concentration": 0.2
+  },
+  {
+    "pdb": "5ceg",
+    "kind": "heteromer",
+    "leak": 0.09999999999999998,
+    "in_register": 0.07692307692307693,
+    "dominant_offset": -65.0,
+    "offset_concentration": 0.10256410256410256
+  },
+  {
+    "pdb": "9fda",
+    "kind": "heteromer",
+    "leak": 0.019379844961240345,
+    "in_register": 0.0,
+    "dominant_offset": -23.0,
+    "offset_concentration": 0.041666666666666664
+  },
+  {
+    "pdb": "9r2q",
+    "kind": "heteromer",
+    "leak": 0.004901960784313708,
+    "in_register": 0.0,
+    "dominant_offset": -24.0,
+    "offset_concentration": 0.10526315789473684
+  },
+  {
+    "pdb": "7vvb",
+    "kind": "heteromer",
+    "leak": 0.025974025974025983,
+    "in_register": 0.0,
+    "dominant_offset": 33.0,
+    "offset_concentration": 0.2222222222222222
+  },
+  {
+    "pdb": "9pn5",
+    "kind": "heteromer",
+    "leak": 0.03488372093023251,
+    "in_register": 0.0,
+    "dominant_offset": -19.0,
+    "offset_concentration": 0.14285714285714285
+  },
+  {
+    "pdb": "8qa4",
+    "kind": "homomer",
+    "leak": 0.04130434782608694,
+    "in_register": 0.05,
+    "dominant_offset": -9.0,
+    "offset_concentration": 0.075
+  },
+  {
+    "pdb": "7b67",
+    "kind": "homomer",
+    "leak": 0.09415584415584421,
+    "in_register": 0.0,
+    "dominant_offset": -76.0,
+    "offset_concentration": 0.04
+  },
+  {
+    "pdb": "2g3o",
+    "kind": "homomer",
+    "leak": 0.049763033175355464,
+    "in_register": 0.08695652173913043,
+    "dominant_offset": -53.0,
+    "offset_concentration": 0.06521739130434782
+  },
+  {
+    "pdb": "3bdn",
+    "kind": "homomer",
+    "leak": 0.11752136752136749,
+    "in_register": 0.10465116279069768,
+    "dominant_offset": 2.0,
+    "offset_concentration": 0.046511627906976744
+  },
+  {
+    "pdb": "9euu",
+    "kind": "homomer",
+    "leak": 0.7786885245901639,
+    "in_register": 0.9836065573770492,
+    "dominant_offset": 0.0,
+    "offset_concentration": 0.9180327868852459
+  },
+  {
+    "pdb": "8cg3",
+    "kind": "homomer",
+    "leak": 0.8202247191011236,
+    "in_register": 0.9887640449438202,
+    "dominant_offset": 0.0,
+    "offset_concentration": 0.8539325842696629
+  },
+  {
+    "pdb": "8kf4",
+    "kind": "homomer",
+    "leak": 0.8529411764705882,
+    "in_register": 1.0,
+    "dominant_offset": 0.0,
+    "offset_concentration": 0.9411764705882353
+  },
+  {
+    "pdb": "5app",
+    "kind": "homomer",
+    "leak": 0.10629921259842517,
+    "in_register": 0.8765432098765432,
+    "dominant_offset": 1.0,
+    "offset_concentration": 0.3950617283950617
+  },
+  {
+    "pdb": "3a5t",
+    "kind": "homomer",
+    "leak": 0.3548387096774193,
+    "in_register": 0.7142857142857143,
+    "dominant_offset": -1.0,
+    "offset_concentration": 0.39285714285714285
+  },
+  {
+    "pdb": "6x8o",
+    "kind": "homomer",
+    "leak": 0.21153846153846156,
+    "in_register": 0.6190476190476191,
+    "dominant_offset": 0.0,
+    "offset_concentration": 0.3333333333333333
+  }
+]
