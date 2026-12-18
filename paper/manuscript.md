@@ -365,63 +365,61 @@ There is **no evidence** homomers behave differently. With 10 heteromer
 clusters this comparison is underpowered, so this is "not shown", not "shown
 absent".
 
-### 3.8 Roughly half the gain from neighbour sequence on homomers is copying
+### 3.8 Homo-oligomers leak neighbour sequence, and in-register stacks leak catastrophically
 
-Everything above uses `unconditional_probs`, which zeroes the sequence
-embedding. Practitioners frequently use the *sequence-visible* mode instead,
-where the model sees neighbouring chains' residues. In a homo-oligomer that
-mode is suspect by symmetry: the neighbouring subunit carries the identical
+Every result above uses `unconditional_probs`, which zeroes the sequence
+embedding. The *sequence-visible* mode practitioners often prefer is suspect by
+symmetry in a homo-oligomer: the neighbouring subunit carries the identical
 residue at the homologous position, so neighbour sequence is an answer key.
 
 We isolate the copying by permuting each neighbour's sequence while leaving
 every atom in place. Composition and geometry are preserved; only the
-correspondence between positions is destroyed.
+correspondence between positions is destroyed. The guard in S2.2 passed
+two-sided before any measurement: changing the residue at position *i* moved
+the distribution at *i* by 0.000e+00 and moved it elsewhere by 0.795 nats.
 
-| system | kind | uncond | cond (true) | cond (permuted) | leak | leak/gain |
-|--------|------|--------|-------------|-----------------|------|-----------|
-| 6sae (TMV) | homomer | 0.464 | 0.641 | 0.562 | +0.078 | 44.4 % |
-| 9r5x | homomer | 0.518 | 0.626 | 0.547 | +0.079 | 73.0 % |
-| 6ezm | homomer | 0.387 | 0.462 | 0.427 | +0.035 | 46.9 % |
-| 5kua | homomer | 0.242 | 0.286 | 0.273 | +0.012 | 28.6 % |
-| 5v6z | homomer | 0.423 | 0.597 | 0.530 | +0.067 | 38.6 % |
-| 1gri | homomer | 0.422 | 0.569 | 0.491 | +0.078 | 53.2 % |
-| 1brs | heteromer | 0.620 | 0.694 | 0.667 | +0.028 | 37.5 % |
-| 1ay7 | heteromer | 0.448 | 0.562 | 0.531 | +0.031 | 27.3 % |
-| 3hfm | heteromer | 0.430 | 0.533 | 0.519 | +0.014 | 13.6 % |
+Across 12 homomers and 12 heteromers (k = 1):
 
-Mean leak as a fraction of everything neighbour sequence buys: **47.4 % for
-homomers, 26.1 % for heteromers**. Roughly half the apparent benefit of
-complex-conditioned scoring on a homo-oligomer is copying across the symmetry.
-The heteromer residual is legitimate — a partner's sequence does inform
-interface residues.
+```
+homomer    median leak  +0.0783   IQR [+0.048, +0.100]
+heteromer  median leak  +0.0269   IQR [+0.012, +0.035]
+Mann-Whitney one-sided p = 0.0031; homomer > heteromer in 120/144 pairs
+```
 
-Exact permutation over all 84 splits gives a mean difference of +0.0342 and a
-one-sided **p = 0.060**. The groups **overlap**: `5kua`, a 26-subunit pilin
-filament, leaks +0.012, below the largest heteromer. An earlier version of this
-measurement used three systems per group, found complete separation, and
-reported p = 0.050 — which was that design's *floor* rather than evidence.
-Adding three homomers removed the separation. We therefore report the homomer
-excess as **supported in direction and not established**.
+Two homomers behave qualitatively differently. `8cg3` and `9euu` reach 0.989
+and 0.984 recovery with neighbour sequence visible - near-perfect - collapsing
+to 0.169 and 0.205 when it is permuted, *below* their unconditional baselines.
+In both, every target position has a foreign neighbour and roughly 24 of 48
+neighbour slots are foreign: the signature of an in-register stacked assembly,
+where the homologous residue of the adjacent subunit is a nearest neighbour.
+For such assemblies, conditional "recovery" is almost entirely transcription.
 
-`5kua`'s unconditional recovery is only 0.242, because the pilin N-terminal
-helix packs only in the assembled filament, so its total gain is small and a
-small absolute leak follows. Whether it is atypical, or whether helical
-polymers simply leak less — which would bear directly on TMV — cannot be
-decided from one such system, and it is retained rather than excluded.
+**The effect is not driven by those two, and not by interface size.** Homomers
+and heteromers were drawn from different curated sets, so we checked whether
+they differ in the exposure that creates the opportunity to copy: fraction of
+positions with a foreign neighbour 0.566 vs 0.500 (p = 0.644), mean foreign
+slot depth 10.5 vs 8.8 (p = 0.312), chain length 206 vs 129 (p = 0.175). They
+are matched. Controlling exposure regardless, every variant resolves: partial
+Spearman +0.488 (p = 0.016); exposure-stratified permutation p = 0.0083; both
+outliers removed p = 0.0096; outliers removed *and* exposure controlled +0.478
+(p = 0.024); permutation on the median difference p = 0.0090.
 
-Conditional scoring costs one decoder pass per target position (~17 s per
-decoding order on CPU), which is what kept the sample small. A balanced test at
-roughly twenty systems per group is routine on a GPU and is the experiment that
-would settle this.
+The leak also shows a dose-response in the variable the mechanism names:
+against fraction of positions touched rho = +0.443 (p = 0.030), against foreign
+slot depth rho = +0.477 (p = 0.018), and rho = +0.718 (p = 0.009) within
+homomers alone - while chain length is irrelevant (rho = +0.003). More
+opportunity to copy means more copying; an artifact of set composition would
+not behave this way.
+
+Heteromers leak too (+0.027 median), and that residual is legitimate: a
+partner's sequence genuinely informs interface residues. The homomer excess on
+top of it is the symmetry.
 
 Prior evaluations of complex-conditioned inverse folding used heterocomplexes
-(Hsu et al.; Shanker et al.), where no such correspondence exists. The
-practical recommendation does not depend on the p-value: **for homo-oligomers,
-score with `unconditional_probs`**, which makes the leak impossible by
-construction. Every Δρ in this paper does, so the main benchmark cannot be
-affected by it.
-
-## 4. Discussion
+(Hsu et al.; Shanker et al.), where no such correspondence exists.
+**Recommendation: score homo-oligomers with `unconditional_probs`**, which
+makes the leak impossible by construction. Every delta-rho in this paper does,
+so the main benchmark cannot be affected by it.
 
 ### 4.1 What this means for practice
 
@@ -497,8 +495,10 @@ figure 6.
 
 Remaining:
 
-1. **Enlarge the leak measurement** (§3.8) to ~20 systems per group on a GPU;
-   at 3 versus 3 the permutation p is pinned at its floor of 0.050.
+1. **Extend the leak measurement** (§3.8) beyond 12 systems per group, and
+   characterise the in-register stacked case directly: two such assemblies
+   reach near-total copying, and whether that is general to amyloid and
+   helical polymers is the question the application cares about.
 
 2. **Confirmatory run** of the endpoint prediction, and a properly powered test
    of the size question now that it is known to be model-dependent. Neither can
