@@ -175,20 +175,38 @@ def cluster_bootstrap_values(
     per-assay value is computed first and resampled here.
     """
     rng = np.random.default_rng(seed)
-    v = np.asarray(values, dtype=float)
-    uniq = sorted(set(clusters))
-    by = {k: np.flatnonzero([c == k for c in clusters]) for k in uniq}
+    v_all = np.asarray(values, dtype=float)
+    cl_all = list(clusters)
 
+    # Drop non-finite entries before forming clusters, rather than relying on
+    # nanmean later. A cluster whose every value is NaN would otherwise still
+    # be resampled and contribute nothing, so that draw would silently rest on
+    # fewer clusters than intended -- and when a draw selected only such
+    # clusters, nanmean of an empty slice returned NaN with a warning.
+    keep = np.isfinite(v_all)
+    v = v_all[keep]
+    cl = [c for c, k in zip(cl_all, keep) if k]
+
+    uniq = sorted(set(cl))
+    by = {k: np.flatnonzero([c == k for c in cl]) for k in uniq}
+    if not uniq:
+        nan = float("nan")
+        return {"mean": nan, "median": nan, "ci_low": nan, "ci_high": nan,
+                "n": 0, "n_clusters": 0,
+                "n_improved": 0, "n_worsened": 0, "n_unchanged": 0}
+
+    # v holds only finite values now, so plain mean/percentile are correct and
+    # a NaN appearing here would be a real bug rather than missing data.
     boots = np.empty(n_boot)
     for b in range(n_boot):
         pick = rng.choice(len(uniq), len(uniq), replace=True)
         idx = np.concatenate([by[uniq[p]] for p in pick])
-        boots[b] = np.nanmean(v[idx])
-    lo, hi = np.nanpercentile(boots, [2.5, 97.5])
-    finite = v[np.isfinite(v)]
+        boots[b] = v[idx].mean()
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    finite = v
     return {
-        "mean": float(np.nanmean(v)),
-        "median": float(np.nanmedian(v)),
+        "mean": float(v.mean()),
+        "median": float(np.median(v)),
         "ci_low": float(lo),
         "ci_high": float(hi),
         "n": len(v),

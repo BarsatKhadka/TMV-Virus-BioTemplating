@@ -1,0 +1,140 @@
+# Pre-registration of confirmatory tests
+
+**Frozen before the confirmatory data are scored.** The git commit containing
+this file timestamps it. Nothing below may be revised after the corresponding
+run; if a prediction fails, it is reported failed.
+
+## Why this exists
+
+The interface result (§3.2 of the manuscript) was pre-registered and is
+confirmatory. Everything else — the assembly-size reversal, the endpoint
+dependence, the homomer/heteromer comparison — was examined *after* seeing the
+global null. Roughly ten subgroup tests were run, so at 95 % one false positive
+is expected by chance alone. Those findings are currently hypothesis-generating
+and the manuscript says so.
+
+A post hoc finding becomes a result when it is stated in advance, with a
+falsification criterion, and then tested on data not used to generate it. That
+is what this file does.
+
+---
+
+## Prediction 1 — the isolated-domain control
+
+**The sharpest test available, and it uses real assay data.**
+
+The 61 Tsuboyama (2023) assays measure folding stability of **isolated
+domains**, 37–72 residues, expressed alone. Several of their UniProt entries
+have oligomeric structures in the PDB. Those assemblies are real for the
+full-length protein and **were not present in the experiment**.
+
+If the interface effect reflects genuine physics that the assay is sensitive
+to, it must *not* appear where the assembly did not exist when the
+measurements were made. If it appears anyway, the effect is an artefact of
+structure selection rather than of assembly.
+
+> **Predicted:** interface Δρ on the isolated-domain set is indistinguishable
+> from zero, and reliably smaller than the +0.0299 observed on the primary set.
+>
+> **Falsified if:** interface Δρ on this set is positive with a 95 % cluster
+> bootstrap interval excluding zero. That outcome would undermine §3.2 and
+> must be reported as undermining it.
+
+Threshold: a point estimate above +0.015 with an interval excluding zero counts
+as failure, whatever the primary set shows.
+
+## Prediction 2 — the monomer negative control
+
+33 assays whose biological assembly is monomeric. No neighbouring chain exists,
+so `neighbourhood(k)` can only return the subunit itself.
+
+> **Predicted:** Δρ is **exactly** 0.000 for every monomer assay that produces
+> a context, and the pipeline reports no contacting neighbour for the rest.
+>
+> **Falsified if:** any monomer assay yields |Δρ| > 1e-9.
+
+This is a pipeline validation, not a scientific claim. A non-zero value would
+mean context is being constructed where none exists, which would invalidate
+every Δρ in the study. It is listed first among the runs to perform.
+
+## Prediction 3 — the assembly-size reversal
+
+Observed post hoc: interface Δρ +0.024 (dimers), +0.066 (3–5), −0.017 (6+).
+
+Unlike the other subgroups this was **predicted from architecture before being
+measured**: ProteinMPNN draws each residue's representation from a capped
+48-neighbour graph, so foreign residues displace own-chain neighbours, and the
+displaced fraction grows with assembly size.
+
+> **Predicted, on assays not in the present 40:** interface Δρ for assemblies
+> of ≥ 6 subunits is lower than for 3–5 subunits, with the paired difference's
+> 95 % interval excluding zero.
+>
+> **Falsified if:** the 6+ stratum is greater than or equal to the 3–5 stratum,
+> or the difference's interval includes zero.
+
+Requires assays beyond the current ProteinGym homomer/heteromer sets — from
+SKEMPI 2.0, or ProteinGym assays whose assemblies were excluded here on
+mapping quality and can be rescued with better structure selection. **Not
+testable on data already used**, and will not be claimed as confirmed until it
+is.
+
+## Prediction 4 — endpoint dependence
+
+Observed post hoc: Activity +0.048 [+0.022, +0.077]; OrganismalFitness +0.014;
+others underpowered.
+
+Proposed mechanism: in oligomeric enzymes the active site frequently lies at a
+subunit interface, so activity assays are sensitive to exactly the residues
+assembly context informs.
+
+> **Predicted:** on held-out assays, interface Δρ for Activity exceeds that for
+> OrganismalFitness, interval on the difference excluding zero.
+>
+> **Falsified if:** the ordering reverses, or the interval includes zero.
+
+A stronger version, worth testing if structures permit: within Activity assays,
+interface Δρ is larger for enzymes whose catalytic residues are within 10 Å of
+a subunit interface than for those where they are not. This predicts *which*
+activity assays benefit, not merely that they do, and would convert a
+correlation into a mechanism.
+
+## Prediction 5 — the homomer sequence leak
+
+Currently unmeasured with a surviving artifact (§3.8). The design and its guard
+are validated.
+
+> **Predicted:** permuting neighbour-chain sequence while holding coordinates
+> fixed reduces native recovery more in homomers than in heteromers, with the
+> homomer-minus-heteromer difference positive.
+>
+> **Falsified if:** the difference is negative or its interval includes zero.
+
+Rationale: in a homomer the neighbour carries the identical residue at the
+homologous position, so neighbour sequence encodes the answer by symmetry. In a
+heteromer it does not. The single unreproduced TMV observation (leak +0.078)
+is **not** evidence for this prediction and is excluded from its test.
+
+---
+
+## Analysis plan, fixed in advance
+
+- Spearman ρ; Δρ = ρ_context − ρ_subunit, paired within assay.
+- 95 % cluster bootstrap over UniProt accession, 5000 resamples, seed 0,
+  via `cluster_bootstrap_values` (tested in `tests/test_cluster_bootstrap.py`).
+- Interface = support ∪ core ∪ rim (Levy 2010); a variant's stratum is the most
+  interface-like class among its mutated positions.
+- Assay inclusion: alignment identity ≥ 0.90, ≥ 50 % of variants mappable,
+  ≥ 50 mapped variants. Exclusions recorded with reasons.
+- No p-values against a no-effect null; the interval is the inference.
+- Predictions 1–5 are tested **once**. No re-specification after seeing
+  results.
+
+## Multiplicity
+
+Five predictions. At 95 % per test, the probability of at least one false
+positive under a global null is ~23 %. Predictions 1 and 2 are controls where
+the predicted outcome is *null*, so a false positive there is a failure
+signal rather than a finding. For predictions 3–5 the directional claims are
+treated as a family: if only one of the three survives, it is reported as
+suggestive, not established.
