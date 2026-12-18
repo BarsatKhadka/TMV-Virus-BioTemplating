@@ -1,0 +1,1407 @@
+{
+  "order": [
+    {
+      "pdb": "8kf4",
+      "chain": "D",
+      "L": 34,
+      "n_chains": 2,
+      "class": "in_register",
+      "match": 1.0,
+      "n_close": 34,
+      "reg0": 0.9411764705882353,
+      "reg1": 1.0
+    },
+    {
+      "pdb": "9euu",
+      "chain": "C",
+      "L": 61,
+      "n_chains": 2,
+      "class": "in_register",
+      "match": 1.0,
+      "n_close": 61,
+      "reg0": 0.9180327868852459,
+      "reg1": 0.9836065573770492
+    },
+    {
+      "pdb": "8cg3",
+      "chain": "U",
+      "L": 89,
+      "n_chains": 2,
+      "class": "in_register",
+      "match": 1.0,
+      "n_close": 89,
+      "reg0": 0.8539325842696629,
+      "reg1": 0.9887640449438202
+    },
+    {
+      "pdb": "6x8o",
+      "chain": "A",
+      "L": 26,
+      "n_chains": 2,
+      "class": "adjacent_register",
+      "match": 1.0,
+      "n_close": 21,
+      "reg0": 0.3333333333333333,
+      "reg1": 0.6190476190476191
+    },
+    {
+      "pdb": "3a5t",
+      "chain": "A",
+      "L": 93,
+      "n_chains": 2,
+      "class": "adjacent_register",
+      "match": 0.989247311827957,
+      "n_close": 28,
+      "reg0": 0.39285714285714285,
+      "reg1": 0.8571428571428571
+    },
+    {
+      "pdb": "5app",
+      "chain": "A",
+      "L": 127,
+      "n_chains": 2,
+      "class": "adjacent_register",
+      "match": 1.0,
+      "n_close": 81,
+      "reg0": 0.3950617283950617,
+      "reg1": 0.691358024691358
+    },
+    {
+      "pdb": "7b67",
+      "chain": "A",
+      "L": 154,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 0.9935064935064936,
+      "n_close": 50,
+      "reg0": 0.04,
+      "reg1": 0.08
+    },
+    {
+      "pdb": "3zrt",
+      "chain": "A",
+      "L": 197,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 0.9543147208121827,
+      "n_close": 41,
+      "reg0": 0.0,
+      "reg1": 0.024390243902439025
+    },
+    {
+      "pdb": "2ghj",
+      "chain": "A",
+      "L": 101,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 48,
+      "reg0": 0.0,
+      "reg1": 0.0
+    },
+    {
+      "pdb": "1gri",
+      "chain": "A",
+      "L": 211,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 65,
+      "reg0": 0.0,
+      "reg1": 0.015384615384615385
+    },
+    {
+      "pdb": "3bdn",
+      "chain": "A",
+      "L": 234,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 86,
+      "reg0": 0.03488372093023256,
+      "reg1": 0.10465116279069768
+    },
+    {
+      "pdb": "1ktz",
+      "chain": "A",
+      "L": 82,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 27,
+      "reg0": 0.07407407407407407,
+      "reg1": 0.1111111111111111
+    },
+    {
+      "pdb": "6rlp",
+      "chain": "B",
+      "L": 153,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 56,
+      "reg0": 0.03571428571428571,
+      "reg1": 0.10714285714285714
+    },
+    {
+      "pdb": "7bqf",
+      "chain": "A",
+      "L": 84,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 47,
+      "reg0": 0.0,
+      "reg1": 0.0425531914893617
+    },
+    {
+      "pdb": "9hjc",
+      "chain": "A",
+      "L": 243,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 57,
+      "reg0": 0.05263157894736842,
+      "reg1": 0.08771929824561403
+    },
+    {
+      "pdb": "6sae",
+      "chain": "A_18",
+      "L": 153,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 59,
+      "reg0": 0.03389830508474576,
+      "reg1": 0.11864406779661017
+    },
+    {
+      "pdb": "1pin",
+      "chain": "A",
+      "L": 155,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 27,
+      "reg0": 0.037037037037037035,
+      "reg1": 0.037037037037037035
+    },
+    {
+      "pdb": "1nd4",
+      "chain": "A",
+      "L": 255,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 14,
+      "reg0": 0.0,
+      "reg1": 0.0
+    },
+    {
+      "pdb": "1xxa",
+      "chain": "A",
+      "L": 71,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 14,
+      "reg0": 0.07142857142857142,
+      "reg1": 0.14285714285714285
+    },
+    {
+      "pdb": "3b0f",
+      "chain": "A",
+      "L": 43,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 23,
+      "reg0": 0.13043478260869565,
+      "reg1": 0.21739130434782608
+    },
+    {
+      "pdb": "2tmv",
+      "chain": "P_18",
+      "L": 154,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 32,
+      "reg0": 0.0,
+      "reg1": 0.0
+    },
+    {
+      "pdb": "1ei7",
+      "chain": "A",
+      "L": 158,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 58,
+      "reg0": 0.017241379310344827,
+      "reg1": 0.10344827586206896
+    },
+    {
+      "pdb": "6ezm",
+      "chain": "U",
+      "L": 212,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 23,
+      "reg0": 0.043478260869565216,
+      "reg1": 0.13043478260869565
+    },
+    {
+      "pdb": "1per",
+      "chain": "L",
+      "L": 63,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 11,
+      "reg0": 0.0,
+      "reg1": 0.18181818181818182
+    },
+    {
+      "pdb": "5kua",
+      "chain": "H",
+      "L": 161,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 43,
+      "reg0": 0.0,
+      "reg1": 0.0
+    },
+    {
+      "pdb": "11bg",
+      "chain": "A",
+      "L": 124,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 59,
+      "reg0": 0.03389830508474576,
+      "reg1": 0.0847457627118644
+    },
+    {
+      "pdb": "4udv",
+      "chain": "A_18",
+      "L": 153,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 56,
+      "reg0": 0.0,
+      "reg1": 0.10714285714285714
+    },
+    {
+      "pdb": "3j06",
+      "chain": "A_18",
+      "L": 155,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 56,
+      "reg0": 0.03571428571428571,
+      "reg1": 0.16071428571428573
+    },
+    {
+      "pdb": "8qa4",
+      "chain": "A",
+      "L": 230,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 40,
+      "reg0": 0.0,
+      "reg1": 0.05
+    },
+    {
+      "pdb": "9sjp",
+      "chain": "A",
+      "L": 193,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 33,
+      "reg0": 0.030303030303030304,
+      "reg1": 0.09090909090909091
+    },
+    {
+      "pdb": "5ibp",
+      "chain": "A",
+      "L": 240,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 60,
+      "reg0": 0.03333333333333333,
+      "reg1": 0.03333333333333333
+    },
+    {
+      "pdb": "4jup",
+      "chain": "A",
+      "L": 80,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 16,
+      "reg0": 0.125,
+      "reg1": 0.25
+    },
+    {
+      "pdb": "2g3o",
+      "chain": "A",
+      "L": 211,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 0.990521327014218,
+      "n_close": 46,
+      "reg0": 0.043478260869565216,
+      "reg1": 0.08695652173913043
+    },
+    {
+      "pdb": "5v6z",
+      "chain": "A",
+      "L": 201,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 0.9950248756218906,
+      "n_close": 38,
+      "reg0": 0.05263157894736842,
+      "reg1": 0.05263157894736842
+    },
+    {
+      "pdb": "10rt",
+      "chain": "A",
+      "L": 76,
+      "n_chains": 2,
+      "class": "non_register",
+      "match": 1.0,
+      "n_close": 14,
+      "reg0": 0.07142857142857142,
+      "reg1": 0.2857142857142857
+    }
+  ],
+  "skipped": [
+    {
+      "pdb": "10dv",
+      "reason": "L=301 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "10ee",
+      "reason": "L=354 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "10kd",
+      "reason": "L=262 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "12ck",
+      "reason": "L=308 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "1a22",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1a32",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1a4y",
+      "reason": "L=460 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "1ao7",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.03)"
+    },
+    {
+      "pdb": "1aoy",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1ay7",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.03)"
+    },
+    {
+      "pdb": "1b41",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1b4o",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1bp3",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1brs",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.04)"
+    },
+    {
+      "pdb": "1c0p",
+      "reason": "L=364 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "1c4z",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1cbw",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1cho",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1dan",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.04)"
+    },
+    {
+      "pdb": "1dqa",
+      "reason": "L=409 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "1dqj",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.04)"
+    },
+    {
+      "pdb": "1dtd",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1dvf",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "1e0l",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1e50",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "1eaw",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1emv",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.04)"
+    },
+    {
+      "pdb": "1f0m",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1fc2",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1fss",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "1gc1",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "1gyz",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1i2t",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1i4n",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1i6c",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1iar",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.02)"
+    },
+    {
+      "pdb": "1ify",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1isp",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1jic",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1jm4",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1jrh",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.04)"
+    },
+    {
+      "pdb": "1jtd",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "1jtg",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.05)"
+    },
+    {
+      "pdb": "1k1v",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1kmo",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1lfd",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1lp1",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.75)"
+    },
+    {
+      "pdb": "1m40",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1m4h",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1mhp",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.02)"
+    },
+    {
+      "pdb": "1mi5",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.02)"
+    },
+    {
+      "pdb": "1o6x",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1oga",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.03)"
+    },
+    {
+      "pdb": "1oqy",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1orc",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1oth",
+      "reason": "L=321 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "1ppf",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1pse",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1pv0",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1qd7",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "1r0r",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "1r69",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1ruw",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1tg0",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1tm1",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.02)"
+    },
+    {
+      "pdb": "1tud",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1u4q",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1ufm",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1urf",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1uzc",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1v1c",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1vc4",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1vfb",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "1w4g",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1wcl",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1yu5",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "1zuk",
+      "reason": "fewer than 10 close positions"
+    },
+    {
+      "pdb": "2ak4",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.03)"
+    },
+    {
+      "pdb": "2ami",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2bnr",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.04)"
+    },
+    {
+      "pdb": "2btt",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2bzg",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2cge",
+      "reason": "L=405 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "2cjj",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2d1u",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2ftl",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "2g2u",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.04)"
+    },
+    {
+      "pdb": "2gp8",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2grr",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "2hep",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2hpw",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2jel",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.07)"
+    },
+    {
+      "pdb": "2jup",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2jvd",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2jvg",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2k28",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2kfv",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2kr4",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2kru",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2kwh",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2l2d",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2l33",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2l6q",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2l7f",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2l7m",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2l9r",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2lc3",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2lgf",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2lhr",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2lo1",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2m0y",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2mxd",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2myx",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2n88",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2nyy",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "2o2w",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2ovg",
+      "reason": "fewer than 10 close positions"
+    },
+    {
+      "pdb": "2qbx",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2qff",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2rru",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2vik",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2wfs",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2win",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "2wnm",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2wpt",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "2wqg",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2wur",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2xkx",
+      "reason": "L=721 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "2xky",
+      "reason": "L=309 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "2ysb",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "2znl",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "37lu",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "3bn9",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.03)"
+    },
+    {
+      "pdb": "3bt1",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.02)"
+    },
+    {
+      "pdb": "3c60",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.11)"
+    },
+    {
+      "pdb": "3dkm",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "3dva",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.09)"
+    },
+    {
+      "pdb": "3dzy",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "3fyr",
+      "reason": "fewer than 10 close positions"
+    },
+    {
+      "pdb": "3hfm",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.10)"
+    },
+    {
+      "pdb": "3l1x",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "3l1z",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "3mzg",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "3ngb",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "3nps",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.03)"
+    },
+    {
+      "pdb": "3nyz",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "3qhy",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "3qib",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "3qrx",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "3s9d",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "3se4",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.05)"
+    },
+    {
+      "pdb": "3se8",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "3se9",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "3sgb",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "3szk",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.09)"
+    },
+    {
+      "pdb": "3ubt",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "3ui2",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "4c4k",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "4g0n",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "4g3o",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "4i77",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.04)"
+    },
+    {
+      "pdb": "4jqu",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "4lad",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "4lc9",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.04)"
+    },
+    {
+      "pdb": "4llg",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.05)"
+    },
+    {
+      "pdb": "4ln2",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "4nkq",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.02)"
+    },
+    {
+      "pdb": "4oth",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "4p23",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.10)"
+    },
+    {
+      "pdb": "4p5t",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "4pwx",
+      "reason": "L=294 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "4r4h",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.02)"
+    },
+    {
+      "pdb": "4re1",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "4rs1",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.03)"
+    },
+    {
+      "pdb": "4wfz",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "4zfv",
+      "reason": "L=436 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "5b2r",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5c1z",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5ceg",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "5epl",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5gpg",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "5h7c",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5jrt",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5ngo",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5oao",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5twm",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5ubs",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5uwa",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5w0p",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5w1c",
+      "reason": "L=543 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "5x23",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "5xbl",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "6acv",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "6e9d",
+      "reason": "L=510 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "6lqa",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "6r5k",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.03)"
+    },
+    {
+      "pdb": "6slg",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "6wvh",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "6x7k",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.02)"
+    },
+    {
+      "pdb": "6xog",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.05)"
+    },
+    {
+      "pdb": "6zqu",
+      "reason": "L=494 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "6zrn",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "7aak",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "7aqf",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "7jic",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.05)"
+    },
+    {
+      "pdb": "7jjk",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "7jya",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "7ldg",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "7lg4",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "7mn5",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "7mo9",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.03)"
+    },
+    {
+      "pdb": "7o7f",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.05)"
+    },
+    {
+      "pdb": "7ocy",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.08)"
+    },
+    {
+      "pdb": "7uio",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "7um2",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.03)"
+    },
+    {
+      "pdb": "7upi",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "7uz3",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "7vvb",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "8a5v",
+      "reason": "L=365 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "8cxq",
+      "reason": "L=1100 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "8e0q",
+      "reason": "L=1689 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "8e2o",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "8elt",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "8enk",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.06)"
+    },
+    {
+      "pdb": "8g04",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.08)"
+    },
+    {
+      "pdb": "8i1v",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "8io4",
+      "reason": "L=431 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "8jn8",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "8jxs",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.02)"
+    },
+    {
+      "pdb": "8k38",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "8pxx",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "8qi8",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "8rb1",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.05)"
+    },
+    {
+      "pdb": "8rs8",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "8sc1",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "8t2j",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "8twp",
+      "reason": "single chain in assembly"
+    },
+    {
+      "pdb": "8ut7",
+      "reason": "L=487 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "8w28",
+      "reason": "L=284 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "8xsf",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "8yb5",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.00)"
+    },
+    {
+      "pdb": "9ehl",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "9fda",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.08)"
+    },
+    {
+      "pdb": "9hco",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "9mxd",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "9pn5",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.07)"
+    },
+    {
+      "pdb": "9q3l",
+      "reason": "L=287 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "9qbj",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.05)"
+    },
+    {
+      "pdb": "9r2q",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.05)"
+    },
+    {
+      "pdb": "9r5x",
+      "reason": "L=340 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "9s3p",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.09)"
+    },
+    {
+      "pdb": "9sq0",
+      "reason": "L=507 > 260 (CPU cost cap)"
+    },
+    {
+      "pdb": "9tja",
+      "reason": "not a symmetry copy (equivalent-partner fraction 0.01)"
+    },
+    {
+      "pdb": "9vec",
+      "reason": "L=353 > 260 (CPU cost cap)"
+    }
+  ]
+}

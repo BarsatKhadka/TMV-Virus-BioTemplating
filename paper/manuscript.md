@@ -508,6 +508,31 @@ Prior evaluations of complex-conditioned inverse folding used heterocomplexes
 makes the leak impossible by construction. Every delta-rho in this paper does,
 so the main benchmark cannot be affected by it.
 
+**A symmetry-aware masking control** (`notes/leak_symmetry_plan.md`, `scripts/leak_symmetry.py`,
+`results/leak_symmetry_analysis.json`). If the leak is the model copying the
+symmetry-equivalent neighbour residue, then masking only that residue, while leaving the
+rest of the neighbour sequence visible, should remove it, and masking five random visible
+non-equivalent residues should not. All 290 cached assemblies were classified by
+geometry with no model (254 were screened out: 114 single-chain, 111 not a symmetry copy,
+26 over 260 residues, 3 with too few close positions); 23 of the remaining 35 were
+scored in the time budget (12 not reached, listed in the results file), and a parity
+check confirmed the per-position re-implementation matches the original scorer with
+nothing masked (maximum difference 3.7e-07). For the three in-register stacks (8kf4,
+9euu, 8cg3), the only ones available without fetching more structures, recovery
+fell from 0.98–1.00 to 0.06, 0.07 and 0.20 when the equivalent residue was masked, and
+by only 0.05 under the random mask: drop 0.88 against 0.05, difference 0.83 (bootstrap
+[0.73, 0.88], which with three systems describes the spread of three points and is not
+inference). The prediction held for these three. Two cautions. They are the same systems
+already known to be extreme leakers, and the random control is not distance-matched
+because the equivalent residue is the nearest neighbour. And the symmetry-masked
+recovery is **below** the structure-only level (0.29–0.38 unconditional): not merely
+removing the leak but pushing against the true residue, which is unexplained here (the
+unknown token is never the argmax). In the adjacent-register class the direction
+agrees but the interval on the difference includes zero, and in the 17 scored
+non-register systems the symmetry mask is not specific (+0.015 [−0.016, +0.049]). The
+control is not yet a symmetry-aware evaluation protocol for inverse-folding models; it
+is a consistent result on three systems.
+
 ### 3.9 A coordinate-only red flag for leak risk
 
 The extreme systems in §3.8 raise an operational question: can an assembly at
@@ -1217,7 +1242,9 @@ traceability of every figure to a committed result file.
 
 Remaining:
 
-1. **Extend the leak measurement** (§3.8) beyond 12 systems per group. The
+1. **Extend the leak measurement** (§3.8) beyond 12 systems per group. A symmetry-masking
+   control has now been run on 23 systems but includes only three in-register stacks;
+   the finding is consistent on those three and the below-chance recovery is unexplained. The
    in-register stacked class has three members (`8cg3`, `9euu`, `8kf4`), all
    reaching 0.98–1.00 conditional recovery; whether that generalises across
    amyloid and helical polymers is the question the TMV application turns on, and
