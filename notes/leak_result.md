@@ -245,3 +245,53 @@ interface residues. The homomer excess on top of that is the symmetry copying.
 The recommendation is unchanged but now rests on evidence rather than caution:
 **score homo-oligomers with `unconditional_probs`.** Every delta-rho in this
 paper does.
+
+---
+
+# A cheap structural predictor of leak risk
+
+The question the 12 v 12 result raised: is near-total copying general to helical
+polymers, or specific to something narrower? `scripts/_stacking_probe.py` tests
+it without any model inference. For each target position, find the nearest
+foreign CA and ask whether it is the *homologous* position of a symmetry copy
+(sequence-index offset 0 or +/-1).
+
+```
+9euu   in_register 0.984   dominant offset   0   leak +0.779
+8cg3   in_register 0.989   dominant offset   0   leak +0.820
+---------------------------------------------------------------
+3bdn   in_register 0.105   offset  +2            leak +0.118
+6ezm   in_register 0.130   offset -27            leak +0.035
+6sae   in_register 0.119   offset  +1            leak +0.078   <- TMV
+5kua   in_register 0.000   offset -24            leak +0.012
+(every remaining system: in_register <= 0.130, leak <= 0.118)
+
+leak vs in_register             rho = +0.654   p = 0.0005
+leak vs offset_concentration    rho = -0.170   p = 0.43  (no relation)
+```
+
+**The split is bimodal, not graded.** Exactly the two systems whose nearest
+foreign neighbour is the same sequence index show catastrophic leak; everything
+else, including every other homomer, sits below +0.12. Of the two metrics
+tried, only `in_register` predicts; offset concentration does not, so a rigid
+single-offset geometry is not sufficient - the offset has to be *zero*.
+
+## Why this is useful
+
+`in_register` is computed from coordinates in seconds, with no inference. It is
+therefore a **pre-flight check**: before scoring an assembly with
+`conditional_probs`, measure it. High means the model will largely transcribe
+rather than predict, and the resulting numbers should not be trusted.
+
+## What it says about TMV
+
+TMV's helical symmetry places the nearest foreign residue at offset **+1**, not
+0, giving `in_register` = 0.119 and a mid-range leak of +0.078. The pilin
+filament `5kua` is at offset -24 and leaks +0.012. **Near-total copying is not a
+property of helical polymers**; it belongs to offset-zero in-register stacking,
+the amyloid-like case. The helical rise and twist that make TMV a virus rather
+than a fibril are what protect it here.
+
+This also retires the concern raised in the previous section: the two extreme
+systems are not a hidden class that might include TMV. They are structurally
+identifiable and TMV is not among them.
