@@ -760,6 +760,10 @@ not a detail for this system.
   correlated, the candidate flags have no experimental or literature support, and the
   the one literature check run contains no disruptive mutants and was falsified
   (§3.14).
+- **The zero-shot score is not a competitive predictor** (§3.17). Assembly context lifts it
+  from indistinguishable-from-zero to ρ ≈ +0.21, but it stays significantly below FoldX,
+  FlexddG and GearBind. The comparison is descriptive, uses 27 of 60 candidate complexes,
+  and the baselines' out-of-fold status is undocumented.
 - Spearman against fitness conflates stability and function.
 - Three assays excluded on mapping quality, including α-synuclein (0.43
   mappable) — costly, as it is one of few large assemblies.
@@ -768,10 +772,10 @@ not a detail for this system.
 
 ### 3.13 Multiplicity, and why replication rather than correction is the answer
 
-This study reports **62 interval estimates**, of which **33 exclude zero**.
-Under a global null at 95 % coverage, about **3.1** would be expected to do so
+This study reports **84 interval estimates**, of which **50 exclude zero**.
+Under a global null at 95 % coverage, about **4.2** would be expected to do so
 by chance. The body of findings is therefore not explicable as a multiplicity
-artifact; 33 is an order of magnitude beyond the null expectation.
+artifact; 50 is an order of magnitude beyond the null expectation.
 
 That argument covers the whole, not each part, and three qualifications follow.
 
@@ -779,8 +783,8 @@ That argument covers the whole, not each part, and three qualifications follow.
 assays and complexes, architectures score the same structures, and checkpoints
 differ only in training noise. A Bonferroni-style correction assumes an
 independence that does not hold here and would be badly conservative; equally,
-the 3.1 figure above is a crude benchmark rather than a calibrated expectation.
-We report it because an uncorrected count of 33 significant intervals invites
+the 4.2 figure above is a crude benchmark rather than a calibrated expectation.
+We report it because an uncorrected count of 50 significant intervals invites
 the question, and the honest answer is a comparison of magnitudes rather than a
 correction we cannot justify.
 
@@ -961,6 +965,50 @@ and it may be confounded: corroborated assemblies could simply be better-behaved
 oligomers. It is consistent with mis-assigned assemblies attenuating the headline
 numbers, and it does not show that. It also means 31 author-only structures
 remain unverified by any independent method available to us.
+
+### 3.17 How the zero-shot score compares with binding-specific predictors
+
+The group's compiled file `interface_ddg_v1.csv` is SKEMPI 2.0 again — the same
+dataset as §3.10, not an independent one — but it ships four baseline predictions
+for every mutation: FoldX, FlexddG, an ESM ensemble and GearBind. Scoring the CSV's
+own rows directly puts every method on identical mutations and identical labels. A
+first attempt that joined this file to my cached SKEMPI features was abandoned: only
+25 % of rows matched, the ΔΔG values differed between the files (median gap
+0.007 kcal/mol, maximum 2.9), and the file's `pdb_position` is not author numbering
+for many complexes. The wild-type assertion refused to score the misnumbered sites;
+for 11 of 27 complexes a constant offset was recovered, accepted only
+where at least 90 % of the chain's mutations found their wild-type residue (typically
+all of them, against none unshifted), and each shift is recorded in the output. This
+comparison is **descriptive: no hypothesis was registered for it.**
+
+| per-complex ρ with measured ΔΔG (27 complexes) | all mutations | interface only |
+|---|---|---|
+| ours, assembly context (ProteinMPNN, zero-shot) | +0.2094 [+0.1298, +0.2876] | +0.2640 [+0.1773, +0.3495] |
+| ours, isolated subunit | +0.0294 [-0.0435, +0.1018] | +0.0583 [-0.0269, +0.1451] |
+| FoldX | +0.3672 [+0.2908, +0.4437] | +0.3855 [+0.3113, +0.4586] |
+| FlexddG | +0.4184 [+0.3500, +0.4870] | +0.4003 [+0.2993, +0.4967] |
+| GearBind | +0.3652 [+0.2770, +0.4480] | +0.3210 [+0.2054, +0.4265] |
+| ESM ensemble | -0.0013 [-0.1102, +0.1100] | -0.0338 [-0.1514, +0.0864] |
+
+Assembly context lifts the zero-shot score from +0.029, which is
+indistinguishable from zero, to +0.209 — a paired gain of
++0.180 that excludes zero — but the score **remains
+significantly below FoldX, FlexddG and GearBind** over all mutations (paired
+differences -0.158, -0.209 and -0.156, each
+excluding zero). Restricted to interface positions the gap to GearBind is -0.057
+[-0.209, +0.105], which includes zero; the gaps to FoldX and
+FlexddG remain. The ESM-ensemble column sits at zero, but its sign convention is not
+documented in the file and it is not read further.
+
+So the contribution is the **size of the context effect, not a competitive
+predictor**. Context closes roughly half the distance between an isolated-subunit
+inverse-folding score and the physics-based and trained binding predictors, and does
+not close it. Three caveats: the baselines' training and out-of-fold status is not
+documented (GearBind is a trained model, and a leak between its training data and
+these complexes cannot be excluded); 27 of 60 candidate complexes survive
+numbering alignment, so the subset is not the §3.10 set; and the CSV is not committed,
+being a derived file, so this result is reproducible from `results/skempi_csv_arm.json`
+but not from the repository alone.
 
 ## 5. Data and code
 
