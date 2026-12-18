@@ -147,3 +147,101 @@ The nine heteromer systems selected for the expansion have not yet been
 measured. A balanced test at roughly 12 versus 12 remains the right experiment
 and is the one that would settle this. Until it runs, §3.8 must not claim the
 homomer excess is established.
+
+---
+
+# Final: balanced at 12 v 12, the effect is established
+
+The run completed: **12 homomers, 12 heteromers**.
+
+```
+homomer   median +0.0783   IQR [+0.048, +0.100]
+heteromer median +0.0269   IQR [+0.012, +0.035]
+Mann-Whitney one-sided p = 0.00305
+homomer > heteromer in 120/144 pairs (83.3%), zero ties
+```
+
+## My own trajectory on this, recorded plainly
+
+| n | difference | verdict I gave |
+|---|---|---|
+| 3 v 3 | +0.0401, p at floor 0.050 | "supported in direction, not established" |
+| 6 v 3 | +0.0342, p = 0.060, overlapping | "the separation was partly luck" |
+| **12 v 12** | **median +0.0514, p = 0.0031** | **established** |
+
+I was wrong twice, in opposite directions. At 3 v 3 the clean separation was
+over-read; at 6 v 3 I predicted the effect would dissolve and said so. Both
+errors came from reading partial, *imbalanced* results — the 6 v 3 set was
+nine homomers short of a fair comparison. Only the balanced design settled it.
+The lesson is the reordering commit's: an interrupted experiment's partial
+state can be actively misleading, not merely noisy.
+
+## The extreme cases
+
+Two homomers behave qualitatively differently:
+
+```
+8cg3  uncond 0.382 -> cond_true 0.989 -> scrambled 0.169   leak +0.820
+9euu  uncond 0.344 -> cond_true 0.984 -> scrambled 0.205   leak +0.779
+```
+
+Near-perfect recovery with neighbour sequence visible, collapsing below the
+unconditional baseline when it is permuted. Both have `touched` = **1.000**
+(every target position has a foreign neighbour) and ~**24 of 48** neighbour
+slots foreign — the signature of an in-register stacked assembly, where the
+homologous residue of the adjacent subunit is a nearest neighbour. For these,
+"recovery" under conditional scoring is almost entirely transcription.
+
+## Robustness — the result is not the outliers, and not interface size
+
+The obvious objection is that homomers and heteromers came from different
+curated study sets and might differ in interface exposure, which would give
+more positions able to copy. Measured (`scripts/_leak_confound.py`):
+
+| | homomer | heteromer | two-sided p |
+|---|---|---|---|
+| fraction of positions touched | 0.566 | 0.500 | **0.644** |
+| mean foreign slots where touched | 10.48 | 8.84 | 0.312 |
+| chain length | 206 | 129 | 0.175 |
+
+The groups are matched. Controlling exposure anyway
+(`scripts/_leak_partial.py`):
+
+```
+partial Spearman, leak vs homomer status | exposure   rho +0.488  p 0.0156
+exposure-stratified permutation (swap within matched pairs) p 0.0083
+both fibrils removed                                        p 0.0096
+both fibrils removed AND exposure controlled   rho +0.478  p 0.0244
+permutation on the median difference                        p 0.0090
+```
+
+Every variant resolves. The effect is neither an outlier artifact nor an
+interface-size artifact.
+
+## A dose-response, which is the mechanistic part
+
+Leak tracks the opportunity to copy:
+
+```
+all systems   leak vs fraction touched   rho +0.443  p 0.030
+all systems   leak vs foreign slot depth rho +0.477  p 0.018
+homomers only leak vs fraction touched   rho +0.718  p 0.009
+leak vs chain length                     rho +0.003  p 0.990
+```
+
+More positions with a foreign neighbour means more leak; chain length is
+irrelevant. That is what a copying mechanism predicts and what an artifact of
+set composition does not.
+
+## Status
+
+**Prediction 5 is confirmed.** Homomers leak about 2.9x the heteromer median,
+the difference survives outlier removal and exposure control, and it shows a
+dose-response in the variable the mechanism names.
+
+Heteromers still leak (+0.027 median): a partner's sequence genuinely informs
+interface residues. The homomer excess on top of that is the symmetry copying.
+
+The recommendation is unchanged but now rests on evidence rather than caution:
+**score homo-oligomers with `unconditional_probs`.** Every delta-rho in this
+paper does.
