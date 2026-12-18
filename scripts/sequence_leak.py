@@ -181,14 +181,25 @@ def main() -> None:
             guard_done = True
             guard = g
 
-        r_uncond_sub = recovery(scorer.log_probs(sub).values, seq)
-        r_uncond = recovery(scorer.log_probs(ctx).values, seq)
-        r_true = recovery(
-            scorer.conditional_log_probs(ctx, n_orders=N_ORDERS).values, seq)
+        # Each system is wrapped and each result written as it is produced: one
+        # system costs minutes, and an earlier run lost a completed TMV
+        # measurement because a later system died and nothing had been saved.
+        try:
+            r_uncond_sub = recovery(scorer.log_probs(sub).values, seq)
+            r_uncond = recovery(scorer.log_probs(ctx).values, seq)
+            r_true = recovery(
+                scorer.conditional_log_probs(ctx, n_orders=N_ORDERS).values, seq)
 
-        scr = [recovery(scorer.conditional_log_probs(
-                   scramble_neighbours(ctx, s), n_orders=N_ORDERS).values, seq)
-               for s in SCRAMBLE_SEEDS]
+            scr = [recovery(scorer.conditional_log_probs(
+                       scramble_neighbours(ctx, s), n_orders=N_ORDERS).values,
+                       seq)
+                   for s in SCRAMBLE_SEEDS]
+        except Exception as e:
+            import traceback
+            print(f"{pdb}: scoring failed -- {type(e).__name__}: {e}",
+                  flush=True)
+            traceback.print_exc()
+            continue
         r_scram = float(np.mean(scr))
 
         row = {
@@ -205,7 +216,9 @@ def main() -> None:
         rows.append(row)
         print(f"{pdb} ({kind:10s}) chains={ctx.n_chains} L={len(seq):4d}  "
               f"uncond={r_uncond:.3f}  cond_true={r_true:.3f}  "
-              f"cond_scram={r_scram:.3f}  LEAK={row['leak']:+.3f}")
+              f"cond_scram={r_scram:.3f}  LEAK={row['leak']:+.3f}", flush=True)
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(json.dumps({"guard": guard, "rows": rows}, indent=2))
 
     if not rows:
         print("nothing scored")
