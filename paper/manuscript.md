@@ -365,7 +365,7 @@ There is **no evidence** homomers behave differently. With 10 heteromer
 clusters this comparison is underpowered, so this is "not shown", not "shown
 absent".
 
-### 3.8 Over half the gain from neighbour sequence on homomers is copying
+### 3.8 Roughly half the gain from neighbour sequence on homomers is copying
 
 Everything above uses `unconditional_probs`, which zeroes the sequence
 embedding. Practitioners frequently use the *sequence-visible* mode instead,
@@ -377,31 +377,42 @@ We isolate the copying by permuting each neighbour's sequence while leaving
 every atom in place. Composition and geometry are preserved; only the
 correspondence between positions is destroyed.
 
-| system | kind | uncond | cond (true) | cond (permuted) | leak |
-|--------|------|--------|-------------|-----------------|------|
-| 6sae (TMV) | homomer | 0.464 | 0.641 | 0.562 | **+0.078** |
-| 9r5x | homomer | 0.518 | 0.626 | 0.547 | **+0.079** |
-| 6ezm | homomer | 0.387 | 0.462 | 0.427 | **+0.035** |
-| 1brs | heteromer | 0.620 | 0.694 | 0.667 | +0.028 |
-| 1ay7 | heteromer | 0.448 | 0.562 | 0.531 | +0.031 |
-| 3hfm | heteromer | 0.430 | 0.533 | 0.519 | +0.014 |
+| system | kind | uncond | cond (true) | cond (permuted) | leak | leak/gain |
+|--------|------|--------|-------------|-----------------|------|-----------|
+| 6sae (TMV) | homomer | 0.464 | 0.641 | 0.562 | +0.078 | 44.4 % |
+| 9r5x | homomer | 0.518 | 0.626 | 0.547 | +0.079 | 73.0 % |
+| 6ezm | homomer | 0.387 | 0.462 | 0.427 | +0.035 | 46.9 % |
+| 5kua | homomer | 0.242 | 0.286 | 0.273 | +0.012 | 28.6 % |
+| 5v6z | homomer | 0.423 | 0.597 | 0.530 | +0.067 | 38.6 % |
+| 1gri | homomer | 0.422 | 0.569 | 0.491 | +0.078 | 53.2 % |
+| 1brs | heteromer | 0.620 | 0.694 | 0.667 | +0.028 | 37.5 % |
+| 1ay7 | heteromer | 0.448 | 0.562 | 0.531 | +0.031 | 27.3 % |
+| 3hfm | heteromer | 0.430 | 0.533 | 0.519 | +0.014 | 13.6 % |
 
-As a fraction of everything revealing neighbour sequence buys, the leak is
-**54.8 %** for homomers and **26.1 %** for heteromers. Over half the apparent
-benefit of complex-conditioned scoring on a homo-oligomer is copying across the
-symmetry. The heteromer residual is legitimate — a partner's sequence does
-inform interface residues.
+Mean leak as a fraction of everything neighbour sequence buys: **47.4 % for
+homomers, 26.1 % for heteromers**. Roughly half the apparent benefit of
+complex-conditioned scoring on a homo-oligomer is copying across the symmetry.
+The heteromer residual is legitimate — a partner's sequence does inform
+interface residues.
 
-Exact permutation over all 20 splits gives a one-sided p of 0.050 with complete
-separation (smallest homomer leak +0.035 exceeds largest heteromer leak
-+0.031). **That p is the floor achievable with three systems per group**: the
-result is as extreme as the design permits, and the design permits little. We
-report this as supported in direction and **not established**; a 95 % interval
-cannot be meaningfully formed from three systems, and the pre-registered
-criterion requiring one is not evaluable at this sample size. Conditional
-scoring costs one decoder pass per target position (~17 s per decoding order on
-CPU), which is what kept the sample small; twenty systems per group is routine
-on a GPU.
+Exact permutation over all 84 splits gives a mean difference of +0.0342 and a
+one-sided **p = 0.060**. The groups **overlap**: `5kua`, a 26-subunit pilin
+filament, leaks +0.012, below the largest heteromer. An earlier version of this
+measurement used three systems per group, found complete separation, and
+reported p = 0.050 — which was that design's *floor* rather than evidence.
+Adding three homomers removed the separation. We therefore report the homomer
+excess as **supported in direction and not established**.
+
+`5kua`'s unconditional recovery is only 0.242, because the pilin N-terminal
+helix packs only in the assembled filament, so its total gain is small and a
+small absolute leak follows. Whether it is atypical, or whether helical
+polymers simply leak less — which would bear directly on TMV — cannot be
+decided from one such system, and it is retained rather than excluded.
+
+Conditional scoring costs one decoder pass per target position (~17 s per
+decoding order on CPU), which is what kept the sample small. A balanced test at
+roughly twenty systems per group is routine on a GPU and is the experiment that
+would settle this.
 
 Prior evaluations of complex-conditioned inverse folding used heterocomplexes
 (Hsu et al.; Shanker et al.), where no such correspondence exists. The
