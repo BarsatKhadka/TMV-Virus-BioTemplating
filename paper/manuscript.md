@@ -27,6 +27,16 @@ subunit interfaces, where context can act at all, gives Δρ = +0.030
 [−0.003, +0.001]. The within-assay contrast between the two strata — the
 pre-registered primary endpoint — is +0.034 [+0.007, +0.064].
 
+Two pre-registered controls establish that this is a property of the assembly
+and not of the model's input statistics. Across 33 assays whose biological
+assembly is monomeric, Δρ is exactly zero. And when each neighbouring chain is
+rigidly rotated to present a non-native face while its residue count,
+composition, internal geometry and closest-approach distance to the target are
+all held at native values, the benefit vanishes entirely (+0.0007
+[−0.0033, +0.0046]), giving a paired native-minus-decoy difference of +0.038
+[+0.015, +0.062]. The effect requires the correct interface, not merely the
+presence of nearby backbone.
+
 The benefit is not uniform across assemblies. It is largest for assemblies of
 three to five subunits (+0.066 [+0.034, +0.101]) and absent, with a negative
 point estimate, for assemblies of six or more (−0.017 [−0.050, +0.014]). This
@@ -179,6 +189,52 @@ dynamic range are held fixed by construction. The flat non-interface stratum is
 the control: context does nothing where it should do nothing, so the pipeline
 is not manufacturing effects.
 
+### 3.2b Two pre-registered controls: the effect is assembly-specific
+
+Both were frozen with falsification criteria before being run
+(`notes/preregistration.md`).
+
+**Monomer negative control.** 33 assays whose biological assembly is a
+monomer. Every one reports no contacting neighbour and Δρ = 0.00000; zero
+assays exceed the 1e-9 threshold. The pipeline does not construct context
+where no assembly exists, which is the control that could have invalidated
+every Δρ reported here.
+
+**Decoy neighbour control.** The strongest alternative explanation for §3.2 is
+that a capped-neighbour-graph model responds to the mere presence of foreign
+backbone near the target — making the result a fact about input statistics
+rather than about assembly. Each neighbour chain was therefore rigidly rotated
+about the target centroid to present a non-native face, then translated
+radially until its closest heavy-atom approach matched the native value
+(native 3.2 Å, decoy 3.3 Å). Residue count, composition, internal geometry and
+contact distance are all preserved; only the face differs.
+
+| scoring | interface Δρ | 95 % CI |
+|---------|--------------|---------|
+| native neighbours | **+0.0386** | [+0.0154, +0.0628] |
+| matched decoy | **+0.0007** | [−0.0033, +0.0046] |
+| **native − decoy**, paired | **+0.0379** | **[+0.0146, +0.0621]** |
+
+36 assays, 31 clusters; native exceeds decoy in 26 of 36. The benefit is not
+reduced but **eliminated** — +0.0007 with an interval of width 0.008.
+
+A first version of this control used the rotated neighbour without distance
+matching and left atoms overlapping (closest approach 0.9 Å). It gave the same
+verdict, but could not separate "wrong interface" from "sterically impossible".
+The matched version removes that confound and agrees, so the stronger reading
+is the correct one: **the effect requires the correct interface.**
+
+Two independent negative controls now agree closely — non-interface residues
+at −0.0012 [−0.0034, +0.0011] and the matched decoy at +0.0007
+[−0.0033, +0.0046]. The positive result sits between two negatives that behave
+exactly as they should.
+
+A third control, testing whether the effect appears on isolated-domain
+constructs whose assembly was absent from the experiment, proved **untestable**:
+of 61 such assays, exactly one has its own structure in an oligomeric
+assembly, because domains selected for independent folding resolve as monomers.
+It is reported as withdrawn, not as passed.
+
 ### 3.3 The benefit reverses in large assemblies
 
 | subunits | n | clusters | interface Δρ | 95 % CI |
@@ -322,14 +378,21 @@ where a claim of ours was weakened or withdrawn after measurement.
 
 ## Work required before submission
 
-1. **ESM-IF1 Δρ benchmark** across the 40 assays — blocking for every general
-   claim.
+**Done since the first draft:** monomer negative control (held); decoy
+neighbour control in both plain and distance-matched forms (held, establishing
+interface-specificity); isolated-domain control (withdrawn as untestable, 1 of
+61 usable); tests for the cluster bootstrap behind every interval in this
+paper; figures 1–5.
+
+Remaining:
+
+1. **ESM-IF1 Δρ benchmark** across the 40 assays — still blocking for every
+   general claim. All Δρ results here are ProteinMPNN, and §3.6 shows the two
+   models diverge sharply under recovery.
 2. **Reproduce the leak measurement** with a saved artifact, across homomers
-   and heteromers.
-3. **Confirmatory run** of the size and endpoint subgroup predictions on
-   held-out assays (the monomer and isolated-domain control sets, 94 assays,
-   are untouched and available).
-4. **Monomer negative control**: Δρ must be ≈ 0 by construction where no
-   assembly exists. A pipeline validation not yet run.
-5. Figures 1–6 per `notes/paper_outline.md`.
-6. SKEMPI 2.0 arm; TMV literature validation set; ProtCAD cross-check.
+   and heteromers (§3.8).
+3. **Confirmatory run** of the size and endpoint subgroup predictions
+   (predictions 3 and 4) on assays not used here. These cannot be tested on
+   the present pool and are not claimed as confirmed.
+4. Figure 6: the decoy control.
+5. SKEMPI 2.0 arm; TMV literature validation set; ProtCAD cross-check.

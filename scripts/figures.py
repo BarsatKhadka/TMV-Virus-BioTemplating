@@ -318,6 +318,52 @@ def fig5():
     plt.close(fig)
 
 
+# ---------------------------------------------------------------- figure 6
+def fig6(df_main):
+    """The decoy control: the effect requires the correct interface."""
+    path = RES / "decoy_control_matched.json"
+    if not path.exists():
+        print("fig6 skipped: no matched decoy results")
+        return None
+    d = pd.DataFrame(json.load(open(path)))
+
+    rows = [
+        ("Non-interface residues\n(no assembly contact)",
+         df_main.drho_noninterface, df_main.cluster, ORANGE),
+        ("Interface, decoy neighbour\n(non-native face, matched distance)",
+         d.drho_interface_decoy, d.cluster, ORANGE),
+        ("Interface, native neighbour",
+         d.drho_interface_native, d.cluster, BLUE),
+    ]
+    stats = [(lab, boot(v, c), col) for lab, v, c, col in rows]
+    stats = [(l, s, c) for l, s, c in stats if s]
+
+    fig, ax = plt.subplots(figsize=(6.0, 2.7))
+    ys = np.arange(len(stats))[::-1]
+    for y, (lab, s, col) in zip(ys, stats):
+        resolved = s["ci_low"] > 0 or s["ci_high"] < 0
+        ax.plot([s["ci_low"], s["ci_high"]], [y, y], color=col, linewidth=2,
+                solid_capstyle="round", alpha=1.0 if resolved else 0.55)
+        ax.plot([s["mean"]], [y], "o", color=col, markersize=8,
+                markeredgecolor="white", markeredgewidth=1.4,
+                alpha=1.0 if resolved else 0.55, zorder=3)
+        ax.text(s["ci_high"] + 0.004, y,
+                f"{s['mean']:+.4f}" + ("  ✓" if resolved else ""),
+                va="center", ha="left", fontsize=7.5,
+                color=INK if resolved else INK2)
+    ax.axvline(0, color=INK, linewidth=0.8)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([l for l, _, _ in stats], fontsize=7)
+    ax.set_xlabel(r"$\Delta\rho$  (context $-$ isolated subunit)")
+    ax.set_xlim(-0.02, 0.085)
+    ax.set_title("The benefit requires the correct interface", loc="left",
+                 color=INK)
+    recess(ax)
+    fig.savefig(FIG / "fig6_decoy.png")
+    plt.close(fig)
+    return stats
+
+
 def main() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
     df = load_combined()
@@ -335,6 +381,12 @@ def main() -> None:
               f"[{st['ci_low']:+.4f},{st['ci_high']:+.4f}]")
     print("fig4 systems:", fig4())
     fig5()
+    s6 = fig6(df)
+    if s6:
+        print("fig6 decoy:")
+        for lab, st, _ in s6:
+            print(f"   {lab.splitlines()[0]:34s} {st['mean']:+.4f} "
+                  f"[{st['ci_low']:+.4f},{st['ci_high']:+.4f}]")
     print("\nwrote:")
     for p in sorted(FIG.glob("*.png")):
         print(f"   {p}  ({p.stat().st_size // 1024} KB)")
