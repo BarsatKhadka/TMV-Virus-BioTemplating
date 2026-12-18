@@ -14,3 +14,8 @@ results/
 weights/
 .ipynb_checkpoints/
 slurm-*.out
+
+# third-party publisher PDFs: not for redistribution
+data/literature/
+data/slides/
+data/interface_ddg/
