@@ -34,6 +34,7 @@ OUT = Path("results/skempi_arm.json")
 WEIGHTS = "v_48_020"
 REPO = "/root/ProteinMPNN"
 MODEL = "mpnn"
+K_OVERRIDE = None
 MIN_MUT = 20
 IFACE = {"COR", "SUP", "RIM"}
 NON = {"SUR", "INT"}
@@ -195,8 +196,8 @@ def main() -> None:
         from asmctx.scoring import ESMIF1Scorer
         scorer = ESMIF1Scorer(device="cpu")
     else:
-        scorer = ProteinMPNNScorer(REPO, WEIGHTS,
-                                   mode="unconditional", device="cpu")
+        scorer = ProteinMPNNScorer(REPO, WEIGHTS, mode="unconditional",
+                                   device="cpu", k_override=K_OVERRIDE)
     for i, pdb in enumerate(big, 1):
         if pdb in done:
             print(f"  [{i}/{len(big)}] {pdb} cached", flush=True)
@@ -239,8 +240,12 @@ if __name__ == "__main__":
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--out", default=None)
     ap.add_argument("--model", choices=["mpnn", "esmif", "mif"], default="mpnn")
+    ap.add_argument("--k", type=int, default=None,
+                    help="override ProteinMPNN's neighbour budget (see "
+                         "notes/k_sweep_plan.md)")
     a = ap.parse_args()
     WEIGHTS, REPO, MODEL = a.weights, a.repo, a.model
+    K_OVERRIDE = a.k
     if a.out:
         OUT = Path(a.out)
     if a.out is None and MODEL in ("esmif", "mif"):
