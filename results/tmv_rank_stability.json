@@ -1,0 +1,20 @@
+{
+  "set1_rank_score": {
+    "spearman_6sae_vs_4udv": 0.790256898798879,
+    "top_n": 95,
+    "top_n_overlap": 53,
+    "top_n_overlap_fraction": 0.5578947368421052
+  },
+  "set2_rank_score": {
+    "spearman_6sae_vs_4udv": 0.8104152752515784,
+    "top_n": 99,
+    "top_n_overlap": 31,
+    "top_n_overlap_fraction": 0.31313131313131315
+  },
+  "set3_rank_score": {
+    "spearman_6sae_vs_4udv": 0.8103844780944903,
+    "top_n": 37,
+    "top_n_overlap": 6,
+    "top_n_overlap_fraction": 0.16216216216216217
+  }
+}

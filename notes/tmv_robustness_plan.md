@@ -26,3 +26,19 @@ frozen rule. **This is a weak test and is reported as one:** the rod is a symmet
 expansion, so equivalent chains are the same coordinates up to a rigid motion, and
 identical sets are expected. It rules out chain-specific bugs and numerical noise at
 this level; it is not independent evidence. Test 2 (a second TMV entry) is pending.
+
+## Result, test 2 (independent structure 4UDV) — appended after the run
+4UDV (identical 153-residue chain, positional identity 1.000, 6 contacting neighbours,
+target `A_18`), same pipeline and thresholds. Δ Spearman 0.790 (MPNN 0.761, MIF 0.720);
+set 1 Jaccard 0.286 (95 vs 139 mutations, 52 shared; 0.478 of positions shared);
+set 2 Jaccard 0.194; set 3 Jaccard 0.492. Verdict by the frozen rule (Δ ρ ≥ 0.90 and
+set-1 Jaccard ≥ 0.70): **SENSITIVE**. The candidate sets depend on which experimental
+model of the same protein is used. Cross-model agreement and set sizes in 4UDV are
+otherwise similar to 6SAE (Δ agreement +0.580 vs +0.545).
+
+Post hoc, not registered (`scripts/tmv_rank_stability.py`): the continuous scores are
+steadier than the cut-off sets — Spearman +0.790 (disruption), +0.810 (preservation),
++0.810 (Pd) between structures — but the top-N lists still overlap only 53/95, 31/99
+and 6/37. Consequence: hard-cutoff lists must not be presented as a stable shortlist;
+a consensus (members of both structures) is the defensible reading, and it is smaller
+(set 1: 52 mutations).

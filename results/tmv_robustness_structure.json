@@ -1,0 +1,28 @@
+{
+  "n_common": 2907,
+  "rho_delta_mean": 0.790256898798879,
+  "rho_delta_mpnn": 0.7607221745614556,
+  "rho_s_asm_mpnn": 0.8582463855002825,
+  "rho_delta_mif": 0.7204495093590878,
+  "rho_s_asm_mif": 0.7148743667321903,
+  "set1": {
+    "jaccard": 0.2857142857142857,
+    "n_a": 95,
+    "n_b": 139,
+    "n_both": 52
+  },
+  "set2": {
+    "jaccard": 0.19428571428571428,
+    "n_a": 99,
+    "n_b": 110,
+    "n_both": 34
+  },
+  "set3": {
+    "jaccard": 0.4915254237288136,
+    "n_a": 37,
+    "n_b": 51,
+    "n_both": 29
+  },
+  "set1_positions_shared": 0.4782608695652174,
+  "verdict": "SENSITIVE (below the frozen thresholds)"
+}

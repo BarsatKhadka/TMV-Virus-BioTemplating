@@ -1108,7 +1108,21 @@ compatibility filter nearly removes cysteine, the strongest Pd-binding residue.
 Eleven set-3 mutations are also in set 2. Compatibility here is a model likelihood,
 not a measurement of metal binding, folding or yield.
 
-**Limits.** One structure; mutations at a position are not independent, which is why
+**Robustness to the structure used — a negative result.** Registered in
+`notes/tmv_robustness_plan.md`. On a symmetry-equivalent chain of 6SAE the sets are
+identical (Jaccard 1.0), which is expected from the symmetry expansion and shows only
+that there is no chain-specific bug. On an independent experimental model of the same
+protein, 4UDV (same chain, positional identity 1.000), the frozen criterion for
+stability (Δ Spearman ≥ 0.90 and set-1 Jaccard ≥ 0.70) is **not met**: Δ agrees at
+ρ = 0.790, and set 1 overlaps at Jaccard 0.286 (95 against 139 mutations, 52 shared),
+set 2 at 0.194 and set 3 at 0.492. The candidate sets therefore depend on which
+structure is used. Post hoc, the continuous scores are steadier (Spearman +0.790,
++0.810 and +0.810 for the three rankings) but the top-N lists still overlap only
+53 of 95, 31 of 99 and 6 of 37. The sets are not a stable shortlist; a consensus across
+structures (52 mutations for set 1) is the defensible reading, and a prospective
+design should pick candidates that persist across experimental models.
+
+**Limits.** Two structures, and the sets differ between them (above); mutations at a position are not independent, which is why
 every interval clusters by position; the models score a static, symmetry-expanded
 rod and know nothing about assembly kinetics, RNA, the disc state or pH; and the
 disruption rule is the one the literature check could not support. The sets say where
