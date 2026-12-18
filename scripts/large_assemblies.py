@@ -186,8 +186,22 @@ def main() -> None:
                 targets.append((p, f"{sym:3s} large homomer"))
     print(f"candidates: {len(targets)}")
 
-    scorer = ProteinMPNNScorer(
-        MPNN_REPO, "v_48_020", mode="unconditional", device="cpu")
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", choices=["mpnn", "esmif"], default="mpnn")
+    args = ap.parse_args()
+
+    global OUT
+    if args.model == "esmif":
+        from asmctx.scoring import ESMIF1Scorer
+
+        scorer = ESMIF1Scorer(device="cpu")
+        OUT = Path("results/large_assemblies_esmif.json")
+    else:
+        scorer = ProteinMPNNScorer(
+            MPNN_REPO, "v_48_020", mode="unconditional", device="cpu")
+    print(f"model: {args.model}  ->  {OUT}")
 
     results = []
     for pdb, label in targets:

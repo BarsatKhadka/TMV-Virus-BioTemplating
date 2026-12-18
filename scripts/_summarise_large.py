@@ -1,5 +1,5 @@
 import json
-rs = json.load(open("results/large_assemblies.json"))
+rs = json.load(open("results/large_assemblies_esmif.json"))
 hdr = "{:6s} {:>5s} {:>7s} {:>7s} {:>8s} {:>8s} {:>8s} {:>5s}".format(
     "pdb", "n_nb", "base", "peak_k", "peak", "final", "decline", "mono")
 print(hdr); print("-" * len(hdr))
