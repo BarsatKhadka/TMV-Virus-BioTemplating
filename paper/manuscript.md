@@ -746,7 +746,7 @@ not a detail for this system.
   structures corroborated by PISA and 31 author-only (§3.16); the effect holds in the
   corroborated subset, but 31 structures remain unverified by any independent method.
 - **The neighbour-budget result does not isolate displacement** (§3.15): the sweep
-  is confirmed but truncating the graph removes all neighbour information, and k below
+  is confirmed on both datasets, but truncating the graph removes all neighbour information, and k below
   the trained value is off-distribution.
 - **The TMV application is one structure** (§3.14). Its positions are spatially
   correlated, the candidate flags have no experimental or literature support, and the
@@ -759,10 +759,10 @@ not a detail for this system.
 
 ### 3.13 Multiplicity, and why replication rather than correction is the answer
 
-This study reports **59 interval estimates**, of which **31 exclude zero**.
-Under a global null at 95 % coverage, about **3.0** would be expected to do so
+This study reports **62 interval estimates**, of which **33 exclude zero**.
+Under a global null at 95 % coverage, about **3.1** would be expected to do so
 by chance. The body of findings is therefore not explicable as a multiplicity
-artifact; 31 is an order of magnitude beyond the null expectation.
+artifact; 33 is an order of magnitude beyond the null expectation.
 
 That argument covers the whole, not each part, and three qualifications follow.
 
@@ -770,8 +770,8 @@ That argument covers the whole, not each part, and three qualifications follow.
 assays and complexes, architectures score the same structures, and checkpoints
 differ only in training noise. A Bonferroni-style correction assumes an
 independence that does not hold here and would be badly conservative; equally,
-the 3.0 figure above is a crude benchmark rather than a calibrated expectation.
-We report it because an uncorrected count of 31 significant intervals invites
+the 3.1 figure above is a crude benchmark rather than a calibrated expectation.
+We report it because an uncorrected count of 33 significant intervals invites
 the question, and the honest answer is a comparison of magnitudes rather than a
 correction we cannot justify.
 
@@ -876,6 +876,15 @@ k = 16 is +0.0986 [+0.0280, +0.1701], higher at 48 in 28 of 44 complexes, so the
 **frozen prediction is confirmed**. The k = 48 row reproduces the headline
 estimate to four decimals, which also checks the override.
 
+**Replication on a second dataset.** The same criterion, frozen before running
+(`notes/k_sweep_plan.md`), was applied to the 40 ProteinGym assays at k = 16
+against the existing k = 48 arm. The interface effect at k = 16 is +0.0035
+[−0.0312, +0.0387], indistinguishable from zero, against +0.0299
+[+0.0050, +0.0567] at k = 48; the paired difference is **+0.0263
+[+0.0029, +0.0516]**, higher at 48 in 28 of 38 assays. Power on this arm was
+expected to be low and the interval is correspondingly wide, but it excludes
+zero, so the prediction holds on both datasets.
+
 Three qualifications. (i) k below 48 is off-distribution: the weights were
 trained at 48, so absolute accuracy at small k is not interpreted, only the
 difference between contexts at the same k. (ii) **The result does not isolate
@@ -915,6 +924,14 @@ remain unverified by any independent method available to us.
 All analysis code, committed with per-result notes recording what each
 measurement refuted as well as what it supported, including three instances
 where a claim of ours was weakened or withdrawn after measurement.
+
+**Numerical reproducibility.** Scores depend on the CPU thread count at the
+10⁻⁷ to 10⁻⁶ level, because floating-point reduction order changes with
+it; we verified that 1, 4 and 8 threads give three different values for the same
+assay. Every figure in this paper was produced with `OMP_NUM_THREADS=4` and
+reproduces exactly there (`scripts/regress_check.py`). Across thread counts the
+differences are two to three orders of magnitude below the four decimals reported,
+so a value lying on a rounding boundary could differ in its last digit.
 
 ---
 

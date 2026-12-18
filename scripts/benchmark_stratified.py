@@ -165,6 +165,9 @@ def main() -> None:
     ap.add_argument("--sets", default="primary_homomer",
                     help="comma-separated study_set values to include")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--k", type=int, default=None,
+                    help="override ProteinMPNN's neighbour budget "
+                         "(notes/k_sweep_plan.md)")
     ap.add_argument("--manifest", default=None,
                     help="CSV of DMS_id to restrict to; overrides --sets. "
                          "Used for the frozen held-out confirmatory run so the "
@@ -198,7 +201,8 @@ def main() -> None:
     else:
         from asmctx.scoring import ProteinMPNNScorer
         scorer = ProteinMPNNScorer(MPNN_REPO, "v_48_020",
-                                   mode="unconditional", device="cpu")
+                                   mode="unconditional", device="cpu",
+                                   k_override=args.k)
 
     # Resume. ESM-IF1 takes hours on CPU and this host kills long jobs under
     # memory pressure, so completed assays are reloaded and skipped and every

@@ -27,7 +27,14 @@ if tmp.exists():
 cmd = [sys.executable, "scripts/benchmark_stratified.py", "--sets",
        "primary_homomer", "--limit", str(n), "--out", str(tmp),
        "--model", "mpnn"]
-subprocess.run(cmd, check=True, capture_output=True)
+# Scores depend on the CPU thread count at the 1e-7 to 1e-6 level, because
+# floating-point reduction order changes with it (verified: 1, 4 and 8 threads
+# give three different values). The published numbers were produced at 4 threads,
+# so the check pins that. Without it a clean change fails and a real one could
+# hide behind the noise.
+import os
+env = dict(os.environ, OMP_NUM_THREADS="4", PYTHONPATH="src")
+subprocess.run(cmd, check=True, capture_output=True, env=env)
 
 new = {r["DMS_id"]: r for r in json.loads(tmp.read_text())}
 old = {r["DMS_id"]: r for r in
