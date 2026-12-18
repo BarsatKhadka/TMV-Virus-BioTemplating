@@ -66,3 +66,67 @@ confound. If the benefit still vanishes, interface-specificity is established.
 
 Worth running before submission; it is cheap, reuses this script, and would
 convert a good control into a decisive one.
+
+---
+
+# The refinement, run: interface-specificity established
+
+The clash-free decoy described above was implemented (`--matched`: rotate, then
+bisect a radial translation until closest heavy-atom approach matches the
+native value) and run once.
+
+**Mean closest approach: native 3.2 Å, matched decoy 3.3 Å.** The steric
+confound is gone.
+
+| scoring | interface Δρ | 95 % CI | excludes 0 |
+|---------|--------------|---------|------------|
+| native neighbours | **+0.0386** | [+0.0154, +0.0628] | **yes** |
+| matched decoy | **+0.0007** | [−0.0033, +0.0046] | no |
+| **native − decoy** (paired) | **+0.0379** | **[+0.0146, +0.0621]** | **yes** |
+
+native > decoy in 26 of 36 assays.
+
+## What is now established
+
+The matched decoy holds constant, against the native context:
+
+- the neighbour chains themselves,
+- the number of foreign residues,
+- their amino-acid composition,
+- each neighbour's internal geometry, **and**
+- the closest-approach distance to the target.
+
+Only **which face is presented** differs. Under those conditions the benefit is
+**+0.0007** — not merely "not significant" but numerically indistinguishable
+from zero, with an interval of width 0.008.
+
+So §3.2 may now be stated in its strong form: **the interface effect requires
+the correct interface.** It is not foreign backbone, not residue count, not
+composition, and not proximity. It is the native geometry.
+
+The earlier caveat is resolved rather than carried: the clashing decoy could
+not separate "wrong interface" from "impossible structure"; the matched decoy
+has no clashes and gives the same answer, so the first reading is the right
+one.
+
+## Two independent negative controls agree
+
+| control | Δρ | 95 % CI |
+|---------|----|---------|
+| non-interface residues (§3.2) | −0.0012 | [−0.0034, +0.0011] |
+| matched decoy, interface residues | +0.0007 | [−0.0033, +0.0046] |
+
+Two different ways of removing the effect — looking at residues the assembly
+cannot touch, and moving the assembly off its native face — both land tightly
+on zero with intervals of comparable width. The positive result sits between
+two negatives that behave exactly as they should.
+
+## Remaining limits of this control
+
+- ProteinMPNN only, like the rest of the Δρ benchmark.
+- A rotated neighbour is still not a *biological* alternative interface; it is
+  a geometrically valid but evolutionarily meaningless one. The control shows
+  the effect is geometry-specific, not that the model has learned interface
+  biology as such.
+- 36 assays, 31 clusters, from the same pool as the primary analysis, so this
+  is a control on that result rather than an independent replication of it.

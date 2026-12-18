@@ -62,6 +62,7 @@ OUT = Path("results/decoy_control.json")
 MPNN_REPO = "/root/ProteinMPNN"
 INTERFACE = ("support", "core", "rim")
 DECOY_SEEDS = (11, 22, 33)
+MATCHED = False  # set by --matched
 MAX_RESIDUES = 3000
 
 
@@ -72,6 +73,57 @@ def random_rotation(rng) -> np.ndarray:
     if np.linalg.det(q) < 0:
         q[:, 0] = -q[:, 0]
     return q
+
+
+def make_matched_decoy(ctx, seed: int, target_dist: float):
+    """Rotate, then push each neighbour out until it just touches again.
+
+    The plain rotated decoy leaves atoms overlapping (mean closest approach
+    0.9 A), so a vanished benefit could mean "wrong interface" OR merely
+    "sterically impossible". This version restores the native closest-approach
+    distance, removing that confound: composition, residue count, internal
+    geometry AND contact distance all match the native context, and only the
+    face presented differs.
+
+    The push is along the target-centroid -> neighbour-centroid axis, found by
+    bisection on the translation magnitude.
+    """
+    rng = np.random.default_rng(seed)
+    tgt = ctx.chains[0]
+    t = tgt.coords.reshape(-1, 3)
+    t = t[np.isfinite(t).all(axis=1)]
+    centre = np.nanmean(tgt.coords.reshape(-1, 3), axis=0)
+
+    new = [tgt]
+    for ch in ctx.chains[1:]:
+        rot = random_rotation(rng)
+        shape = ch.coords.shape
+        flat = ch.coords.reshape(-1, 3) - centre
+        moved = flat @ rot.T
+
+        cen = np.nanmean(moved, axis=0)
+        axis = cen / (np.linalg.norm(cen) + 1e-9)
+
+        def closest(shift: float) -> float:
+            o = moved + axis * shift + centre
+            o = o[np.isfinite(o).all(axis=1)]
+            if len(o) == 0 or len(t) == 0:
+                return np.inf
+            return float(np.linalg.norm(t[:, None, :] - o[None, :, :],
+                                        axis=-1).min())
+
+        lo, hi = 0.0, 1.0
+        while closest(hi) < target_dist and hi < 400.0:
+            hi *= 2.0
+        for _ in range(28):
+            mid = 0.5 * (lo + hi)
+            if closest(mid) < target_dist:
+                lo = mid
+            else:
+                hi = mid
+        placed = moved + axis * hi + centre
+        new.append(dataclasses.replace(ch, coords=placed.reshape(shape)))
+    return dataclasses.replace(ctx, chains=tuple(new))
 
 
 def make_decoy(ctx, seed: int):
@@ -179,9 +231,11 @@ def run_one(row, ref, scorer) -> dict | None:
 
     d_native = iface_drho(s_nat, s_sub, y, iface)
 
+    native_dist = min_heavy_distance(ctx)
     decoys, dists = [], []
     for seed in DECOY_SEEDS:
-        dec = make_decoy(ctx, seed)
+        dec = (make_matched_decoy(ctx, seed, native_dist) if MATCHED
+               else make_decoy(ctx, seed))
         try:
             s_dec, _ = score_variants(scorer, scorer.log_probs(dec), chain,
                                       variants)
@@ -203,7 +257,7 @@ def run_one(row, ref, scorer) -> dict | None:
         "drho_interface_decoy": d_decoy,
         "decoy_spread": float(np.nanstd(decoys)),
         "native_minus_decoy": d_native - d_decoy,
-        "min_dist_native": min_heavy_distance(ctx),
+        "min_dist_native": native_dist,
         "min_dist_decoy": float(np.mean(dists)) if dists else None,
     }
 
@@ -211,7 +265,14 @@ def run_one(row, ref, scorer) -> dict | None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--matched", action="store_true",
+                    help="distance-matched decoy: removes the clash confound")
     args = ap.parse_args()
+    global MATCHED, OUT
+    MATCHED = args.matched
+    if MATCHED:
+        OUT = OUT.with_name("decoy_control_matched.json")
+    print(f"decoy mode: {'DISTANCE-MATCHED' if MATCHED else 'plain rotation'}")
 
     sets = pd.read_csv(SETS)
     prim = sets[sets.study_set.isin(["primary_homomer", "secondary_heteromer"])]
