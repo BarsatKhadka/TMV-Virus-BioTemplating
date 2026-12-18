@@ -736,12 +736,31 @@ agrees with ProteinMPNN to 0.0008 but does not independently resolve
 
 Remaining:
 
-1. **Extend the leak measurement** (§3.8) beyond 12 systems per group, and
-   characterise the in-register stacked case directly: two such assemblies
-   reach near-total copying, and whether that is general to amyloid and
-   helical polymers is the question the application cares about.
+1. **Extend the leak measurement** (§3.8) beyond 12 systems per group. The
+   in-register stacked class now has three members (`8cg3`, `9euu`, `8kf4`),
+   all reaching 0.98-1.00 conditional recovery; whether that generalises across
+   amyloid and helical polymers is the question the TMV application turns on,
+   and three systems do not settle it.
 
-2. **Confirmatory run** of the endpoint prediction, and a properly powered test
-   of the size question now that it is known to be model-dependent. Neither can
-   be tested on the present pool.
-4. TMV literature validation set; ProtCAD cross-check.
+2. **Confirmatory run** of the endpoint prediction (§3.5), and a properly
+   powered test of the size question now known to be model-dependent (§3.3).
+   Neither can be tested on the present pool: the endpoint prediction was
+   generated from these assays, so re-testing it here would be circular, and the
+   size question needs large assemblies beyond the nine available.
+
+3. **A third architecture.** Two now resolve the effect on the binding arm
+   (§3.12). ESM-2 is sequence-only and cannot take assembly context; MIF-ST,
+   SaProt and ProstT5 each need a separate install and scoring path.
+
+4. **TMV literature validation set** - published coat-protein mutants with
+   measured assembly or infectivity phenotypes, as an application-side check
+   independent of both benchmark arms.
+
+5. **Interval regeneration.** Five subgroup bounds in §3.3 and §3.6 reproduce to
+   ~0.001 rather than exactly, because the original analyses did not all fix the
+   same bootstrap seed; `results/intervals.json` is now generated under a single
+   seed and resample count, and the size strata should be regenerated through it
+   (`notes/traceability.md`).
+
+**Attempted and unavailable:** the ProtCAD cross-check of author-assigned
+biological assemblies - the service returns HTTP 521.
