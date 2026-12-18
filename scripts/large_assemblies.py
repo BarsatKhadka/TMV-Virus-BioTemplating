@@ -52,7 +52,25 @@ UA = {"User-Agent": "asmctx/0.1"}
 RCSB_SEARCH = "https://search.rcsb.org/rcsbsearch/v2/query"
 
 MIN_NEIGHBOURS = 4
-SEED = [("6sae", "H   TMV (reference)")]
+
+# The ten ProteinGym homomer assays with >= 6 subunits, from
+# notes/assembly_map.md. These are the only systems in the benchmark that can
+# answer the non-monotonicity question, so they are tested directly rather than
+# through PDB proxies. TMV is included as the reference the prediction came
+# from, and 1m40 as the monomer control.
+SEED = [
+    ("6sae", "H   TMV 2130-mer (reference)"),
+    ("1m40", "C1  monomer (control)"),
+    ("6e9d", "I   AAV2 capsid 60-mer [CAPSD_AAV2S_Sinai_2021]"),
+    ("5kua", "H   pilin filament 26-mer [A0A1I9GEU1_NEIME_Kennouche_2019]"),
+    ("6ezm", "O   HIS7 24-mer [HIS7_YEAST_Pokusaeva_2019]"),
+    ("9euu", "C2  a-synuclein fibril 18-mer [SYUA_HUMAN_Newberry_2020]"),
+    ("8kf4", "H   amyloid-beta 6-mer [A4_HUMAN_Seuma_2022]"),
+    ("9r5x", "D3  amidase 6-mer [AMIE_PSEAE_Wrenbeck_2017]"),
+    ("1xxa", "D3  ArgR 6-mer [ARGR_ECOLI_Tsuboyama_2023]"),
+    ("2cge", "D3  Hsp90 6-mer [HSP82_YEAST x3 assays]"),
+]
+SEARCH_EXTRA = False  # the benchmark systems are the point; no PDB trawling
 
 
 def search(symbol: str, n: int, max_monomers: int = 12000) -> list[str]:
@@ -160,11 +178,12 @@ def analyse(pdb: str, label: str, scorer) -> dict | None:
 
 
 def main() -> None:
-    print(f"seeking assemblies with >= {MIN_NEIGHBOURS} contacting neighbours")
+    print(f"testing assemblies with >= {MIN_NEIGHBOURS} contacting neighbours")
     targets = list(SEED)
-    for sym, n in [("H", 4), ("I", 3), ("C6", 2), ("C7", 2), ("D4", 2)]:
-        for p in search(sym, n):
-            targets.append((p, f"{sym:3s} large homomer"))
+    if SEARCH_EXTRA:
+        for sym, n in [("H", 3), ("I", 2), ("C6", 2), ("D4", 2)]:
+            for p in search(sym, n):
+                targets.append((p, f"{sym:3s} large homomer"))
     print(f"candidates: {len(targets)}")
 
     scorer = ProteinMPNNScorer(
