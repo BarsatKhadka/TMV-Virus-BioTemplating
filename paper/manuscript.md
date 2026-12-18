@@ -365,15 +365,50 @@ There is **no evidence** homomers behave differently. With 10 heteromer
 clusters this comparison is underpowered, so this is "not shown", not "shown
 absent".
 
-### 3.8 Homomer sequence leak — PENDING
+### 3.8 Over half the gain from neighbour sequence on homomers is copying
 
-Design and validation are complete (§2.2 guard). A single unreproduced
-observation on TMV at k = 1 gave unconditional 0.464, conditional with true
-neighbour sequence 0.641, conditional with the neighbour's sequence permuted
-and coordinates untouched 0.562. **No saved artifact survives; the run was
-killed by host memory pressure before writing results.** This section stays
-empty until the measurement is reproduced across the homomer/heteromer
-contrast.
+Everything above uses `unconditional_probs`, which zeroes the sequence
+embedding. Practitioners frequently use the *sequence-visible* mode instead,
+where the model sees neighbouring chains' residues. In a homo-oligomer that
+mode is suspect by symmetry: the neighbouring subunit carries the identical
+residue at the homologous position, so neighbour sequence is an answer key.
+
+We isolate the copying by permuting each neighbour's sequence while leaving
+every atom in place. Composition and geometry are preserved; only the
+correspondence between positions is destroyed.
+
+| system | kind | uncond | cond (true) | cond (permuted) | leak |
+|--------|------|--------|-------------|-----------------|------|
+| 6sae (TMV) | homomer | 0.464 | 0.641 | 0.562 | **+0.078** |
+| 9r5x | homomer | 0.518 | 0.626 | 0.547 | **+0.079** |
+| 6ezm | homomer | 0.387 | 0.462 | 0.427 | **+0.035** |
+| 1brs | heteromer | 0.620 | 0.694 | 0.667 | +0.028 |
+| 1ay7 | heteromer | 0.448 | 0.562 | 0.531 | +0.031 |
+| 3hfm | heteromer | 0.430 | 0.533 | 0.519 | +0.014 |
+
+As a fraction of everything revealing neighbour sequence buys, the leak is
+**54.8 %** for homomers and **26.1 %** for heteromers. Over half the apparent
+benefit of complex-conditioned scoring on a homo-oligomer is copying across the
+symmetry. The heteromer residual is legitimate — a partner's sequence does
+inform interface residues.
+
+Exact permutation over all 20 splits gives a one-sided p of 0.050 with complete
+separation (smallest homomer leak +0.035 exceeds largest heteromer leak
++0.031). **That p is the floor achievable with three systems per group**: the
+result is as extreme as the design permits, and the design permits little. We
+report this as supported in direction and **not established**; a 95 % interval
+cannot be meaningfully formed from three systems, and the pre-registered
+criterion requiring one is not evaluable at this sample size. Conditional
+scoring costs one decoder pass per target position (~17 s per decoding order on
+CPU), which is what kept the sample small; twenty systems per group is routine
+on a GPU.
+
+Prior evaluations of complex-conditioned inverse folding used heterocomplexes
+(Hsu et al.; Shanker et al.), where no such correspondence exists. The
+practical recommendation does not depend on the p-value: **for homo-oligomers,
+score with `unconditional_probs`**, which makes the leak impossible by
+construction. Every Δρ in this paper does, so the main benchmark cannot be
+affected by it.
 
 ## 4. Discussion
 
@@ -451,9 +486,9 @@ figure 6.
 
 Remaining:
 
-1. **Reproduce the leak measurement** with a saved artifact, across homomers
-   and heteromers (§3.8). The design and its guard are validated; only the
-   measurement is missing.
+1. **Enlarge the leak measurement** (§3.8) to ~20 systems per group on a GPU;
+   at 3 versus 3 the permutation p is pinned at its floor of 0.050.
+
 2. **Confirmatory run** of the endpoint prediction, and a properly powered test
    of the size question now that it is known to be model-dependent. Neither can
    be tested on the present pool.
