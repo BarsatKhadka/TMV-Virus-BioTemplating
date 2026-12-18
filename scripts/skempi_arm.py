@@ -33,6 +33,7 @@ OUT = Path("results/skempi_arm.json")
 # on the structure.
 WEIGHTS = "v_48_020"
 REPO = "/root/ProteinMPNN"
+MODEL = "mpnn"
 MIN_MUT = 20
 IFACE = {"COR", "SUP", "RIM"}
 NON = {"SUR", "INT"}
@@ -179,8 +180,17 @@ def main() -> None:
             rows = []
     done = {r["pdb"] for r in rows}
 
-    scorer = ProteinMPNNScorer(REPO, WEIGHTS,
-                               mode="unconditional", device="cpu")
+    if MODEL == "esmif":
+        # ESM-IF1 is a different architecture: GVP encoder with global
+        # attention rather than a capped neighbour graph. On ProteinGym its
+        # intervals were too wide to resolve a +0.03 effect (section 3.2c);
+        # SKEMPI's effect is six times larger, so this is where a second
+        # architecture can actually decide the question.
+        from asmctx.scoring import ESMIF1Scorer
+        scorer = ESMIF1Scorer(device="cpu")
+    else:
+        scorer = ProteinMPNNScorer(REPO, WEIGHTS,
+                                   mode="unconditional", device="cpu")
     for i, pdb in enumerate(big, 1):
         if pdb in done:
             print(f"  [{i}/{len(big)}] {pdb} cached", flush=True)
@@ -222,9 +232,12 @@ if __name__ == "__main__":
     ap.add_argument("--weights", default=WEIGHTS)
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--model", choices=["mpnn", "esmif"], default="mpnn")
     a = ap.parse_args()
-    WEIGHTS, REPO = a.weights, a.repo
+    WEIGHTS, REPO, MODEL = a.weights, a.repo, a.model
     if a.out:
         OUT = Path(a.out)
-    print(f"weights={WEIGHTS} repo={REPO} out={OUT}")
+    if MODEL == "esmif" and a.out is None:
+        OUT = Path("results/skempi_esmif.json")
+    print(f"model={MODEL} weights={WEIGHTS} out={OUT}")
     main()
