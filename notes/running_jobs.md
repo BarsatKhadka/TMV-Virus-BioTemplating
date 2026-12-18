@@ -3,22 +3,26 @@
 Recorded because three runs were lost to the same cause before it was
 identified, and the failure mode is silent.
 
-## WSL kills detached processes when no session is attached
+## The host is short on memory, and jobs get reaped
 
-`nohup` and `setsid` do **not** survive here. When the last attached session in
-a WSL distro exits, WSL shuts the VM down and takes every background process
-with it. The symptom is a process that launches, reports a PID, and is gone
-minutes later with a **zero-byte log and no traceback** — which looks exactly
-like a crash in the science and is not.
+**This is the dominant cause and it was initially misdiagnosed.** Two leak runs
+were stopped by the harness's own memory-pressure reaper, which kills
+background shells when the *Windows host* runs critically low on memory. That
+is not a fault in the command and leaves nothing to debug in it.
 
-Confirmed by contrast: the same script, launched the same way, survived while a
-liveness-polling loop happened to hold the session open, and died as soon as
-the launcher returned immediately.
+An earlier version of this note claimed `nohup`/`setsid` "do not survive here"
+because WSL shuts the VM down when no session is attached. That was asserted
+too strongly. Two of the deaths are now known to be the reaper, and the
+foreground-attached pattern it recommended was killed too — so the
+recommendation did not fix the real problem. The detachment explanation remains
+*plausible* for the zero-byte-log runs launched from a `wsl.exe` call that
+returned immediately (those were not harness-tracked, so the reaper would not
+have touched them), but it is unproven and was never the main cause.
 
-**Use instead:** a foreground `wsl.exe -d Ubuntu -- bash -lc '<python>'` call
-and let the harness move it to the background. The `wsl.exe` process stays
-attached for the lifetime of that shell, so the distro stays up. Both completed
-benchmark runs used this pattern.
+**What is actually established:** long model jobs here are killed by memory
+pressure on the host, not only inside WSL. Scientific failure and
+infrastructure failure look identical from a truncated log, so neither should
+be inferred without a traceback.
 
 ## Do not run two model jobs at once
 
