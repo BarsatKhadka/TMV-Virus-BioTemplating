@@ -945,44 +945,49 @@ so a value lying on a rounding boundary could differ in its last digit.
 
 ## Work required before submission
 
-**Done since the first draft:** monomer negative control (held); decoy
-neighbour control in both plain and distance-matched forms (held, establishing
-interface-specificity); isolated-domain control (withdrawn as untestable, 1 of
-61 usable); tests for the cluster bootstrap behind every interval in this
-paper; figures 1–5.
+**Done:** monomer negative control (held); decoy neighbour control in plain and
+distance-matched forms (held, establishing interface-specificity); isolated-domain
+control (withdrawn as untestable, 1 of 61 usable); ESM-IF1 on both arms; a third
+architecture (MIF) on the binding arm (§3.12); the neighbour-budget sweep, frozen
+and confirmed on two datasets (§3.15); assembly-provenance robustness (§3.16);
+the study's own procedure applied to TMV (§3.14); multiplicity accounting
+(§3.13); every interval regenerated under one seed, including the size strata;
+a regression check against the published numbers, pinned to one thread count; and
+traceability of every figure to a committed result file.
 
-**Also done:** ESM-IF1 Δρ benchmark, complete at 40/40 — the point estimate
-agrees with ProteinMPNN to 0.0008 but does not independently resolve
-(§3.2c); figure 6.
+**Attempted and not possible with the data available:**
+
+- *Held-out confirmation.* `study_sets.csv` contains 30 curated multimeric assays
+  never scored. All 30 fail assay-to-chain mapping (identity 0.118–0.462, or
+  mapped fraction near zero) except one with no contacting neighbour; the nearest
+  miss fails the identity threshold by 0.002 and was not admitted
+  (`notes/heldout_attempt.md`). A confirmatory plan for the endpoint and 6+ size
+  predictions is frozen in `notes/confirmatory_plan.md` and runs unchanged if
+  suitable assays become available.
+- *ProtCAD cross-check.* The service returns HTTP 521. Assembly provenance from
+  the structure files is a partial substitute (§3.16): 42 of 78 structures are
+  corroborated by an independent prediction and 31 are not.
 
 Remaining:
 
 1. **Extend the leak measurement** (§3.8) beyond 12 systems per group. The
-   in-register stacked class now has three members (`8cg3`, `9euu`, `8kf4`),
-   all reaching 0.98-1.00 conditional recovery; whether that generalises across
-   amyloid and helical polymers is the question the TMV application turns on,
-   and three systems do not settle it.
+   in-register stacked class has three members (`8cg3`, `9euu`, `8kf4`), all
+   reaching 0.98–1.00 conditional recovery; whether that generalises across
+   amyloid and helical polymers is the question the TMV application turns on, and
+   three systems do not settle it.
 
-2. **Confirmatory run** of the endpoint prediction (§3.5), and a properly
-   powered test of the size question now known to be model-dependent (§3.3).
-   Neither can be tested on the present pool: the endpoint prediction was
-   generated from these assays, so re-testing it here would be circular, and the
-   size question needs large assemblies beyond the nine available.
+2. **Held-out assays** for the endpoint prediction (§3.5) and a powered test of the
+   large-assembly stratum (§3.3), as above.
 
-3. **A fourth architecture of a different kind.** Three now resolve the effect
-   on the binding arm (§3.12), but all three read backbone coordinates. A
-   structure-token model (SaProt, ProstT5) would test whether the effect
-   survives a different representation of the same geometry.
+3. **A fourth architecture of a different kind.** Three resolve the effect on the
+   binding arm, but all three read backbone coordinates. A structure-token model
+   (SaProt, ProstT5) would test whether it survives a different representation of
+   the same geometry. MIF has not been run on the fitness arm.
 
-4. **TMV literature validation set** - published coat-protein mutants with
-   measured assembly or infectivity phenotypes, as an application-side check
-   independent of both benchmark arms.
+4. **TMV literature validation set** — published coat-protein mutants with measured
+   assembly or infectivity phenotypes. The 32 candidate positions in §3.14 have no
+   experimental support until this exists.
 
-5. **Interval regeneration.** Five subgroup bounds in §3.3 and §3.6 reproduce to
-   ~0.001 rather than exactly, because the original analyses did not all fix the
-   same bootstrap seed; `results/intervals.json` is now generated under a single
-   seed and resample count, and the size strata should be regenerated through it
-   (`notes/traceability.md`).
-
-**Attempted and unavailable:** the ProtCAD cross-check of author-assigned
-biological assemblies - the service returns HTTP 521.
+5. **Separating eviction from truncation** (§3.15): holding the amount of context
+   fixed while changing its composition, which the neighbour-budget sweep does not
+   do.
