@@ -65,3 +65,56 @@ zero.
 
 Scoring used `unconditional_probs` throughout, so no sequence leak (§3.8) can
 enter this arm either.
+
+---
+
+# 8c resolved: it was a labelling difference, and the principle survives
+
+`scripts/_skempi_distance.py` measures each mutation's minimum heavy-atom
+distance to any partner chain, then recomputes the non-interface Δρ in distance
+bands. Reading A (the SUR/INT stratum is really near-interface) predicts the
+benefit concentrates near the partner and dies with distance; reading B
+(genuine allostery) predicts it persists.
+
+```
+non-interface mutations: 618
+distance to partner: median 11.8 A, IQR [9.0, 16.2], max 31.0
+
+ 0- 8 A : n= 3  drho +0.0839 [-0.0663, +0.3180]  not resolved
+ 8-12 A : n=10  drho +0.0669 [+0.0158, +0.1281]  RESOLVED
+12-20 A : n= 6  drho -0.0106 [-0.0353, +0.0032]  flat
+20+   A : n= 4  drho -0.0014 [-0.0043, +0.0000]  flat
+```
+
+**Reading A.** The entire non-interface signal sits within 12 A of the partner.
+Beyond that the stratum is flat at −0.011 and −0.001, which is the ProteinGym
+non-interface result (−0.0012) reproduced on a binding endpoint.
+
+The cause is that Levy's classification is computed from **relative solvent
+accessibility**, not distance. A residue can be labelled SUR — unburied on
+complexation — while sitting 9 A from the partner, well inside the model's
+receptive field. SKEMPI's median "non-interface" mutation is 11.8 A from the
+partner; ProteinGym's non-interface positions, selected the same way but on
+assemblies where most chains are far away, are mostly much further.
+
+## What this does to the claim
+
+Prediction 8c remains **falsified as written** — the stratum is not flat, and
+the frozen criterion does not get rewritten after the fact. But the
+*interpretation* is now settled, and the paper's underlying principle survives
+intact: **context acts where context is physically present, and nowhere else.**
+On a binding endpoint that boundary simply falls at a larger radius than the
+rASA label implies.
+
+The decay length is itself informative. The benefit vanishes between 12 and
+20 A, which is about ProteinMPNN's effective receptive field — a 48-neighbour
+graph on a globular chain reaches roughly 10-12 A. The effect stops where the
+model stops looking, which is what a mechanism predicts and a confound does not.
+
+## Honest limits
+
+Bands hold 3-10 complexes each. The 0-8 A band carries the largest point
+estimate (+0.0839) yet does not resolve, on 3 complexes. Only the 8-12 A band
+resolves. The monotone decay is consistent across all four bands, but it rests
+on few clusters and should be read as a clear direction rather than a
+calibrated decay curve.

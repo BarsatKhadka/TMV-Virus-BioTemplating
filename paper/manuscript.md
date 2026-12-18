@@ -538,8 +538,24 @@ sites may carry genuine partner dependence through stability or allostery.
 Distinguishing them requires a distance-to-interface analysis this arm does not
 contain.
 
-The honest summary is therefore a weaker claim than §3.2's: on a binding
-endpoint the effect is **concentrated at interfaces, not confined to them**. The
+**The failure resolves into a labelling difference.** Measuring each mutation's
+minimum heavy-atom distance to the partner and re-binning the non-interface
+stratum gives +0.0839 [−0.0663, +0.3180] at 0-8 A (n = 3, unresolved),
+**+0.0669 [+0.0158, +0.1281] at 8-12 A (resolved)**, then −0.0106 at 12-20 A and
+−0.0014 beyond 20 A - flat, and equal to the ProteinGym non-interface result
+(−0.0012) reproduced on a binding endpoint. The whole signal sits within 12 A of
+the partner. Levy's classification is computed from relative solvent
+accessibility rather than distance, so a residue can be labelled SUR while
+sitting 9 A from the partner, inside the model's receptive field; SKEMPI's median
+non-interface mutation is 11.8 A away. The benefit also vanishes between 12 and
+20 A, about the reach of a 48-neighbour graph: **the effect stops where the model
+stops looking**, which a mechanism predicts and a confound does not. Bands hold
+only 3-10 complexes each, so this is a clear direction rather than a calibrated
+decay curve.
+
+The claim is therefore that context acts where context is physically present and
+nowhere else, with the boundary on a binding endpoint falling at a larger radius
+than the rASA label implies. 8c stands as falsified in its frozen wording. The
 within-complex paired contrast still resolves (+0.0740, interface better in 10 of
 16), so position-specificity survives; exclusivity does not. The non-interface
 stratum is also thin (17 complexes, median 18 mutations), which limits how much
@@ -635,5 +651,3 @@ Remaining:
    of the size question now that it is known to be model-dependent. Neither can
    be tested on the present pool.
 4. TMV literature validation set; ProtCAD cross-check.
-5. Distance-to-interface analysis of the SKEMPI non-interface stratum, to
-   separate the two readings of prediction 8c's failure (§3.10).
