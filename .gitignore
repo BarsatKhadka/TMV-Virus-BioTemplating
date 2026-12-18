@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+data/raw/
+data/structures/
+results/
+*.bcif
+*.cif
+*.pdb
+*.pt
+weights/
+.ipynb_checkpoints/
+slurm-*.out
