@@ -34,11 +34,19 @@ fitness assays, as pre-registered. Non-interface positions there are not flat
 (+0.035 [+0.012, +0.062]), so on a binding endpoint the effect is concentrated
 at interfaces rather than confined to them.
 
-**Both architectures resolve the effect where power suffices.** On SKEMPI,
-ProteinMPNN gives +0.183 [+0.115, +0.253] at interfaces and ESM-IF1 +0.140
-[+0.088, +0.192]; both exclude zero (§3.12). On the smaller fitness effect
-ESM-IF1 is underpowered rather than contradictory — its interval is in fact
-wider there, while the effect is five times smaller.
+**Three architectures resolve the effect where power suffices.** On SKEMPI,
+ProteinMPNN gives +0.183 [+0.115, +0.253] at interfaces, ESM-IF1 +0.140
+[+0.088, +0.192] and MIF +0.077 [+0.007, +0.152]; all three exclude zero
+(§3.12). On the smaller fitness effect ESM-IF1 is underpowered rather than
+contradictory — its interval is in fact wider there, while the effect is five
+times smaller.
+
+**The benefit depends on the neighbour budget within one checkpoint.** Running
+ProteinMPNN at k = 16 instead of 48 removes most of it: interface Δρ falls from
++0.183 to +0.085 on SKEMPI (paired difference +0.099 [+0.028, +0.170]) and from
++0.030 to +0.004 on ProteinGym (+0.026 [+0.003, +0.052]), a prediction frozen
+before either run (§3.15). This does not separate eviction of a residue's own
+neighbours from simply seeing less context.
 
 **On the fitness arm alone, the second architecture reproduces the size of the
 effect but does not independently resolve it.** On the identical 40 assays, ProteinMPNN gives an
@@ -262,7 +270,7 @@ It is reported as withdrawn, not as passed.
 ### 3.2c A second architecture agrees on the magnitude but not on significance
 
 > Resolved in §3.12: on the binding arm, where the effect is six times larger,
-> both architectures resolve it. The failure recorded below is underpowering,
+> all three architectures resolve it. The failure recorded below is underpowering,
 > not disagreement.
 
 ESM-IF1, all 40 assays, 33 clusters:
@@ -304,7 +312,7 @@ assays "would change n by at most four"; they changed the verdict. We report
 the completed comparison and withdraw the replication claim.
 
 **The models do not agree per assay.** Interface Δρ correlates between them at
-ρ = +0.422, with sign agreement in 19 of 34 assays — close to chance. The
+ρ = +0.393, with sign agreement in 20 of 38 assays — close to chance. The
 aggregate effect and its localisation to interfaces are reproducible; the
 identity of the proteins that benefit is not. No per-protein prediction is
 supported by this work.
@@ -733,7 +741,7 @@ not a detail for this system.
   the second model**, which is the outcome such a prediction is for. §3.3 and
   §3.4 still require a confirmatory run on assays outside this pool.
 - **Aggregate, not per-protein.** The two models agree on the size and
-  localisation of the effect but correlate at only ρ = +0.42 per assay
+  localisation of the effect but correlate at only ρ = +0.39 per assay
   (§3.2c). Nothing here predicts whether context will help a particular
   protein.
 - **Architecture coverage is three models**, all resolving the effect on the

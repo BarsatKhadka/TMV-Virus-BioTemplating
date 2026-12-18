@@ -103,3 +103,19 @@ It does **not** establish that each sits in the right sentence — the checker
 matches values, not claims — nor does it validate the analyses themselves. It is
 a guard against transcription error and against citing a number no artifact
 holds, which are the failure modes that survive every test in the repo.
+
+## A weakness of the checker, found by a stale figure it passed
+
+`verify_numbers.py` asks whether a number appears in *any* committed results
+file, not whether it is the right number for its sentence. Two figures in the
+manuscript were stale values from the 36-assay ESM-IF1 arm: the per-assay
+agreement in section 3.2c (rho = +0.422, 19 of 34) and the limitations bullet
+(+0.42). The correct values on the completed arm are rho = +0.393, 20 of 38
+(recomputed directly from the two result files). The checker passed both, so +0.422
+exists in some other results file and matched by coincidence.
+
+At 100% the check therefore establishes that every figure exists in the record, and
+not that every figure is the one its sentence claims. The stale-arm defect has now
+been caught three times (section 3.3, the headline interval, this one), each time by
+recomputing from source and not by the tool. A stricter check would bind each figure
+to a named field, which this one does not.
