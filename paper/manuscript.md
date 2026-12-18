@@ -27,13 +27,15 @@ subunit interfaces, where context can act at all, gives Δρ = +0.030
 [−0.003, +0.001]. The within-assay contrast between the two strata — the
 pre-registered primary endpoint — is +0.034 [+0.007, +0.064].
 
-**The pattern holds across two unrelated architectures.** On the same assays,
-ProteinMPNN gives an interface effect of +0.0347 [+0.0093, +0.0627] and ESM-IF1
-+0.0357 [+0.0011, +0.0728], with the same global null and the same flat
-non-interface stratum. A capped-neighbour message-passing network and a
-GVP-transformer with global attention, trained on different data, agree to
-within 0.001. They do not, however, agree on *which* proteins benefit
-(per-assay ρ = +0.42, sign agreement 19/34), so the result is distributional
+**A second architecture reproduces the size of the effect but does not
+independently resolve it.** On the identical 40 assays, ProteinMPNN gives an
+interface effect of +0.0299 [+0.0050, +0.0567] and ESM-IF1 +0.0290 [−0.0025,
++0.0626] — point estimates 0.0008 apart, with the same global null and the same
+flat non-interface stratum, but an ESM-IF1 interval that includes zero. A
+capped-neighbour message-passing network and a GVP-transformer with global
+attention, trained on different data, agree on the magnitude; only ProteinMPNN
+resolves it. They also do not agree on *which* proteins benefit (per-assay
+ρ = +0.39, sign agreement 20/38), so the result is distributional
 rather than a per-protein prediction.
 
 Two pre-registered controls establish that this is a property of the assembly
@@ -244,24 +246,45 @@ of 61 such assays, exactly one has its own structure in an oligomeric
 assembly, because domains selected for independent folding resolve as monomers.
 It is reported as withdrawn, not as passed.
 
-### 3.2c The result replicates in a second architecture
+### 3.2c A second architecture agrees on the magnitude but not on significance
 
-ESM-IF1, 36 assays, 30 clusters:
+ESM-IF1, all 40 assays, 33 clusters:
 
-| stratum | ESM-IF1 | 95 % CI |
-|---------|---------|---------|
-| global | +0.0152 | [−0.0060, +0.0461] |
-| **interface** | **+0.0357** | **[+0.0011, +0.0728]** |
-| non-interface | −0.0019 | [−0.0090, +0.0047] |
-| **paired** | **+0.0282** | **[+0.0003, +0.0559]** |
+| stratum | ESM-IF1 | 95 % CI | |
+|---------|---------|---------|---|
+| global | +0.0114 | [−0.0089, +0.0397] | not resolved |
+| interface | +0.0290 | [−0.0025, +0.0626] | not resolved |
+| non-interface | −0.0015 | [−0.0084, +0.0049] | flat |
+| paired | +0.0250 | [−0.0012, +0.0514] | not resolved |
 
-On the identical 36 assays, ProteinMPNN gives +0.0347 [+0.0093, +0.0627] and
-ESM-IF1 +0.0357 [+0.0011, +0.0728] at interfaces. The two models share no
-architecture, no training set and no inductive bias beyond operating on
-backbone coordinates: ProteinMPNN propagates messages over a capped
-48-neighbour graph, ESM-IF1 applies global attention over a GVP encoder. They
-agree to within 0.001, with matching global nulls and matching flat
-non-interface strata.
+Head-to-head on the identical 40 assays:
+
+| | ProteinMPNN | ESM-IF1 |
+|---|---|---|
+| interface | **+0.0299 [+0.0050, +0.0567]** | +0.0290 [−0.0025, +0.0626] |
+| paired | **+0.0341 [+0.0061, +0.0638]** | +0.0250 [−0.0012, +0.0514] |
+| interface better in | 22/34 assays | 16/34 assays |
+
+The two models share no architecture, no training set and no inductive bias
+beyond operating on backbone coordinates: ProteinMPNN propagates messages over
+a capped 48-neighbour graph, ESM-IF1 applies global attention over a GVP
+encoder. **Their interface point estimates differ by 0.0008**, and both show the
+same global null and the same flat non-interface stratum.
+
+But ESM-IF1's intervals include zero on every stratum, and its paired endpoint
+favours interfaces in only 16 of 34 assays — at chance. ESM-IF1 therefore
+*corroborates* the magnitude without independently establishing the effect. Its
+intervals are roughly twice as wide as ProteinMPNN's on the same clusters,
+which is consistent with its multi-chain handling being out of distribution: it
+was trained on single chains, and receives complexes as padded concatenations.
+
+An earlier draft of this paper reported this comparison on 36 of 40 assays,
+where ESM-IF1's interface interval was [+0.0011, +0.0728] and the paired
+interval [+0.0003, +0.0559] — both barely excluding zero — and described the
+result as replicating across architectures. Completing the final four assays
+moved both intervals across zero. That draft also predicted the remaining
+assays "would change n by at most four"; they changed the verdict. We report
+the completed comparison and withdraw the replication claim.
 
 **The models do not agree per assay.** Interface Δρ correlates between them at
 ρ = +0.422, with sign agreement in 19 of 34 assays — close to chance. The
@@ -496,9 +519,11 @@ not a detail for this system.
   localisation of the effect but correlate at only ρ = +0.42 per assay
   (§3.2c). Nothing here predicts whether context will help a particular
   protein.
-- **ESM-IF1 coverage is 36 of 40 assays.** The run was stopped by host memory
-  pressure at 63 of 70 candidate assays. Completed results are reported; the
-  remainder would change n by at most four.
+- **The effect rests on ProteinMPNN.** ESM-IF1 reproduces its magnitude to
+  0.0008 but resolves nothing: every ESM-IF1 interval includes zero and its
+  paired endpoint is at chance (16/34). A third architecture, or a
+  better-powered ESM-IF1 arm, is needed before the effect can be called
+  architecture-independent.
 - Additive multi-mutant approximation, applied identically across contexts.
 - Author-assigned biological assemblies, unverified against ProtCAD.
 - Spearman against fitness conflates stability and function.
@@ -523,9 +548,9 @@ interface-specificity); isolated-domain control (withdrawn as untestable, 1 of
 61 usable); tests for the cluster bootstrap behind every interval in this
 paper; figures 1–5.
 
-**Also done:** ESM-IF1 Δρ benchmark (36/40 assays) — the main result replicates
-across architectures, removing what was the paper's first blocking limitation;
-figure 6.
+**Also done:** ESM-IF1 Δρ benchmark, complete at 40/40 — the point estimate
+agrees with ProteinMPNN to 0.0008 but does not independently resolve
+(§3.2c); figure 6.
 
 Remaining:
 
@@ -537,5 +562,4 @@ Remaining:
 2. **Confirmatory run** of the endpoint prediction, and a properly powered test
    of the size question now that it is known to be model-dependent. Neither can
    be tested on the present pool.
-3. Complete the four outstanding ESM-IF1 assays.
 4. SKEMPI 2.0 arm; TMV literature validation set; ProtCAD cross-check.
