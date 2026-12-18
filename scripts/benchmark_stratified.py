@@ -188,11 +188,29 @@ def main() -> None:
         scorer = ProteinMPNNScorer(MPNN_REPO, "v_48_020",
                                    mode="unconditional", device="cpu")
 
+    # Resume. ESM-IF1 takes hours on CPU and this host kills long jobs under
+    # memory pressure, so completed assays are reloaded and skipped and every
+    # new result is flushed immediately. A kill then costs one assay, and the
+    # run can be restarted in as many short windows as it needs.
     rows = []
+    done: set[str] = set()
+    if OUT.exists():
+        try:
+            rows = json.loads(OUT.read_text())
+            done = {r["DMS_id"] for r in rows}
+            print(f"resuming: {len(done)} assays already scored in {OUT}")
+        except Exception:
+            rows, done = [], set()
+
     for i, (_, r) in enumerate(prim.iterrows(), 1):
+        if r.DMS_id in done:
+            print(f"  [{i}/{len(prim)}] {r.DMS_id[:40]:40s} cached", flush=True)
+            continue
         out = run(r, ref, scorer)
         if out:
             rows.append(out)
+            OUT.parent.mkdir(parents=True, exist_ok=True)
+            OUT.write_text(json.dumps(rows, indent=2, default=str))
             print("  [{}/{}] {:40s} iface={:5.1%}  d_glob={:+.4f} "
                   "d_iface={:+.4f} d_non={:+.4f}".format(
                       i, len(prim), out["DMS_id"][:40],
