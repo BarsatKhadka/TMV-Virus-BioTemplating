@@ -1,0 +1,32 @@
+# Varying the neighbour budget inside one architecture — frozen before running
+
+§3.12 reports that interface Δρ orders by neighbour budget across three
+architectures (k = 20, 30, 48 → +0.077, +0.140, +0.183) and says the ordering
+cannot be tested within one architecture because `num_edges` is fixed. **That
+was wrong.** In ProteinMPNN k is only the size of the nearest-neighbour cut; no
+weight depends on it, so one checkpoint can be run at several k.
+
+## Design
+`v_48_020`, unconditional, SKEMPI complexes as in `skempi_arm.py`, k ∈
+{16, 24, 32, 48}. k = 64 is excluded: the weights were never trained above 48.
+
+## Prediction (frozen)
+The displacement account says foreign residues evict a residue's own-chain
+neighbours when the graph is capped, so a smaller k should leave less net
+benefit from context.
+
+> **Predicted:** interface Δρ at k = 16 is below interface Δρ at k = 48, with the
+> cluster-bootstrap interval on the paired difference (k = 48 minus k = 16)
+> excluding zero.
+>
+> **Falsified if:** the difference is ≤ 0, or its interval includes zero.
+
+## Stated in advance
+- Running below the training k is off-distribution. The model may degrade for
+  reasons unrelated to context, so absolute ρ at small k is not interpreted;
+  only the *difference between contexts at the same k* (Δρ) is, since both
+  contexts are degraded equally.
+- A pass supports the mechanism within one architecture. It does not make the
+  cross-architecture ordering a mechanistic result, because that ordering
+  remains confounded.
+- Result is reported whatever it shows.

@@ -126,6 +126,7 @@ class ProteinMPNNScorer(Scorer):
         mode: str = "unconditional",
         device: str = "cpu",
         backbone_noise: float = 0.0,
+        k_override: int | None = None,
     ) -> None:
         if mode not in ("unconditional", "conditional"):
             raise ValueError(f"unknown mode {mode!r}")
@@ -134,6 +135,11 @@ class ProteinMPNNScorer(Scorer):
         self.mode = mode
         self.device_str = device
         self.backbone_noise = backbone_noise
+        # k only sets how many nearest neighbours each residue sees; no learned
+        # weight depends on it, so the same checkpoint can be run at other k.
+        # Values away from the training k are off-distribution, which is the
+        # reason this is a deliberate opt-in and not a default.
+        self.k_override = k_override
         self.exposure = (
             SequenceExposure.NONE if mode == "unconditional" else SequenceExposure.FULL
         )
@@ -177,7 +183,8 @@ class ProteinMPNNScorer(Scorer):
             num_encoder_layers=3,
             num_decoder_layers=3,
             augment_eps=self.backbone_noise,
-            k_neighbors=ckpt["num_edges"],
+            k_neighbors=(self.k_override if self.k_override is not None
+                         else ckpt["num_edges"]),
         )
         model.load_state_dict(ckpt["model_state_dict"])
         model.to(device).eval()
@@ -189,7 +196,7 @@ class ProteinMPNNScorer(Scorer):
             "num_edges": int(ckpt["num_edges"]),
             "noise_level": ckpt.get("noise_level"),
         }
-        if int(ckpt["num_edges"]) != PROTEINMPNN_K:
+        if self.k_override is None and int(ckpt["num_edges"]) != PROTEINMPNN_K:
             # Not fatal, but the k-NN displacement analysis is parameterised by
             # this number, so a mismatch must not pass unnoticed.
             import warnings
