@@ -1,0 +1,49 @@
+{
+  "n_structures": 4,
+  "dropped_wt_disagreement": 0,
+  "per_structure": {
+    "6sae": 2907,
+    "4udv": 2907,
+    "2tmv": 2926,
+    "6rlp": 2907
+  },
+  "set1": {
+    "consensus_n": 49,
+    "all4": 12,
+    "exactly3": 37,
+    "positions": 17,
+    "sizes_per_structure": {
+      "6sae": 95,
+      "4udv": 139,
+      "2tmv": 96,
+      "6rlp": 102
+    },
+    "literature_retaining_in_set": 0
+  },
+  "set2": {
+    "consensus_n": 49,
+    "all4": 18,
+    "exactly3": 31,
+    "positions": 29,
+    "sizes_per_structure": {
+      "6sae": 99,
+      "4udv": 110,
+      "2tmv": 259,
+      "6rlp": 160
+    },
+    "literature_retaining_in_set": 0
+  },
+  "set3": {
+    "consensus_n": 34,
+    "all4": 17,
+    "exactly3": 17,
+    "positions": 15,
+    "sizes_per_structure": {
+      "6sae": 37,
+      "4udv": 51,
+      "2tmv": 55,
+      "6rlp": 59
+    },
+    "literature_retaining_in_set": 0
+  }
+}

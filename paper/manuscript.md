@@ -1210,6 +1210,19 @@ structure is used. Post hoc, the continuous scores are steadier (Spearman +0.790
 structures (52 mutations for set 1) is the defensible reading, and a prospective
 design should pick candidates that persist across experimental models.
 
+**A four-structure consensus** (frozen in `notes/tmv_consensus_plan.md` before the two
+added structures were scored; `scripts/tmv_consensus.py`, `results/tmv_consensus/`).
+Adding 2TMV and 6RLP (both 1.000 positional identity to the 6SAE chain), a mutation is a
+consensus member of a set if it satisfies the rule in at least 3 of 4 structures. Set 1
+falls to **49 mutations at 17 positions** (12 in all four structures), set 2 to 49 and
+set 3 to 34, against per-structure sizes of 95–139, 99–259 and 37–59. The consensus
+set 1 is concentrated: 43 of 49 are at `core` positions, 0.592 introduce a charged
+residue (K, R, D or E), and position 67 alone contributes 9 mutations, position 10 seven
+and position 93 six. D77N, the assembly-retaining literature mutant that was a set-1
+member in 6SAE alone, is not in any consensus set. This reduces dependence on one
+structure's coordinates; it does not reduce dependence on the two scoring models, and
+nothing in it is experimentally validated.
+
 **Limits.** Two structures, and the sets differ between them (above); mutations at a position are not independent, which is why
 every interval clusters by position; the models score a static, symmetry-expanded
 rod and know nothing about assembly kinetics, RNA, the disc state or pH; and the
