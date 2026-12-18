@@ -138,3 +138,66 @@ the predicted outcome is *null*, so a false positive there is a failure
 signal rather than a finding. For predictions 3–5 the directional claims are
 treated as a family: if only one of the three survives, it is reported as
 suggestive, not established.
+
+---
+
+# Addendum, frozen after prediction 1 proved untestable
+
+## Prediction 1 is withdrawn as untestable, not revised
+
+Probing all 61 isolated-domain assays (`scripts/_probe_encoded.py`): every one
+encodes its own PDB id, and of those **exactly 1 of 61** (`SPA_STAAU` /
+`1lp1`) has a biological assembly with a contacting neighbour. The other 60 are
+monomeric.
+
+This is structural, not bad luck: Tsuboyama et al. selected small,
+independently-folding domains, and such domains overwhelmingly resolve as
+monomers. n = 1 cannot test anything.
+
+Prediction 1 is therefore recorded as **untestable with available data**. Its
+criterion is NOT relaxed to manufacture a verdict, and the earlier 7-cluster
+attempt (+0.0460 [−0.0213, +0.1177]) stands in the record as attempted and
+uninformative.
+
+## Prediction 6 — decoy neighbour placement (NEW, frozen before running)
+
+The question prediction 1 was meant to answer still matters: **is the interface
+effect driven by the correct assembly geometry, or by the mere presence of
+foreign backbone near the target?** If any nearby chain helps, the result is
+about model input statistics rather than about assembly.
+
+Design. For each assay in the primary set, score the target three ways with
+the target chain bit-identical throughout:
+
+```
+subunit   target alone
+native    target + its true contacting neighbours
+decoy     the SAME neighbour chains, each rigidly rotated about the
+          target's centroid by a random rotation, so they present a
+          non-native face at a comparable distance
+```
+
+The decoy preserves exactly: the number of foreign residues, their amino-acid
+composition, their internal geometry, and their approximate distance. It
+destroys only the native interface. Three decoy seeds per assay, identical
+seeds across assays.
+
+> **Predicted:** interface Δρ under `native` exceeds interface Δρ under
+> `decoy`, and the paired difference (native − decoy) has a 95 % cluster
+> bootstrap interval excluding zero.
+>
+> **Falsified if:** the interval includes zero, or decoy ≥ native. Either
+> outcome means the measured benefit does not require the correct interface,
+> and manuscript §3.2 must be restated as an effect of foreign-backbone
+> presence rather than of assembly context.
+
+Secondary, not a falsification criterion: decoy Δρ is expected to be ≤ 0, since
+a non-physical neighbour should mislead rather than inform.
+
+Caveat stated in advance: a rotated chain may clash with the target. Clashes
+are physically meaningless but the model still sees coordinates, so `decoy` is
+a test of *geometric specificity*, not a physically realistic alternative
+assembly. Mean minimum heavy-atom distance is reported per assay so the reader
+can judge how severe the clashes are.
+
+Analysis plan is unchanged from the main pre-registration. Tested once.
