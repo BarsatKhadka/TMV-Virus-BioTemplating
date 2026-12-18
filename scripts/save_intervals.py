@@ -32,6 +32,7 @@ ARMS = {
     "skempi_mpnn_v030": ("results/skempi_v_48_030.json", "pdb"),
     "skempi_mpnn_soluble": ("results/skempi_soluble.json", "pdb"),
     "skempi_esmif": ("results/skempi_esmif.json", "pdb"),
+    "skempi_mif": ("results/skempi_mif.json", "pdb"),
 }
 for arm, (path, ckey) in ARMS.items():
     if not Path(path).exists():
