@@ -25,7 +25,13 @@ This global null is not an absence of effect. Restricting to residues at
 subunit interfaces, where context can act at all, gives Δρ = +0.030
 [+0.005, +0.057], while non-interface residues are flat at −0.001
 [−0.003, +0.001]. The within-assay contrast between the two strata — the
-pre-registered primary endpoint — is +0.034 [+0.007, +0.064].
+primary endpoint of the study — is +0.034 [+0.007, +0.064] on 40 assays. **This
+result followed an unplanned enlargement:** on the originally registered primary set
+(25 homomer assays) the interface effect was +0.023 [−0.002, +0.053] and unresolved;
+15 heteromer assays were added 12 minutes later with no stopping rule, and the
+pre-registration file was first committed two hours after both results (§3.7,
+`notes/adversarial_review.md`). It should be read as a pooled, post-enlargement
+estimate, and the homo-oligomer effect on its own as unresolved.
 
 **The effect replicates on an independent dataset with a different endpoint.**
 On SKEMPI 2.0 binding affinities - different source, endpoint, proteins and
@@ -34,10 +40,13 @@ fitness assays, as pre-registered. Non-interface positions there are not flat
 (+0.035 [+0.012, +0.062]), so on a binding endpoint the effect is concentrated
 at interfaces rather than confined to them.
 
-**Three architectures resolve the effect where power suffices.** On SKEMPI,
+**Two of three architectures resolve the effect on SKEMPI once complexes that share
+proteins are not counted as independent.** With each complex as its own cluster,
 ProteinMPNN gives +0.183 [+0.115, +0.253] at interfaces, ESM-IF1 +0.140
-[+0.088, +0.192] and MIF +0.077 [+0.007, +0.152]; all three exclude zero
-(§3.12). On the smaller fitness effect ESM-IF1 is underpowered rather than
+[+0.088, +0.192] and MIF +0.077 [+0.007, +0.152]; all three exclude zero. SKEMPI
+complexes share proteins, however, and under protein-level clustering (27, 36 or 10
+clusters) the MIF interval includes zero (for example [−0.007, +0.173]) while
+ProteinMPNN and ESM-IF1 still exclude it (§3.12, `notes/adversarial_review.md`). On the smaller fitness effect ESM-IF1 is underpowered rather than
 contradictory — its interval is in fact wider there, while the effect is five
 times smaller.
 
@@ -46,9 +55,10 @@ ProteinMPNN at k = 16 instead of 48 removes most of it: interface Δρ falls fro
 +0.183 to +0.085 on SKEMPI (paired difference +0.099 [+0.028, +0.170]) and from
 +0.030 to +0.004 on ProteinGym (+0.026 [+0.003, +0.052]), a prediction frozen
 before either run (§3.15). The sweep itself does not separate eviction of a
-residue's own neighbours from simply seeing less context; the decoy control
-(registered on SKEMPI, post hoc on ProteinGym) finds no detectable eviction cost: a
-bound of about 0.003 in ρ on the fitness arm and about 0.024 on SKEMPI.
+residue's own neighbours from simply seeing less context, and the §3.2 decoy does
+not either: it puts only 53 % as many foreign residues into each 48-neighbour graph as
+the native assembly (4.60 against 8.66, lower in 36 of 36 assays), so it says nothing
+about eviction. A slot-matched re-test is registered (§3.15).
 
 **On the fitness arm alone, the second architecture reproduces the size of the
 effect but does not independently resolve it.** On the identical 40 assays, ProteinMPNN gives an
@@ -66,16 +76,19 @@ and not of the model's input statistics. Across 33 assays whose biological
 assembly is monomeric, Δρ is exactly zero. And when each neighbouring chain is
 rigidly rotated to present a non-native face while its residue count,
 composition, internal geometry and closest-approach distance to the target are
-all held at native values, the benefit vanishes entirely (+0.0007
+all held at native values, the benefit disappears (+0.0007
 [−0.0033, +0.0046]), giving a paired native-minus-decoy difference of +0.038
-[+0.015, +0.062]. The effect requires the correct interface, not merely the
-presence of nearby backbone.
+[+0.015, +0.062]. This decoy matches the closest approach but supplies only about
+half as many foreign residues to the neighbour graph as the native assembly, so the
+contrast is confounded with the amount of foreign context; a slot-matched decoy is
+registered to remove that (§3.15).
 
 The benefit is not uniform across assemblies. It is largest for assemblies of
 three to five subunits, and that stratum replicates across both models
-(+0.066 [+0.034, +0.101] and +0.063 [+0.022, +0.094]). For assemblies of six or
+(+0.066 [+0.034, +0.101] and +0.052 [+0.005, +0.088], the second barely excluding
+zero and one of about 25 post hoc subgroup intervals). For assemblies of six or
 more the two models disagree — ProteinMPNN −0.017 [−0.050, +0.014], ESM-IF1
-+0.053 [−0.035, +0.153] — so the size dependence is model-dependent and we draw
++0.047 [−0.031, +0.145] — so the size dependence is model-dependent and we draw
 no conclusion about large assemblies.
 
 We further show that native sequence recovery, widely used as a proxy for model
@@ -258,6 +271,13 @@ verdict, but could not separate "wrong interface" from "sterically impossible".
 The matched version removes that confound and agrees, so the stronger reading
 is the correct one: **the effect requires the correct interface.**
 
+*Caveat added after review (§3.15, `notes/adversarial_review.md` H7).* The matched
+decoy restores only the closest approach. An audit finds it places 4.60 foreign residues
+in a target residue's 48-neighbour graph against 8.66 for the native assembly, so
+"native − decoy" is confounded with the amount of foreign context, and the sentence
+above is not supported until the slot-matched re-test registered in
+`notes/slot_matched_decoy_plan.md` has been run.
+
 Two independent negative controls now agree closely — non-interface residues
 at −0.0012 [−0.0034, +0.0011] and the matched decoy at +0.0007
 [−0.0033, +0.0046]. The positive result sits between two negatives that behave
@@ -271,9 +291,9 @@ It is reported as withdrawn, not as passed.
 
 ### 3.2c A second architecture agrees on the magnitude but not on significance
 
-> Resolved in §3.12: on the binding arm, where the effect is six times larger,
-> all three architectures resolve it. The failure recorded below is underpowering,
-> not disagreement.
+> §3.12: on the binding arm, where the effect is six times larger, ProteinMPNN and
+> ESM-IF1 resolve it under any clustering and MIF only with complexes treated as
+> independent. The failure recorded below is underpowering, not disagreement.
 
 ESM-IF1, all 40 assays, 33 clusters:
 
@@ -301,9 +321,11 @@ same global null and the same flat non-interface stratum.
 But ESM-IF1's intervals include zero on every stratum, and its paired endpoint
 favours interfaces in only 16 of 34 assays — at chance. ESM-IF1 therefore
 *corroborates* the magnitude without independently establishing the effect. Its
-intervals are roughly twice as wide as ProteinMPNN's on the same clusters,
-which is consistent with its multi-chain handling being out of distribution: it
-was trained on single chains, and receives complexes as padded concatenations.
+intervals are wider than ProteinMPNN's on the global and non-interface rows (about
+3×), 1.3× wider at interfaces, and slightly narrower for the paired contrast (0.9×),
+so "twice as wide" overstated it. A wider interval would be consistent with its
+multi-chain handling being out of distribution: it was trained on single chains,
+and receives complexes as padded concatenations; this is a conjecture.
 
 An earlier draft of this paper reported this comparison on 36 of 40 assays,
 where ESM-IF1's interface interval was [+0.0011, +0.0728] and the paired
@@ -678,7 +700,7 @@ both clearly positive with heavily overlapping intervals.
 The explanation is power, and it is measurable rather than assumed. ESM-IF1's
 interface interval is *wider* on SKEMPI than on ProteinGym (0.105 against
 0.065), so the model did not become better behaved; the effect is five times
-larger, and the ratio of effect to interval width rises from 0.45 to 1.38. A
+larger, and the ratio of effect to interval width rises from 0.45 to 1.36. A
 positive estimate with zero inside, on an effect a model cannot resolve, is what
 underpowering looks like.
 
@@ -757,9 +779,10 @@ not a detail for this system.
   corroborated subset, but 31 structures remain unverified by any independent method.
 - **The neighbour-budget result does not isolate displacement** (§3.15): the sweep
   is confirmed on both datasets, but truncating the graph removes all neighbour information, and k below
-  the trained value is off-distribution. The decoy control finds no detectable
-  eviction cost, with a tight bound on the fitness arm (post hoc) and a loose one
-  on SKEMPI (registered; up to about 0.024 not excluded).
+  the trained value is off-distribution. The §3.2 decoy does not hold the
+  amount of foreign context fixed (53 % of native foreign slots), so it neither bounds
+  an eviction cost nor cleanly isolates face specificity; both conclusions drawn from
+  it are withdrawn pending the slot-matched re-test.
 - **The TMV application is one structure** (§3.14). Its positions are spatially
   correlated, the candidate flags have no experimental or literature support, and the
   the one literature check run contains no disruptive mutants and was falsified
@@ -773,6 +796,19 @@ not a detail for this system.
   mappable) — costly, as it is one of few large assemblies.
 - CPU only, which capped the number of decoding orders averaged in the
   conditional arm.
+
+**Protein-level clustering (added after review).** SKEMPI complexes share proteins
+(four ovomucoid-inhibitor series, three MT-SP1 complexes, six TCR–pMHC and so on), so
+treating each as its own cluster overstates independence. Re-bootstrapping with
+clusters defined by connected protein names (27), by target protein (36) and by
+manually assigned coarse families (10; a judgment, `scripts/skempi_protein_clusters.py`,
+`results/skempi_protein_clusters.json`): ProteinMPNN interface Δρ stays resolved
+(+0.1834 [+0.0989, +0.2704], [+0.1034, +0.2618], [+0.0875, +0.2658]), as does ESM-IF1
+(+0.1400 [+0.0919, +0.1856], [+0.0870, +0.1872], [+0.0944, +0.1680]); **MIF does not**
+(+0.0774 [−0.0068, +0.1730], [−0.0129, +0.1698], [−0.0134, +0.1585]). The MIF result is
+therefore a point estimate consistent with the other two, not an independently resolved
+third architecture, and the four ProteinMPNN checkpoints and the soluble-weight
+variant all remain resolved but are not independent of the default.
 
 ### 3.13 Multiplicity, and why replication rather than correction is the answer
 
@@ -803,8 +839,10 @@ should treat any single resolved stratum in this paper as weaker than its
 interval alone suggests.
 
 **The primary claim is defended by replication, not by arithmetic.** The
-interface effect resolves on two datasets, two endpoints, three architectures
-with no shared training set, and four checkpoints of one architecture. These
+interface effect resolves on two datasets and two endpoints for ProteinMPNN,
+for ESM-IF1 on SKEMPI, and for four checkpoints of one architecture (which share
+weights lineage, so are not independent); MIF resolves it only with complexes
+counted as independent. These
 are not 48 shots at one hypothesis; they are repeated independent tests of the
 same hypothesis, and all but the underpowered ESM-IF1 fitness arm agree in sign
 and in rough magnitude. Multiplicity correction answers "could this have arisen
@@ -947,35 +985,23 @@ not do. (iii) The 24-versus-48 difference also excludes zero, but 32-versus-48
 (+0.0337 [−0.0107, +0.0723]) does not, so the data place the benefit of the
 last 16 neighbours at somewhere between nothing and a modest amount.
 
-**What the decoy control already says about eviction (post hoc, not registered).**
-The matched decoys (§3.2) hold the amount of context fixed — the same residue
-count, composition and contact distance — and displace a residue's own-chain
-neighbours exactly as much as the native neighbours do, while carrying no correct
-interface information. If eviction were a real cost, decoy contexts should score
-*below* the isolated subunit. They do not: decoy-minus-subunit interface Δρ is
-+0.0007 [−0.0032, +0.0046] (36 assays, 31 clusters; 19 below zero, 14 above, 3
-unchanged), recomputed from `results/decoy_control_matched.json` and matching the
-interval in §3.2. The lower bound bounds any displacement cost on this arm at
-about 0.003 in ρ, roughly a twelfth of the native benefit (+0.0386). On this arm
-the benefit therefore looks like information that needs the correct face, not like
-a budget that foreign residues spend at the expense of the target's own chain.
-Caveats: a decoy is not an uninformative input (spurious but plausible contacts
-could offset a real cost), the test is on the ProteinGym arm only, and it was read
-off an existing result after the k-sweep, not frozen beforehand. It also sits
-awkwardly with the capacity argument in §3.4, which predicted a zero-sum
-cost; that argument is weakened, not refuted.
-
-**Registered replication on SKEMPI** (`notes/eviction_decoy_skempi_plan.md`,
-committed before the run; 44 complexes, matched decoys, ProteinMPNN k = 48). The
-face-specificity prediction **held**: native minus decoy interface Δρ is +0.1911
-[+0.1247, +0.2582], native above decoy in 37 of 44 complexes (native +0.1834
-[+0.1151, +0.2527], reproducing the headline). The eviction-cost prediction, that
-decoy contexts fall below the isolated subunit, was **not supported**: decoy minus
-subunit is −0.0077 [−0.0244, +0.0079], 18 of 44 above zero. The point estimate is
-slightly negative and the interval is much wider than on ProteinGym, so on SKEMPI
-a cost of up to about 0.024 (13 % of the native benefit) is not excluded. The two
-arms therefore agree that the benefit needs the correct face, and agree that no
-eviction cost is detectable, but only the ProteinGym bound is tight.
+**Withdrawn: what the decoy control says about eviction.** An earlier version of this
+section read the matched decoy (§3.2) as holding the amount of context fixed and
+concluded that eviction had no detectable cost (about 0.003 in ρ on ProteinGym,
+about 0.024 on SKEMPI). That was wrong. The decoy matches one quantity, the closest
+heavy-atom approach, and an audit with the control's own context construction
+(`scripts/decoy_slot_audit.py`, `results/decoy_slot_audit.json`) finds that it places
+4.60 foreign residues in a target residue's 48-neighbour graph on average against
+8.66 for the native assembly, and 0.323 of residues see any foreign neighbour against
+0.578; the decoy is lower in all 36 assays. Whatever decoy−subunit Δρ measures
+(+0.0007 on ProteinGym; −0.0077 [−0.0244, +0.0079] on SKEMPI), it is not the cost of
+the native amount of eviction, and "native − decoy" (+0.0379; +0.1911) is confounded
+with the amount of foreign context. The SKEMPI numbers are retained in
+`results/skempi_decoy_analysis.json` as what they are. A decoy whose contact density
+is matched to the native chain's, with a pre-stated validity criterion
+(≥ 80 % of native foreign slots), is registered in `notes/slot_matched_decoy_plan.md`
+and re-tests both predictions; until it is run, §3.2's "requires the correct
+interface" and §3.15's eviction bound are not supported.
 
 ### 3.16 Dependence on how the assembly was assigned
 
@@ -1194,8 +1220,8 @@ Remaining:
    mutations that break the rod. The 35 candidate positions have no experimental
    support.
 
-5. **Separating eviction from truncation** (§3.15). Partly addressed post hoc by the
-   decoy control: no detectable eviction cost (≤ ~0.003 on the fitness arm, post hoc;
-   ≤ ~0.024 on SKEMPI, registered). The remaining gap is a decoy-free design: holding the amount of context
+5. **Separating eviction from truncation** (§3.15). Not addressed: the §3.2 decoy
+   does not hold eviction fixed (above); a slot-matched decoy is registered and
+   running. The remaining gap is a design that holds the amount of context
    fixed while changing its composition, which the neighbour-budget sweep does not
    do.

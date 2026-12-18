@@ -63,6 +63,7 @@ MPNN_REPO = "/root/ProteinMPNN"
 INTERFACE = ("support", "core", "rim")
 DECOY_SEEDS = (11, 22, 33)
 MATCHED = False  # set by --matched
+SLOT = False  # set by --slot (notes/slot_matched_decoy_plan.md)
 MAX_RESIDUES = 3000
 
 
@@ -232,10 +233,16 @@ def run_one(row, ref, scorer) -> dict | None:
     d_native = iface_drho(s_nat, s_sub, y, iface)
 
     native_dist = min_heavy_distance(ctx)
-    decoys, dists = [], []
+    decoys, dists, slot_d = [], [], []
     for seed in DECOY_SEEDS:
-        dec = (make_matched_decoy(ctx, seed, native_dist) if MATCHED
-               else make_decoy(ctx, seed))
+        if SLOT:
+            from decoy_slot_matched import make_slot_matched_decoy
+            dec = make_slot_matched_decoy(ctx, seed, native_dist)
+        else:
+            dec = (make_matched_decoy(ctx, seed, native_dist) if MATCHED
+                   else make_decoy(ctx, seed))
+        from asmctx.structure.knn import foreign_intrusion
+        slot_d.append(float(foreign_intrusion(dec, 48).mean()))
         try:
             s_dec, _ = score_variants(scorer, scorer.log_probs(dec), chain,
                                       variants)
@@ -259,18 +266,26 @@ def run_one(row, ref, scorer) -> dict | None:
         "native_minus_decoy": d_native - d_decoy,
         "min_dist_native": native_dist,
         "min_dist_decoy": float(np.mean(dists)) if dists else None,
+        "slots_native": float(foreign_intrusion(ctx, 48).mean()),
+        "slots_decoy": float(np.mean(slot_d)),
     }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--slot", action="store_true")
     ap.add_argument("--matched", action="store_true",
                     help="distance-matched decoy: removes the clash confound")
     args = ap.parse_args()
     global MATCHED, OUT
     MATCHED = args.matched
-    if MATCHED:
+    global SLOT
+    SLOT = args.slot
+    if SLOT:
+        MATCHED = True
+        OUT = OUT.with_name("decoy_control_slot.json")
+    elif MATCHED:
         OUT = OUT.with_name("decoy_control_matched.json")
     print(f"decoy mode: {'DISTANCE-MATCHED' if MATCHED else 'plain rotation'}")
 

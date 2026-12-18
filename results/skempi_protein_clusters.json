@@ -1,0 +1,506 @@
+{
+  "mpnn/interface/pdb": {
+    "mean": 0.18341098185291588,
+    "ci_low": 0.11512903074391412,
+    "ci_high": 0.2527356749421012,
+    "n": 44,
+    "n_clusters": 44
+  },
+  "mpnn/non_interface/pdb": {
+    "mean": 0.03467911908026896,
+    "ci_low": 0.011749867546058024,
+    "ci_high": 0.062226081032145816,
+    "n": 17,
+    "n_clusters": 17
+  },
+  "mpnn/paired/pdb": {
+    "mean": 0.07400710486853954,
+    "ci_low": 0.0040359679082811245,
+    "ci_high": 0.14782524805444483,
+    "n": 16,
+    "n_clusters": 16
+  },
+  "mpnn/interface/component": {
+    "mean": 0.18341098185291588,
+    "ci_low": 0.09889980759778731,
+    "ci_high": 0.2703512541699733,
+    "n": 44,
+    "n_clusters": 27
+  },
+  "mpnn/non_interface/component": {
+    "mean": 0.03467911908026896,
+    "ci_low": 0.010730197632362371,
+    "ci_high": 0.06623475912339748,
+    "n": 17,
+    "n_clusters": 13
+  },
+  "mpnn/paired/component": {
+    "mean": 0.07400710486853954,
+    "ci_low": 0.002815433793823202,
+    "ci_high": 0.15254234882560957,
+    "n": 16,
+    "n_clusters": 13
+  },
+  "mpnn/interface/target": {
+    "mean": 0.18341098185291588,
+    "ci_low": 0.10343806330609208,
+    "ci_high": 0.2617628124242243,
+    "n": 44,
+    "n_clusters": 36
+  },
+  "mpnn/non_interface/target": {
+    "mean": 0.03467911908026896,
+    "ci_low": 0.01107868515590092,
+    "ci_high": 0.062398251722414096,
+    "n": 17,
+    "n_clusters": 15
+  },
+  "mpnn/paired/target": {
+    "mean": 0.07400710486853954,
+    "ci_low": 0.0038832026520355402,
+    "ci_high": 0.14981270051673187,
+    "n": 16,
+    "n_clusters": 15
+  },
+  "mpnn/interface/family": {
+    "mean": 0.18341098185291588,
+    "ci_low": 0.08752377253384115,
+    "ci_high": 0.265845575067851,
+    "n": 44,
+    "n_clusters": 10
+  },
+  "mpnn/non_interface/family": {
+    "mean": 0.03467911908026896,
+    "ci_low": 0.008578977652877254,
+    "ci_high": 0.07377589852614617,
+    "n": 17,
+    "n_clusters": 6
+  },
+  "mpnn/paired/family": {
+    "mean": 0.07400710486853954,
+    "ci_low": 0.012215262296807907,
+    "ci_high": 0.17221597832967933,
+    "n": 16,
+    "n_clusters": 6
+  },
+  "esmif/interface/pdb": {
+    "mean": 0.1399564309532135,
+    "ci_low": 0.08817440359759479,
+    "ci_high": 0.19154262749569687,
+    "n": 44,
+    "n_clusters": 44
+  },
+  "esmif/non_interface/pdb": {
+    "mean": 0.028712846812584812,
+    "ci_low": -0.012811010923997853,
+    "ci_high": 0.07224535205250465,
+    "n": 17,
+    "n_clusters": 17
+  },
+  "esmif/paired/pdb": {
+    "mean": 0.10950366711289564,
+    "ci_low": -0.002358047431584693,
+    "ci_high": 0.2160928580931303,
+    "n": 16,
+    "n_clusters": 16
+  },
+  "esmif/interface/component": {
+    "mean": 0.1399564309532135,
+    "ci_low": 0.09192946963118565,
+    "ci_high": 0.18558281976071506,
+    "n": 44,
+    "n_clusters": 27
+  },
+  "esmif/non_interface/component": {
+    "mean": 0.028712846812584812,
+    "ci_low": -0.013265479263857693,
+    "ci_high": 0.074892255830861,
+    "n": 17,
+    "n_clusters": 13
+  },
+  "esmif/paired/component": {
+    "mean": 0.10950366711289564,
+    "ci_low": 0.016840253245988132,
+    "ci_high": 0.21272398176224278,
+    "n": 16,
+    "n_clusters": 13
+  },
+  "esmif/interface/target": {
+    "mean": 0.1399564309532135,
+    "ci_low": 0.08697666518629121,
+    "ci_high": 0.18718513310856866,
+    "n": 44,
+    "n_clusters": 36
+  },
+  "esmif/non_interface/target": {
+    "mean": 0.028712846812584812,
+    "ci_low": -0.01499178083910306,
+    "ci_high": 0.07150311463964953,
+    "n": 17,
+    "n_clusters": 15
+  },
+  "esmif/paired/target": {
+    "mean": 0.10950366711289564,
+    "ci_low": 0.014589671958762653,
+    "ci_high": 0.2059132421738786,
+    "n": 16,
+    "n_clusters": 15
+  },
+  "esmif/interface/family": {
+    "mean": 0.1399564309532135,
+    "ci_low": 0.09442795210855169,
+    "ci_high": 0.1680232596529176,
+    "n": 44,
+    "n_clusters": 10
+  },
+  "esmif/non_interface/family": {
+    "mean": 0.028712846812584812,
+    "ci_low": -0.013992370672547176,
+    "ci_high": 0.07350728872194869,
+    "n": 17,
+    "n_clusters": 6
+  },
+  "esmif/paired/family": {
+    "mean": 0.10950366711289564,
+    "ci_low": 0.0504372056340901,
+    "ci_high": 0.19382973383636146,
+    "n": 16,
+    "n_clusters": 6
+  },
+  "mif/interface/pdb": {
+    "mean": 0.07743822080209616,
+    "ci_low": 0.0067217392241735695,
+    "ci_high": 0.15192330530422074,
+    "n": 44,
+    "n_clusters": 44
+  },
+  "mif/non_interface/pdb": {
+    "mean": 0.023358091522018048,
+    "ci_low": -0.017761977891367988,
+    "ci_high": 0.06856136650655222,
+    "n": 17,
+    "n_clusters": 17
+  },
+  "mif/paired/pdb": {
+    "mean": -0.04550500761814391,
+    "ci_low": -0.14065536789934768,
+    "ci_high": 0.05259342825819391,
+    "n": 16,
+    "n_clusters": 16
+  },
+  "mif/interface/component": {
+    "mean": 0.07743822080209616,
+    "ci_low": -0.006759131824376667,
+    "ci_high": 0.17297599021953244,
+    "n": 44,
+    "n_clusters": 27
+  },
+  "mif/non_interface/component": {
+    "mean": 0.023358091522018048,
+    "ci_low": -0.023512789766412905,
+    "ci_high": 0.06991585002847014,
+    "n": 17,
+    "n_clusters": 13
+  },
+  "mif/paired/component": {
+    "mean": -0.04550500761814391,
+    "ci_low": -0.13850402990429814,
+    "ci_high": 0.06771422905320655,
+    "n": 16,
+    "n_clusters": 13
+  },
+  "mif/interface/target": {
+    "mean": 0.07743822080209616,
+    "ci_low": -0.012864684172046231,
+    "ci_high": 0.16977926630401655,
+    "n": 44,
+    "n_clusters": 36
+  },
+  "mif/non_interface/target": {
+    "mean": 0.023358091522018048,
+    "ci_low": -0.02233962202059896,
+    "ci_high": 0.07346543145571387,
+    "n": 17,
+    "n_clusters": 15
+  },
+  "mif/paired/target": {
+    "mean": -0.04550500761814391,
+    "ci_low": -0.1420880331655121,
+    "ci_high": 0.05605785020413176,
+    "n": 16,
+    "n_clusters": 15
+  },
+  "mif/interface/family": {
+    "mean": 0.07743822080209616,
+    "ci_low": -0.013360302730530932,
+    "ci_high": 0.15851450058646468,
+    "n": 44,
+    "n_clusters": 10
+  },
+  "mif/non_interface/family": {
+    "mean": 0.023358091522018048,
+    "ci_low": -0.0075302908511926244,
+    "ci_high": 0.04402430282895319,
+    "n": 17,
+    "n_clusters": 6
+  },
+  "mif/paired/family": {
+    "mean": -0.04550500761814391,
+    "ci_low": -0.16549476470587446,
+    "ci_high": 0.11001430450628914,
+    "n": 16,
+    "n_clusters": 6
+  },
+  "v002/interface/pdb": {
+    "mean": 0.2034444528332429,
+    "ci_low": 0.13189342305783222,
+    "ci_high": 0.2756659033780826,
+    "n": 44,
+    "n_clusters": 44
+  },
+  "v002/non_interface/pdb": {
+    "mean": 0.004084557384442358,
+    "ci_low": -0.02629211673333011,
+    "ci_high": 0.037791967113888755,
+    "n": 17,
+    "n_clusters": 17
+  },
+  "v002/paired/pdb": {
+    "mean": 0.13438811905113732,
+    "ci_low": 0.04753160285803247,
+    "ci_high": 0.22312237375017538,
+    "n": 16,
+    "n_clusters": 16
+  },
+  "v002/interface/component": {
+    "mean": 0.2034444528332429,
+    "ci_low": 0.11631408916854515,
+    "ci_high": 0.2928939509139623,
+    "n": 44,
+    "n_clusters": 27
+  },
+  "v002/non_interface/component": {
+    "mean": 0.004084557384442358,
+    "ci_low": -0.027338931943938636,
+    "ci_high": 0.0470484594087345,
+    "n": 17,
+    "n_clusters": 13
+  },
+  "v002/paired/component": {
+    "mean": 0.13438811905113732,
+    "ci_low": 0.047418653276682085,
+    "ci_high": 0.2385039876961899,
+    "n": 16,
+    "n_clusters": 13
+  },
+  "v002/interface/target": {
+    "mean": 0.2034444528332429,
+    "ci_low": 0.11742554380790396,
+    "ci_high": 0.28749559007355757,
+    "n": 44,
+    "n_clusters": 36
+  },
+  "v002/non_interface/target": {
+    "mean": 0.004084557384442358,
+    "ci_low": -0.03066830704929327,
+    "ci_high": 0.04411312419846996,
+    "n": 17,
+    "n_clusters": 15
+  },
+  "v002/paired/target": {
+    "mean": 0.13438811905113732,
+    "ci_low": 0.047641346507297753,
+    "ci_high": 0.23063562154022355,
+    "n": 16,
+    "n_clusters": 15
+  },
+  "v002/interface/family": {
+    "mean": 0.2034444528332429,
+    "ci_low": 0.09977951832176107,
+    "ci_high": 0.27832907261940865,
+    "n": 44,
+    "n_clusters": 10
+  },
+  "v002/non_interface/family": {
+    "mean": 0.004084557384442358,
+    "ci_low": -0.030622477704013547,
+    "ci_high": 0.06221112808951207,
+    "n": 17,
+    "n_clusters": 6
+  },
+  "v002/paired/family": {
+    "mean": 0.13438811905113732,
+    "ci_low": 0.04552150302475935,
+    "ci_high": 0.25347774406219953,
+    "n": 16,
+    "n_clusters": 6
+  },
+  "v030/interface/pdb": {
+    "mean": 0.17289782900068357,
+    "ci_low": 0.10027594991782769,
+    "ci_high": 0.2440729361458801,
+    "n": 44,
+    "n_clusters": 44
+  },
+  "v030/non_interface/pdb": {
+    "mean": -0.011245028210613383,
+    "ci_low": -0.04578303845497669,
+    "ci_high": 0.021426152398853857,
+    "n": 17,
+    "n_clusters": 17
+  },
+  "v030/paired/pdb": {
+    "mean": 0.1338197053159909,
+    "ci_low": 0.020950290811984667,
+    "ci_high": 0.2495802347723465,
+    "n": 16,
+    "n_clusters": 16
+  },
+  "v030/interface/component": {
+    "mean": 0.17289782900068357,
+    "ci_low": 0.08867237927881026,
+    "ci_high": 0.2555993639619017,
+    "n": 44,
+    "n_clusters": 27
+  },
+  "v030/non_interface/component": {
+    "mean": -0.011245028210613383,
+    "ci_low": -0.04733558999416761,
+    "ci_high": 0.01774862215873531,
+    "n": 17,
+    "n_clusters": 13
+  },
+  "v030/paired/component": {
+    "mean": 0.1338197053159909,
+    "ci_low": 0.016779927610274237,
+    "ci_high": 0.23827770335495713,
+    "n": 16,
+    "n_clusters": 13
+  },
+  "v030/interface/target": {
+    "mean": 0.17289782900068357,
+    "ci_low": 0.08483439680064712,
+    "ci_high": 0.2579970230694871,
+    "n": 44,
+    "n_clusters": 36
+  },
+  "v030/non_interface/target": {
+    "mean": -0.011245028210613383,
+    "ci_low": -0.04477416943101917,
+    "ci_high": 0.018445917025039733,
+    "n": 17,
+    "n_clusters": 15
+  },
+  "v030/paired/target": {
+    "mean": 0.1338197053159909,
+    "ci_low": 0.016903547813539546,
+    "ci_high": 0.2617626223398776,
+    "n": 16,
+    "n_clusters": 15
+  },
+  "v030/interface/family": {
+    "mean": 0.17289782900068357,
+    "ci_low": 0.11159394465062199,
+    "ci_high": 0.22148376752620266,
+    "n": 44,
+    "n_clusters": 10
+  },
+  "v030/non_interface/family": {
+    "mean": -0.011245028210613383,
+    "ci_low": -0.03635954438838211,
+    "ci_high": 0.02447928602375753,
+    "n": 17,
+    "n_clusters": 6
+  },
+  "v030/paired/family": {
+    "mean": 0.1338197053159909,
+    "ci_low": -0.02215357133434947,
+    "ci_high": 0.2462307023440615,
+    "n": 16,
+    "n_clusters": 6
+  },
+  "soluble/interface/pdb": {
+    "mean": 0.186309151950058,
+    "ci_low": 0.11465948284883744,
+    "ci_high": 0.260708749243139,
+    "n": 44,
+    "n_clusters": 44
+  },
+  "soluble/non_interface/pdb": {
+    "mean": 0.009995360029090992,
+    "ci_low": -0.008359709170352916,
+    "ci_high": 0.03052923415091252,
+    "n": 17,
+    "n_clusters": 17
+  },
+  "soluble/paired/pdb": {
+    "mean": 0.05386840071834367,
+    "ci_low": -0.03201731602142184,
+    "ci_high": 0.1409405855477269,
+    "n": 16,
+    "n_clusters": 16
+  },
+  "soluble/interface/component": {
+    "mean": 0.186309151950058,
+    "ci_low": 0.09163921318016714,
+    "ci_high": 0.2867842779817751,
+    "n": 44,
+    "n_clusters": 27
+  },
+  "soluble/non_interface/component": {
+    "mean": 0.009995360029090992,
+    "ci_low": -0.008470066735784714,
+    "ci_high": 0.030915046095588757,
+    "n": 17,
+    "n_clusters": 13
+  },
+  "soluble/paired/component": {
+    "mean": 0.05386840071834367,
+    "ci_low": -0.03628139764226252,
+    "ci_high": 0.16233963739546625,
+    "n": 16,
+    "n_clusters": 13
+  },
+  "soluble/interface/target": {
+    "mean": 0.186309151950058,
+    "ci_low": 0.09394827201609218,
+    "ci_high": 0.2777548640539495,
+    "n": 44,
+    "n_clusters": 36
+  },
+  "soluble/non_interface/target": {
+    "mean": 0.009995360029090992,
+    "ci_low": -0.008359615119194619,
+    "ci_high": 0.029733611316870828,
+    "n": 17,
+    "n_clusters": 15
+  },
+  "soluble/paired/target": {
+    "mean": 0.05386840071834367,
+    "ci_low": -0.038177280168753866,
+    "ci_high": 0.15148923775396753,
+    "n": 16,
+    "n_clusters": 15
+  },
+  "soluble/interface/family": {
+    "mean": 0.186309151950058,
+    "ci_low": 0.06721439023866481,
+    "ci_high": 0.2888666655941825,
+    "n": 44,
+    "n_clusters": 10
+  },
+  "soluble/non_interface/family": {
+    "mean": 0.009995360029090992,
+    "ci_low": -0.007549909360540723,
+    "ci_high": 0.04556093151338988,
+    "n": 17,
+    "n_clusters": 6
+  },
+  "soluble/paired/family": {
+    "mean": 0.05386840071834367,
+    "ci_low": -0.019057938739877905,
+    "ci_high": 0.1556212787170957,
+    "n": 16,
+    "n_clusters": 6
+  }
+}

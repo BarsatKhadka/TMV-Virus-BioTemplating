@@ -35,6 +35,7 @@ WEIGHTS = "v_48_020"
 REPO = "/root/ProteinMPNN"
 MODEL = "mpnn"
 K_OVERRIDE = None
+SLOT = False
 DECOY = False  # --decoy: also score distance-matched decoys (notes/eviction_decoy_skempi_plan.md)
 MIN_MUT = 20
 IFACE = {"COR", "SUP", "RIM"}
@@ -142,9 +143,15 @@ def run_complex(pdb: str, rows: pd.DataFrame, scorer) -> dict | None:
         s_dec = []
         if DECOY:
             from decoy_control import make_matched_decoy, min_heavy_distance
+            from asmctx.structure.knn import foreign_intrusion
+            if SLOT:
+                from decoy_slot_matched import make_slot_matched_decoy as make_matched_decoy
             nd = min_heavy_distance(cpx)
+            slots_n = float(foreign_intrusion(cpx, 48).mean()); slots_d = []
             for seed in (11, 22, 33):
-                lp_d = scorer.log_probs(make_matched_decoy(cpx, seed, nd))
+                dctx = make_matched_decoy(cpx, seed, nd)
+                slots_d.append(float(foreign_intrusion(dctx, 48).mean()))
+                lp_d = scorer.log_probs(dctx)
                 s_dec.append(np.array([scorer.score_mutation(lp_d, tgt_chain, m)
                                        for m in muts], dtype=float))
     except Exception as ex:
@@ -172,7 +179,8 @@ def run_complex(pdb: str, rows: pd.DataFrame, scorer) -> dict | None:
 
     allm = np.ones(len(y), bool)
     extra = ({"drho_interface_decoy": drho_decoy(np.isin(locs, list(IFACE))),
-              "decoy_min_dist": nd} if DECOY else {})
+              "decoy_min_dist": nd, "slots_native": slots_n,
+              "slots_decoy": float(np.mean(slots_d))} if DECOY else {})
     return dict(**extra, pdb=pdb, target_chain=target, n_mut=int(len(y)),
                 n_chains=len(asm.chain_ids),
                 n_interface=int(np.isin(locs, list(IFACE)).sum()),
@@ -259,6 +267,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=None)
     ap.add_argument("--model", choices=["mpnn", "esmif", "mif"], default="mpnn")
     ap.add_argument("--decoy", action="store_true")
+    ap.add_argument("--slot", action="store_true")
     ap.add_argument("--k", type=int, default=None,
                     help="override ProteinMPNN's neighbour budget (see "
                          "notes/k_sweep_plan.md)")
@@ -266,8 +275,9 @@ if __name__ == "__main__":
     WEIGHTS, REPO, MODEL = a.weights, a.repo, a.model
     K_OVERRIDE = a.k
     DECOY = a.decoy
+    SLOT = a.slot
     if DECOY and a.out is None:
-        OUT = Path("results/skempi_decoy.json")
+        OUT = Path("results/skempi_decoy_slot.json" if SLOT else "results/skempi_decoy.json")
     if a.out:
         OUT = Path(a.out)
     if a.out is None and MODEL in ("esmif", "mif"):
