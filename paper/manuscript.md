@@ -444,39 +444,52 @@ Prior evaluations of complex-conditioned inverse folding used heterocomplexes
 makes the leak impossible by construction. Every delta-rho in this paper does,
 so the main benchmark cannot be affected by it.
 
-### 3.9 A coordinate-only predictor of leak risk
+### 3.9 A coordinate-only red flag for leak risk
 
-The two extreme systems in §3.8 raise an operational question: can an assembly
-at risk of near-total copying be identified *before* paying for conditional
-scoring? It can, from coordinates alone. For each target position we find the
-nearest foreign CA and ask whether it is the homologous position of a symmetry
-copy - sequence-index offset 0 or ±1. Call that fraction `in_register`.
+The extreme systems in §3.8 raise an operational question: can an assembly at
+risk of near-total copying be identified *before* paying for conditional
+scoring? Partly. For each target position we find the nearest foreign CA and ask
+whether it is the homologous position of a symmetry copy - sequence-index offset
+0 or ±1. Call that fraction `in_register`.
 
-```
-9euu   in_register 0.984   dominant offset   0    leak +0.779
-8cg3   in_register 0.989   dominant offset   0    leak +0.820
-6sae   in_register 0.119   dominant offset  +1    leak +0.078
-5kua   in_register 0.000   dominant offset -24    leak +0.012
-(all 22 remaining systems: in_register <= 0.130, leak <= 0.118)
+A coordinate-only screen of 98 assemblies (no inference) found `in_register`
+> 0.5 in 6.1 % and > 0.8 in 4.1 %, with a median of 0.042: the regime is rare.
+Four screened systems had no measured leak, and were committed as a prospective
+test (prediction 7, frozen before measurement) with two clauses - that all four
+would exceed the largest low-register leak (+0.118), and that offset-0 systems
+would exceed offset-+1 systems.
 
-leak vs in_register            rho = +0.654   p = 0.0005
-leak vs offset concentration   rho = -0.170   p = 0.43
-```
+**Both clauses were falsified.**
 
-The relationship is bimodal rather than graded: exactly the two systems whose
-nearest foreign residue shares its sequence index show catastrophic leak, and
-every other system - including every other homomer - falls below +0.12. Offset
-*concentration* does not predict, so a rigid single-offset geometry is not
-sufficient; the offset must be zero. `in_register` costs seconds to compute and
-requires no inference, making it a practical pre-flight check: when it is high,
-conditional scoring largely transcribes rather than predicts.
+| pdb | in_register | offset | cond. recovery | leak |
+|-----|-------------|--------|----------------|------|
+| 8kf4 | 1.000 | 0 | **1.000** | **+0.853** |
+| 5app | 0.877 | +1 | 0.283 | +0.106 |
+| 3a5t | 0.786 | +1 | 0.645 | +0.355 |
+| 6x8o | 0.619 | 0 | 0.385 | +0.212 |
 
-This bears directly on the engineering motivation. TMV's helical symmetry places
-the nearest foreign residue at offset +1, giving `in_register` = 0.119 and a
-mid-range leak; the pilin filament `5kua` sits at offset -24. **Near-total
-copying is not a property of helical polymers** but of offset-zero in-register
-stacking, the amyloid-like case. The helical rise and twist that distinguish a
-virus from a fibril are what separate them here.
+`5app` fell 0.012 below the threshold, so the first clause fails on one of four.
+`3a5t` (offset +1) exceeded `6x8o` (offset 0), so the second fails outright: the
+model exploits a neighbour sequence that is locally rather than exactly aligned,
+which follows from its seeing the whole neighbour chain rather than one residue.
+
+What survives is narrower and still useful. `8kf4` returned **perfect sequence
+recovery - 1.000 at every position** - collapsing to 0.147 when the neighbour's
+sequence is permuted; with `8cg3` and `9euu` the top of the range is now 3 for 3
+(recovery 0.98-1.00, leak +0.78 to +0.85). Across all 28 measured systems,
+leak correlates with `in_register` at ρ = +0.783 (p < 0.0001), while offset
+concentration remains unrelated (ρ = +0.251, p = 0.20).
+
+**`in_register` is therefore a red flag, not a quantitative predictor.** Near
+1.0, conditional scoring is transcription and its numbers should be discarded.
+Between 0.6 and 0.9 the leak spans +0.106 to +0.355 with no usable ordering, and
+offset sign does not explain the spread. We do not redefine the diagnostic on
+offset-0 fraction, an amendment the pre-registration contemplated, because the
+second clause's failure is evidence against it.
+
+TMV sits at offset +1 with `in_register` = 0.119 and leaks +0.078; the pilin
+filament `5kua` is at offset −24. Near-total copying is not a property of
+helical polymers but of the top of this range, and neither sits there.
 
 ### 4.1 What this means for practice
 
