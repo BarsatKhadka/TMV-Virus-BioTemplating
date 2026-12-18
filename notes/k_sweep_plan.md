@@ -41,3 +41,21 @@ It does not isolate displacement: truncating the graph removes all neighbour
 information, so a monotone rise is also what simple loss of context predicts.
 Separating the two would need the amount of context held fixed while its
 composition changes.
+
+## Replication on ProteinGym — frozen before running
+
+The SKEMPI sweep above is one dataset. The same test is registered for the
+ProteinGym arm (the 40 analysed assays, `v_48_020`, unconditional), k = 16
+against the existing k = 48 results in `results/benchmark_combined.json`.
+
+> **Predicted:** interface Δρ at k = 16 is below that at k = 48, paired by assay,
+> cluster bootstrap seed 0, 20000 resamples.
+>
+> **Falsified if:** the paired difference (k48 − k16) has a negative point
+> estimate. A positive estimate whose interval includes zero is reported as
+> **underpowered, not as a replication**, and not as a failure.
+
+Power is stated in advance as low: the ProteinGym interface effect is +0.030
+against +0.183 on SKEMPI, so a difference between k values is a fraction of that
+on 32 clusters. A resolved result would be a genuine out-of-sample confirmation;
+an unresolved positive one would be uninformative and will be reported as such.
