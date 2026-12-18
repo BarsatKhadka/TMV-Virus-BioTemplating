@@ -27,6 +27,15 @@ subunit interfaces, where context can act at all, gives Δρ = +0.030
 [−0.003, +0.001]. The within-assay contrast between the two strata — the
 pre-registered primary endpoint — is +0.034 [+0.007, +0.064].
 
+**The pattern holds across two unrelated architectures.** On the same assays,
+ProteinMPNN gives an interface effect of +0.0347 [+0.0093, +0.0627] and ESM-IF1
++0.0357 [+0.0011, +0.0728], with the same global null and the same flat
+non-interface stratum. A capped-neighbour message-passing network and a
+GVP-transformer with global attention, trained on different data, agree to
+within 0.001. They do not, however, agree on *which* proteins benefit
+(per-assay ρ = +0.42, sign agreement 19/34), so the result is distributional
+rather than a per-protein prediction.
+
 Two pre-registered controls establish that this is a property of the assembly
 and not of the model's input statistics. Across 33 assays whose biological
 assembly is monomeric, Δρ is exactly zero. And when each neighbouring chain is
@@ -38,20 +47,20 @@ all held at native values, the benefit vanishes entirely (+0.0007
 presence of nearby backbone.
 
 The benefit is not uniform across assemblies. It is largest for assemblies of
-three to five subunits (+0.066 [+0.034, +0.101]) and absent, with a negative
-point estimate, for assemblies of six or more (−0.017 [−0.050, +0.014]). This
-reversal was predicted in advance from architecture: ProteinMPNN encodes each
-residue from a capped 48-neighbour graph, so residues from neighbouring chains
-necessarily displace the target's own structural context, and in a large
-assembly they displace more than they contribute.
+three to five subunits, and that stratum replicates across both models
+(+0.066 [+0.034, +0.101] and +0.063 [+0.022, +0.094]). For assemblies of six or
+more the two models disagree — ProteinMPNN −0.017 [−0.050, +0.014], ESM-IF1
++0.053 [−0.035, +0.153] — so the size dependence is model-dependent and we draw
+no conclusion about large assemblies.
 
 We further show that native sequence recovery, widely used as a proxy for model
 quality, does not forecast agreement with experiment: on one assay recovery
 improved by 6.8 % while Δρ fell by 0.049.
 
 For engineering applications on large helical assemblies — the case that
-motivated this work, tobacco mosaic virus coat protein — these results do not
-support using assembly-context scoring.
+motivated this work, tobacco mosaic virus coat protein — the evidence is
+inconclusive, and we recommend reporting candidates under multiple structural
+representations rather than committing to one.
 
 ---
 
@@ -235,25 +244,64 @@ of 61 such assays, exactly one has its own structure in an oligomeric
 assembly, because domains selected for independent folding resolve as monomers.
 It is reported as withdrawn, not as passed.
 
-### 3.3 The benefit reverses in large assemblies
+### 3.2c The result replicates in a second architecture
 
-| subunits | n | clusters | interface Δρ | 95 % CI |
-|----------|---|----------|--------------|---------|
-| 2 | 15 | 14 | +0.0239 | [−0.0142, +0.0717] |
-| 3–5 | 14 | 11 | **+0.0661** | **[+0.0341, +0.1012]** |
-| 6+ | 9 | 7 | −0.0165 | [−0.0504, +0.0142] |
+ESM-IF1, 36 assays, 30 clusters:
 
-Mechanism, stated before measurement: ProteinMPNN builds each residue's
-representation from its 48 nearest neighbours. Residues entering from other
-chains **evict** the target's own intra-chain neighbours — context is zero-sum.
-A neighbour's value is therefore its contacts per slot consumed, and in a large
-assembly incoming residues displace more own-chain structure than they
-contribute. On TMV, ~17 of 48 neighbour slots (35 %) are foreign at full shell.
+| stratum | ESM-IF1 | 95 % CI |
+|---------|---------|---------|
+| global | +0.0152 | [−0.0060, +0.0461] |
+| **interface** | **+0.0357** | **[+0.0011, +0.0728]** |
+| non-interface | −0.0019 | [−0.0090, +0.0047] |
+| **paired** | **+0.0282** | **[+0.0003, +0.0559]** |
 
-Supporting evidence under native sequence recovery (see §3.5 for why this is
-reported separately): across 47 single-neighbour additions in eight large
-assemblies, gain correlates with the added chain's contact density at
-ρ = +0.624, p = 2.8 × 10⁻⁶. Recovery is non-monotone in k for 6 of 8 systems.
+On the identical 36 assays, ProteinMPNN gives +0.0347 [+0.0093, +0.0627] and
+ESM-IF1 +0.0357 [+0.0011, +0.0728] at interfaces. The two models share no
+architecture, no training set and no inductive bias beyond operating on
+backbone coordinates: ProteinMPNN propagates messages over a capped
+48-neighbour graph, ESM-IF1 applies global attention over a GVP encoder. They
+agree to within 0.001, with matching global nulls and matching flat
+non-interface strata.
+
+**The models do not agree per assay.** Interface Δρ correlates between them at
+ρ = +0.422, with sign agreement in 19 of 34 assays — close to chance. The
+aggregate effect and its localisation to interfaces are reproducible; the
+identity of the proteins that benefit is not. No per-protein prediction is
+supported by this work.
+
+### 3.3 The benefit does not scale simply with assembly size
+
+Interface Δρ by the number of subunits in the biological assembly:
+
+| subunits | ProteinMPNN | ESM-IF1 |
+|----------|-------------|---------|
+| 2 | +0.0239 [−0.0142, +0.0717] | −0.0020 [−0.0361, +0.0408] |
+| **3–5** | **+0.0661** [+0.0341, +0.1012] | **+0.0627** [+0.0215, +0.0938] |
+| 6+ | −0.0165 [−0.0504, +0.0142] | +0.0530 [−0.0351, +0.1526] |
+
+The mid-size stratum replicates closely across both models and is resolved in
+each. **The large-assembly stratum does not replicate**: the point estimates
+have opposite signs, and although ESM-IF1's interval is wide (8 clusters) and
+spans zero, nothing here supports a general claim about assemblies of six or
+more subunits. We therefore report the size dependence as model-dependent and
+decline to interpret the 6+ stratum.
+
+This is a correction to our own prior expectation. A capacity argument predicts
+monotone decline with assembly size for ProteinMPNN specifically: it builds
+each residue's representation from 48 nearest neighbours, so residues from
+other chains **evict** intra-chain neighbours and context is zero-sum — on TMV,
+~17 of 48 slots (35 %) are foreign at full shell. That mechanism is a property
+of a capped neighbour graph and makes no prediction for ESM-IF1's global
+attention, which is consistent with the two models diverging precisely in the
+stratum where displacement should matter most. But a mechanism that explains a
+non-replication after the fact is a hypothesis, not a result, and we do not
+claim the 6+ finding.
+
+Supporting evidence under native sequence recovery, reported separately for the
+reason given in §3.5: across 47 single-neighbour additions in eight large
+assemblies, ProteinMPNN's gain correlates with the added chain's contact
+density at ρ = +0.624, p = 2.8 × 10⁻⁶, while ESM-IF1 gives ρ = +0.109,
+p = 0.47. The contact-density relationship is ProteinMPNN-specific.
 
 ### 3.4 Endpoint dependence
 
@@ -338,28 +386,41 @@ chains to improve a variant ranking should expect no global gain.
 
 ### 4.2 Implications for TMV biotemplating
 
-The application that motivated this study is unfavourable to the method. TMV
-coat protein is a 40-subunit helical polymer, in the size class where context
-shows no benefit, and the model that degrades most on its structural class is
-the one whose complex conditioning is most often used.
+TMV coat protein is a 40-subunit helical polymer, which places it in the one
+stratum where the two models disagree (§3.3). ProteinMPNN gives no benefit
+there; ESM-IF1 gives a positive but unresolved estimate. **The evidence does
+not settle whether assembly-context scoring helps for TMV**, and an earlier
+draft of this work overstated it as a clear negative on ProteinMPNN alone.
 
-We therefore score TMV candidates on the **isolated subunit**, report
-assembly-context scores alongside without preference, and state that this
-benchmark does not support preferring them. A null that redirects an
-application away from a method that would not have worked is a useful result.
+The defensible procedure is therefore to score TMV candidates under **multiple
+representations** — isolated subunit, minimal complex, assembly neighbourhood
+— and treat disagreement between them as a flag for experimental attention
+rather than as noise to be resolved by picking one. Where the representations
+agree, confidence is higher; where they disagree, the benchmark gives no
+grounds for preferring either.
+
+What the study does supply for TMV is narrower but sound: context changes
+predictions only at interfaces (§3.2), and TMV's coat protein is 48–63 %
+interface by rASA against 15–25 % typical, so representation choice affects an
+unusually large fraction of its residues. Whichever way it is resolved, it is
+not a detail for this system.
 
 ### 4.3 Limitations
 
-- **One model for the Δρ benchmark.** All of §3.1–3.4 and §3.7 is ProteinMPNN.
-  §3.6 shows the models diverge sharply under recovery, so none of it may be
-  stated as a property of inverse folding until the ESM-IF1 Δρ benchmark is
-  complete. **It is not.**
 - **Subgroup analyses are post hoc.** The interface contrast was
   pre-registered; size, endpoint and homomer/heteromer were examined after
   seeing the global null. Roughly ten such tests were run, so one false
-  positive is expected at 95 %. Only §3.3 carries independent weight, because
-  the mechanism predicted it before measurement. §3.3 and §3.4 require a
-  confirmatory run on held-out assays.
+  positive is expected at 95 %. The size reversal (§3.3) was additionally
+  predicted from architecture before measurement, but **failed to replicate in
+  the second model**, which is the outcome such a prediction is for. §3.3 and
+  §3.4 still require a confirmatory run on assays outside this pool.
+- **Aggregate, not per-protein.** The two models agree on the size and
+  localisation of the effect but correlate at only ρ = +0.42 per assay
+  (§3.2c). Nothing here predicts whether context will help a particular
+  protein.
+- **ESM-IF1 coverage is 36 of 40 assays.** The run was stopped by host memory
+  pressure at 63 of 70 candidate assays. Completed results are reported; the
+  remainder would change n by at most four.
 - Additive multi-mutant approximation, applied identically across contexts.
 - Author-assigned biological assemblies, unverified against ProtCAD.
 - Spearman against fitness conflates stability and function.
@@ -384,15 +445,17 @@ interface-specificity); isolated-domain control (withdrawn as untestable, 1 of
 61 usable); tests for the cluster bootstrap behind every interval in this
 paper; figures 1–5.
 
+**Also done:** ESM-IF1 Δρ benchmark (36/40 assays) — the main result replicates
+across architectures, removing what was the paper's first blocking limitation;
+figure 6.
+
 Remaining:
 
-1. **ESM-IF1 Δρ benchmark** across the 40 assays — still blocking for every
-   general claim. All Δρ results here are ProteinMPNN, and §3.6 shows the two
-   models diverge sharply under recovery.
-2. **Reproduce the leak measurement** with a saved artifact, across homomers
-   and heteromers (§3.8).
-3. **Confirmatory run** of the size and endpoint subgroup predictions
-   (predictions 3 and 4) on assays not used here. These cannot be tested on
-   the present pool and are not claimed as confirmed.
-4. Figure 6: the decoy control.
-5. SKEMPI 2.0 arm; TMV literature validation set; ProtCAD cross-check.
+1. **Reproduce the leak measurement** with a saved artifact, across homomers
+   and heteromers (§3.8). The design and its guard are validated; only the
+   measurement is missing.
+2. **Confirmatory run** of the endpoint prediction, and a properly powered test
+   of the size question now that it is known to be model-dependent. Neither can
+   be tested on the present pool.
+3. Complete the four outstanding ESM-IF1 assays.
+4. SKEMPI 2.0 arm; TMV literature validation set; ProtCAD cross-check.

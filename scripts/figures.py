@@ -364,6 +364,57 @@ def fig6(df_main):
     return stats
 
 
+# ---------------------------------------------------------------- figure 7
+def fig7(df_mpnn):
+    """Cross-model replication: the paper's strongest claim."""
+    path = RES / "benchmark_stratified_esmif.json"
+    if not path.exists():
+        print("fig7 skipped: no ESM-IF1 results")
+        return None
+    e = pd.DataFrame(json.load(open(path)))
+    shared = set(e.DMS_id) & set(df_mpnn.DMS_id)
+    m = df_mpnn[df_mpnn.DMS_id.isin(shared)]
+    e = e[e.DMS_id.isin(shared)]
+
+    strata = [("Global", "drho_global"),
+              ("Interface", "drho_interface"),
+              ("Non-interface", "drho_noninterface")]
+    fig, ax = plt.subplots(figsize=(5.8, 2.9))
+
+    for si, (lab, col) in enumerate(strata):
+        for off, (src, colour, name) in enumerate(
+                ((m, BLUE, "ProteinMPNN"), (e, ORANGE, "ESM-IF1"))):
+            s = boot(src[col], src.cluster)
+            if not s:
+                continue
+            y = si * 1.0 + (0.16 if off == 0 else -0.16)
+            resolved = s["ci_low"] > 0 or s["ci_high"] < 0
+            ax.plot([s["ci_low"], s["ci_high"]], [y, y], color=colour,
+                    linewidth=2, solid_capstyle="round",
+                    alpha=1.0 if resolved else 0.5,
+                    label=name if si == 0 else None)
+            ax.plot([s["mean"]], [y], "o", color=colour, markersize=7,
+                    markeredgecolor="white", markeredgewidth=1.3,
+                    alpha=1.0 if resolved else 0.5, zorder=3)
+            ax.text(s["ci_high"] + 0.004, y,
+                    f"{s['mean']:+.4f}" + ("  ✓" if resolved else ""),
+                    va="center", ha="left", fontsize=7, color=INK2)
+
+    ax.axvline(0, color=INK, linewidth=0.8)
+    ax.set_yticks(range(len(strata)))
+    ax.set_yticklabels([l for l, _ in strata], fontsize=8.5)
+    ax.invert_yaxis()
+    ax.set_xlabel(r"$\Delta\rho$  (assembly context $-$ isolated subunit)")
+    ax.set_xlim(-0.02, 0.105)
+    ax.set_title("Two unrelated architectures, the same answer", loc="left",
+                 color=INK)
+    ax.legend(loc="lower right", fontsize=7.5)
+    recess(ax)
+    fig.savefig(FIG / "fig7_cross_model.png")
+    plt.close(fig)
+    return len(shared)
+
+
 def main() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
     df = load_combined()
@@ -381,6 +432,9 @@ def main() -> None:
               f"[{st['ci_low']:+.4f},{st['ci_high']:+.4f}]")
     print("fig4 systems:", fig4())
     fig5()
+    n7 = fig7(df)
+    if n7:
+        print(f"fig7 cross-model: {n7} shared assays")
     s6 = fig6(df)
     if s6:
         print("fig6 decoy:")
