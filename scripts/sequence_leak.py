@@ -86,12 +86,12 @@ SYSTEMS = [
     ("5kua", "homomer"),
     ("5v6z", "homomer"),
     ("1gri", "homomer"),
-    ("8qa4", "homomer"),
-    ("7b67", "homomer"),
-    ("2g3o", "homomer"),
-    ("3bdn", "homomer"),
-    ("9euu", "homomer"),
-    ("8cg3", "homomer"),
+    # Heteromers are listed ahead of the remaining homomers on purpose. The
+    # run is repeatedly interrupted and resumed, and after the first
+    # interruption the set stood at 6 homomers to 3 heteromers. Continuing in
+    # the original order would have added six more homomers before any
+    # heteromer, worsening the imbalance the permutation test depends on.
+    # Balance first, then extend both arms.
     ("8xsf", "heteromer"),
     ("9mxd", "heteromer"),
     ("5ibp", "heteromer"),
@@ -101,6 +101,12 @@ SYSTEMS = [
     ("9r2q", "heteromer"),
     ("7vvb", "heteromer"),
     ("9pn5", "heteromer"),
+    ("8qa4", "homomer"),
+    ("7b67", "homomer"),
+    ("2g3o", "homomer"),
+    ("3bdn", "homomer"),
+    ("9euu", "homomer"),
+    ("8cg3", "homomer"),
 ]
 
 
