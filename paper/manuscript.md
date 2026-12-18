@@ -34,8 +34,14 @@ fitness assays, as pre-registered. Non-interface positions there are not flat
 (+0.035 [+0.012, +0.062]), so on a binding endpoint the effect is concentrated
 at interfaces rather than confined to them.
 
-**A second architecture reproduces the size of the effect but does not
-independently resolve it.** On the identical 40 assays, ProteinMPNN gives an
+**Both architectures resolve the effect where power suffices.** On SKEMPI,
+ProteinMPNN gives +0.183 [+0.115, +0.253] at interfaces and ESM-IF1 +0.140
+[+0.088, +0.192]; both exclude zero (§3.12). On the smaller fitness effect
+ESM-IF1 is underpowered rather than contradictory — its interval is in fact
+wider there, while the effect is five times smaller.
+
+**On the fitness arm alone, the second architecture reproduces the size of the
+effect but does not independently resolve it.** On the identical 40 assays, ProteinMPNN gives an
 interface effect of +0.0299 [+0.0050, +0.0567] and ESM-IF1 +0.0290 [−0.0025,
 +0.0626] — point estimates 0.0008 apart, with the same global null and the same
 flat non-interface stratum, but an ESM-IF1 interval that includes zero. A
@@ -254,6 +260,10 @@ assembly, because domains selected for independent folding resolve as monomers.
 It is reported as withdrawn, not as passed.
 
 ### 3.2c A second architecture agrees on the magnitude but not on significance
+
+> Resolved in §3.12: on the binding arm, where the effect is six times larger,
+> both architectures resolve it. The failure recorded below is underpowering,
+> not disagreement.
 
 ESM-IF1, all 40 assays, 33 clusters:
 
@@ -608,6 +618,48 @@ dataset-composition artifact would give.
 These are four weight sets of one architecture, sharing the capped 48-neighbour
 graph; none of this makes the effect architecture-independent.
 
+### 3.12 Both architectures resolve the effect where power suffices
+
+§3.2c withdrew the cross-architecture claim: on ProteinGym, ESM-IF1's interface
+interval was [−0.0025, +0.0626], with zero inside. Whether that was
+*disagreement* or *underpowering* is decidable on the binding arm, where the
+effect is six times larger. ESM-IF1 was therefore run over the identical 45
+SKEMPI complexes.
+
+| stratum | ProteinMPNN | ESM-IF1 |
+|---|---|---|
+| global | +0.1744 [+0.1148, +0.2364] | +0.1237 [+0.0742, +0.1707] |
+| **interface** | **+0.1834 [+0.1151, +0.2527]** | **+0.1400 [+0.0882, +0.1915]** |
+| non-interface | +0.0347 [+0.0117, +0.0622] | +0.0287 [−0.0128, +0.0722] |
+
+**Both interface intervals exclude zero**, on 44 clusters each. The point
+estimates differ by 0.0435 — wider than the 0.0008 agreement on ProteinGym, but
+both clearly positive with heavily overlapping intervals.
+
+The explanation is power, and it is measurable rather than assumed. ESM-IF1's
+interface interval is *wider* on SKEMPI than on ProteinGym (0.105 against
+0.065), so the model did not become better behaved; the effect is five times
+larger, and the ratio of effect to interval width rises from 0.45 to 1.38. A
+positive estimate with zero inside, on an effect a model cannot resolve, is what
+underpowering looks like.
+
+**The claim is therefore that the interface effect replicates across two
+unrelated architectures where statistical power suffices** — a capped-neighbour
+message-passing network and a GVP-transformer with global attention, sharing no
+training set. ProteinGym's own cross-architecture result is *not* restored:
+§3.2c stands as written, and the replication is demonstrated on the binding arm
+rather than recovered on the fitness arm.
+
+Two consequences follow. First, the non-interface signal that falsified
+prediction 8c is now one model configuration in five — ESM-IF1 is flat here, as
+are three of the four ProteinMPNN checkpoints (§3.11). Second, per-complex
+disagreement is confirmed architectural rather than a power artifact: interface
+Δρ correlates between architectures at ρ = +0.362 on SKEMPI against +0.393 on
+ProteinGym, essentially unchanged despite a five-fold larger effect and both
+arms resolving, while within-architecture checkpoint agreement is +0.690 to
++0.770. The models agree on the distribution and not on which protein, whatever
+the effect size.
+
 ### 4.1 What this means for practice
 
 Assembly context is not a free improvement. It helps interface residues
@@ -649,11 +701,11 @@ not a detail for this system.
   localisation of the effect but correlate at only ρ = +0.42 per assay
   (§3.2c). Nothing here predicts whether context will help a particular
   protein.
-- **The effect rests on ProteinMPNN.** ESM-IF1 reproduces its magnitude to
-  0.0008 but resolves nothing: every ESM-IF1 interval includes zero and its
-  paired endpoint is at chance (16/34). A third architecture, or a
-  better-powered ESM-IF1 arm, is needed before the effect can be called
-  architecture-independent.
+- **Architecture coverage is two models.** Both resolve the effect on the
+  binding arm (§3.12); on the fitness arm ESM-IF1 is underpowered. A third
+  architecture would strengthen this further, and none was available here that
+  takes assembly context (ESM-2 is sequence-only; MIF-ST, SaProt and ProstT5
+  each require a separate install and scoring path).
 - Additive multi-mutant approximation, applied identically across contexts.
 - Author-assigned biological assemblies, unverified against ProtCAD.
 - Spearman against fitness conflates stability and function.
