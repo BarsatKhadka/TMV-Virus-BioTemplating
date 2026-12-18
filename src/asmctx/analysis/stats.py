@@ -159,6 +159,46 @@ def cluster_bootstrap(
     }
 
 
+def cluster_bootstrap_values(
+    values: list[float],
+    clusters: list[str],
+    *,
+    n_boot: int = 5000,
+    seed: int = 0,
+) -> dict:
+    """Cluster bootstrap over already-computed per-assay statistics.
+
+    `cluster_bootstrap` requires every assay to share a context label, which
+    fails the moment assays have different neighbourhood sizes -- a 60-mer
+    capsid has 'asm:8' where a dimer has 'asm:1'. Comparing "each assay's
+    largest available neighbourhood" is the meaningful comparison, so the
+    per-assay value is computed first and resampled here.
+    """
+    rng = np.random.default_rng(seed)
+    v = np.asarray(values, dtype=float)
+    uniq = sorted(set(clusters))
+    by = {k: np.flatnonzero([c == k for c in clusters]) for k in uniq}
+
+    boots = np.empty(n_boot)
+    for b in range(n_boot):
+        pick = rng.choice(len(uniq), len(uniq), replace=True)
+        idx = np.concatenate([by[uniq[p]] for p in pick])
+        boots[b] = np.nanmean(v[idx])
+    lo, hi = np.nanpercentile(boots, [2.5, 97.5])
+    finite = v[np.isfinite(v)]
+    return {
+        "mean": float(np.nanmean(v)),
+        "median": float(np.nanmedian(v)),
+        "ci_low": float(lo),
+        "ci_high": float(hi),
+        "n": len(v),
+        "n_clusters": len(uniq),
+        "n_improved": int((finite > 0).sum()),
+        "n_worsened": int((finite < 0).sum()),
+        "n_unchanged": int((finite == 0).sum()),
+    }
+
+
 def stratified_drho(
     a: AssayScores,
     context: str,
