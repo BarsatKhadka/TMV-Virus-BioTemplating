@@ -59,6 +59,15 @@ from asmctx.types import ContextStructure  # noqa: E402
 MPNN_REPO = "/root/ProteinMPNN"
 OUT = Path("results/sequence_leak.json")
 
+# Measured cost: ProteinMPNN's conditional_probs runs one decoder pass per
+# target position, so a single decoding order costs ~17 s at k=1 and ~35 s at
+# k=2 on CPU. Three orders per scoring and two scrambles gives 9 orders per
+# system, ~2.5 min. Recovery averages over ~150 positions so decoding-order
+# noise largely cancels; `scrambled_spread` is reported so that can be checked
+# rather than assumed.
+N_ORDERS = 3
+SCRAMBLE_SEEDS = (1, 2)
+
 # (pdb, kind). Homomers carry the positional correspondence; heteromers are the
 # control where neighbour sequence cannot encode the answer by symmetry.
 SYSTEMS = [
@@ -144,9 +153,11 @@ def main() -> None:
             print(f"{pdb}: no contacting neighbour")
             continue
 
-        ctx = neighbourhood(asm, best, min(best_n, 4))
-        if ctx.n_residues > 2500:
-            ctx = neighbourhood(asm, best, 1)
+        # k=1 deliberately: one neighbour is the cleanest form of the test --
+        # a single identical copy in a homomer, a single partner in a
+        # heteromer -- and it is the only size at which the full
+        # true-versus-scrambled comparison is affordable on CPU.
+        ctx = neighbourhood(asm, best, 1)
         sub = subunit(asm, best)
         seq = ctx.target.seq
 
@@ -172,11 +183,12 @@ def main() -> None:
 
         r_uncond_sub = recovery(scorer.log_probs(sub).values, seq)
         r_uncond = recovery(scorer.log_probs(ctx).values, seq)
-        r_true = recovery(scorer.conditional_log_probs(ctx, n_orders=8).values, seq)
+        r_true = recovery(
+            scorer.conditional_log_probs(ctx, n_orders=N_ORDERS).values, seq)
 
         scr = [recovery(scorer.conditional_log_probs(
-                   scramble_neighbours(ctx, s), n_orders=8).values, seq)
-               for s in (1, 2, 3)]
+                   scramble_neighbours(ctx, s), n_orders=N_ORDERS).values, seq)
+               for s in SCRAMBLE_SEEDS]
         r_scram = float(np.mean(scr))
 
         row = {
