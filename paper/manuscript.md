@@ -724,6 +724,50 @@ not a detail for this system.
 - CPU only, which capped the number of decoding orders averaged in the
   conditional arm.
 
+### 3.13 Multiplicity, and why replication rather than correction is the answer
+
+This study reports **48 interval estimates**, of which **22 exclude zero**.
+Under a global null at 95 % coverage, about **2.4** would be expected to do so
+by chance. The body of findings is therefore not explicable as a multiplicity
+artifact; 22 is an order of magnitude beyond the null expectation.
+
+That argument covers the whole, not each part, and three qualifications follow.
+
+**The estimates are not independent.** Strata are nested within the same
+assays and complexes, architectures score the same structures, and checkpoints
+differ only in training noise. A Bonferroni-style correction assumes an
+independence that does not hold here and would be badly conservative; equally,
+the 2.4 figure above is a crude benchmark rather than a calibrated expectation.
+We report it because an uncorrected count of 22 significant intervals invites
+the question, and the honest answer is a comparison of magnitudes rather than a
+correction we cannot justify.
+
+**Specific marginal results remain vulnerable, and are discounted in the
+text.** The non-interface stratum that falsified prediction 8c
+(+0.0347 [+0.0117, +0.0622]) is one configuration in six once ESM-IF1, MIF and
+the four checkpoints are counted (§3.11, §3.12), and the paper does not treat
+it as evidence of a non-interface effect. The 8–12 Å distance band
+(+0.0669 [+0.0158, +0.1281]) was selected from four bands and is reported as
+locating the receptive-field boundary, not as an independent finding. Readers
+should treat any single resolved stratum in this paper as weaker than its
+interval alone suggests.
+
+**The primary claim is defended by replication, not by arithmetic.** The
+interface effect resolves on two datasets, two endpoints, three architectures
+with no shared training set, and four checkpoints of one architecture. These
+are not 48 shots at one hypothesis; they are repeated independent tests of the
+same hypothesis, and all but the underpowered ESM-IF1 fitness arm agree in sign
+and in rough magnitude. Multiplicity correction answers "could this have arisen
+by chance among many tests"; replication answers it better, and is what we rely
+on.
+
+**Pre-registration covers predictions 1–5** (`notes/preregistration.md`), whose
+multiplicity was accounted for when they were frozen. Predictions 6–8 were
+registered later, each before its data was scored, and are *not* part of that
+family: 7a and 7b were falsified, 8a and 8b confirmed, 8c falsified. Every
+stratum in §3.3, §3.5, §3.6 and §3.10's distance analysis is **exploratory**
+and is labelled as such where it appears.
+
 ## 5. Data and code
 
 All analysis code, committed with per-result notes recording what each
