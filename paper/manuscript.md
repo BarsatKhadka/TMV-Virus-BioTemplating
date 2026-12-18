@@ -711,6 +711,12 @@ rather than as noise to be resolved by picking one. Where the representations
 agree, confidence is higher; where they disagree, the benchmark gives no
 grounds for preferring either.
 
+§3.14 runs this procedure on `6sae`: 42–47 % of positions change their preferred
+residue across representations, concentrated at the 63 % of the chain that is
+interface, and 32 of them are flagged by both architectures and could ligate
+palladium. That is a list of positions for experimental attention, not a
+prediction of which variants work.
+
 What the study does supply for TMV is narrower but sound: context changes
 predictions only at interfaces (§3.2), and TMV's coat protein is 48–63 %
 interface by rASA against 15–25 % typical, so representation choice affects an
@@ -786,6 +792,58 @@ registered later, each before its data was scored, and are *not* part of that
 family: 7a and 7b were falsified, 8a and 8b confirmed, 8c falsified. Every
 stratum in §3.3, §3.5, §3.6 and §3.10's distance analysis is **exploratory**
 and is labelled as such where it appears.
+
+### 3.14 Applying the procedure to TMV coat protein
+
+§4.2 prescribes scoring TMV under several representations and treating
+disagreement as a flag. We ran it on `6sae` (40 chains; target chain with six
+contacting neighbours; 153 residues), with ProteinMPNN and MIF, in
+**unconditional mode only** — TMV is a homomer, and §3.8 shows that letting a
+model see neighbour sequence there lets it copy, worth +0.078 on this structure.
+Three representations were used: isolated subunit, the target with its single
+nearest neighbour, and the full neighbourhood. (`minimal()` as defined here —
+every contacting chain — equals the full neighbourhood for TMV, so a pair
+context supplies the genuinely intermediate case.)
+
+| | ProteinMPNN | MIF |
+|---|---|---|
+| interface positions (support/core/rim) | 96 of 153 (63 %) | 96 of 153 |
+| median rank correlation, subunit vs assembly, interface | +0.824 | +0.738 |
+| … non-interface | +0.971 | +0.961 |
+| positions where the three representations disagree on the best residue | 64 (42 %) | 72 (47 %) |
+
+Interface positions are more perturbed by context than non-interface ones in both
+models (one-sided Mann–Whitney p = 1.4×10⁻¹⁶ and 3.1×10⁻¹⁵), and the
+per-position sensitivity agrees between the architectures at ρ = +0.685 — far
+higher than their per-assay agreement in §3.2c, because the unit here is a
+residue within one structure.
+
+**What this does not show.** (i) The interface/non-interface contrast is close to
+definitional: the interface is defined by solvent exposure that changes on
+assembly, and §3.2 already showed that context moves predictions only there. This
+is that finding re-observed on TMV, not a new one. (ii) The 63 % interface
+fraction comes from the same rASA classifier as the 48–63 % in §4.2, so it
+confirms consistency and not independent agreement. (iii) It is **one protein
+and one structure**; the positions are spatially correlated and the p-values
+treat them as independent, so they overstate the evidence. (iv) Nothing here says
+which representation is *right* for TMV — §3.3 left that open and this does not
+close it.
+
+**A chemistry shift, with an honest status.** At interface positions the top
+residue moves from charged to hydrophobic more than the reverse (ProteinMPNN 13
+against 7; MIF 18 against 4), the direction expected if assembly context tells
+the model those positions are buried. No non-interface position moves that way in
+either model. Because non-interface positions barely change at all (above), this
+last observation is largely a consequence of (i), so we record it as a
+consistency check rather than a finding.
+
+**Candidate flags.** 32 positions have disagreeing representations in *both*
+architectures and a palladium-ligating residue (His, Cys, Asp, Glu, Met) among
+the preferred ones (`results/tmv_analysis.json`). These are positions where the
+choice of representation changes the prediction, which is the flag §4.2
+prescribes. They are **not** validated variants: no experimental or literature
+measurement supports any of them, the ligand set is a loose criterion that
+admits Asp and Glu, and the TMV literature check remains unbuilt.
 
 ## 5. Data and code
 
