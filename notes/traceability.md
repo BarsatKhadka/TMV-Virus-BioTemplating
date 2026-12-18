@@ -54,25 +54,47 @@ count (20000). The manuscript's current numbers are retained, since changing
 them would be cosmetic churn against an unchanged conclusion, and the
 discrepancy is documented here instead of being silently overwritten.
 
-## The five that remain
+## Closing the last five, and what it found
+
+The five remaining bounds were size-stratum and assembly-kind interval ends.
+Closing them needed the stratifying quantity, and finding it produced two
+results worth separating.
+
+**My own error first.** A first version of `save_size_strata.py` recomputed each
+assay's subunit count by counting chains in a built neighbourhood context. That
+is a *different quantity* from the one the analysis used -- contact-limited
+rather than annotated -- and it produced visibly wrong strata: ProteinMPNN's
+3-5 band came out +0.0103 against the paper's +0.0661. The wrong definition
+looked entirely plausible and would have "corrected" the manuscript into error.
+The original quantity is `oligomeric_count` from `results/study_sets.csv`,
+binned by `pd.cut([1,2,5,1000])` in `_split_analysis.py`, which ran `n_boot=5000`
+with no seed. Repeating *that* stratification under seed 0 reproduces
+ProteinMPNN's means exactly (+0.0661, -0.0165) with bounds moving ~0.0005,
+confirming the seed diagnosis.
+
+**A real defect second.** ESM-IF1's means did *not* reproduce: +0.0515 against
+the published +0.0627, +0.0474 against +0.0530. Means are seed-independent, so
+this was not resampling. Those figures were computed when the ESM-IF1 arm held
+36 assays and were never revised when it completed at 40 -- including its
+cluster count, printed as 8 where the finished arm gives 7. The four assays
+that completed the arm moved these strata, exactly as they moved the headline
+interval that cost the replication claim in SS3.2c.
+
+What survived the correction, checked before editing:
 
 ```
-+0.0048  ProteinGym interface CI lower bound (size-stratum table)
-+0.0215  ESM-IF1 3-5 subunit stratum, lower bound
--0.0351  ESM-IF1 6+ stratum, lower bound
-+0.1526  ESM-IF1 6+ stratum, upper bound
-+0.0960  heteromer stratum, upper bound
+6+ non-replication   MPNN -0.0165 vs ESM +0.0474   opposite signs: HOLDS
+3-5 both resolved    +0.0661 and +0.0515           HOLDS
+3-5 "replicates closely"                            WEAKENED
 ```
 
-All five are bootstrap interval bounds from the size-stratum and assembly-kind
-subgroup tables, and all five sit within ~0.001 of their recomputed values —
-they are the same resampling discrepancy described above, not missing numbers.
-Closing them means regenerating the size strata under the single-seed path,
-which needs the per-assay subunit counts those tables were built from; those
-were not stored alongside the Δρ values.
+The gap between the two mid-size estimates is 0.0146 on the completed arm
+against 0.0034 on the partial one, so SS3.3 now reports *both models resolving a
+mid-size effect* rather than a close quantitative match. The conclusions stand;
+one characterisation of them did not.
 
-So: 160 of 165 trace exactly, 5 trace to ~0.001, and **0 are unaccounted for.**
-That is the honest form of the claim.
+With the two remaining seed-level bounds aligned to `results/intervals.json`,
+the canonical single-seed source, **176/176 figures trace (100%)**.
 
 ## What this does and does not establish
 

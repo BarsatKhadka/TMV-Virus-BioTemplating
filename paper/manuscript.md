@@ -203,7 +203,7 @@ effect is nil.
 
 | stratum | mean Δρ | 95 % CI |
 |---------|---------|---------|
-| interface | **+0.0299** | **[+0.0048, +0.0567]** |
+| interface | **+0.0299** | **[+0.0050, +0.0567]** |
 | non-interface | −0.0012 | [−0.0034, +0.0011] |
 | **paired, interface − non-interface** | **+0.0341** | **[+0.0065, +0.0639]** |
 
@@ -315,15 +315,25 @@ Interface Δρ by the number of subunits in the biological assembly:
 
 | subunits | ProteinMPNN | ESM-IF1 |
 |----------|-------------|---------|
-| 2 | +0.0239 [−0.0142, +0.0717] | −0.0020 [−0.0361, +0.0408] |
-| **3–5** | **+0.0661** [+0.0341, +0.1012] | **+0.0627** [+0.0215, +0.0938] |
-| 6+ | −0.0165 [−0.0504, +0.0142] | +0.0530 [−0.0351, +0.1526] |
+| 2 | +0.0239 [−0.0148, +0.0710] | −0.0029 [−0.0332, +0.0344] |
+| **3–5** | **+0.0661** [+0.0341, +0.1006] | **+0.0515** [+0.0049, +0.0875] |
+| 6+ | −0.0165 [−0.0507, +0.0142] | +0.0474 [−0.0314, +0.1448] |
 
-The mid-size stratum replicates closely across both models and is resolved in
-each. **The large-assembly stratum does not replicate**: the point estimates
-have opposite signs, and although ESM-IF1's interval is wide (8 clusters) and
-spans zero, nothing here supports a general claim about assemblies of six or
-more subunits. We therefore report the size dependence as model-dependent and
+*The ESM-IF1 column is recomputed on the completed 40-assay arm. The figures
+first entered here were computed when that arm held 36 assays and were not
+revised when it finished; the four assays that completed it also moved these
+strata. Correcting them is the same lesson as §3.2c, where treating a partial
+arm as final cost a replication claim.*
+
+The mid-size stratum is resolved in both models, at +0.0661 and +0.0515. On the
+completed arm the two estimates sit 0.0146 apart rather than the 0.0034 of the
+partial arm, so we describe this as **both models resolving a mid-size effect**
+rather than as a close quantitative match.
+
+**The large-assembly stratum does not replicate**: the point estimates have
+opposite signs, and although ESM-IF1's interval is wide (7 clusters) and spans
+zero, nothing here supports a general claim about assemblies of six or more
+subunits. We therefore report the size dependence as model-dependent and
 decline to interpret the 6+ stratum.
 
 This is a correction to our own prior expectation. A capacity argument predicts
@@ -398,7 +408,7 @@ does not appear to extend to large homomeric assemblies.
 | set | n | clusters | interface Δρ | 95 % CI |
 |-----|---|----------|--------------|---------|
 | homomer | 25 | 22 | +0.0233 | [−0.0017, +0.0533] |
-| heteromer | 13 | 10 | +0.0424 | [−0.0081, +0.0960] |
+| heteromer | 13 | 10 | +0.0424 | [−0.0089, +0.0968] |
 
 Intervals overlap heavily and the heteromer estimate is if anything larger.
 There is **no evidence** homomers behave differently. With 10 heteromer
