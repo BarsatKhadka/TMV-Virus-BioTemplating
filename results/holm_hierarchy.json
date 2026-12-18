@@ -1,0 +1,32 @@
+{
+  "A1 ProteinGym MPNN paired": {
+    "p_raw": 0.010414947925260374,
+    "n_clusters": 29,
+    "mean": 0.03832457832529447,
+    "p_holm": 0.03124484377578112
+  },
+  "A2 SKEMPI MPNN interface": {
+    "p_raw": 5.4999725001374995e-05,
+    "n_clusters": 27,
+    "mean": 0.1813613030216317,
+    "p_holm": 0.00024999875000625
+  },
+  "B1 ProteinGym ESM-IF1 paired": {
+    "p_raw": 0.13318933405332972,
+    "n_clusters": 29,
+    "mean": 0.02165595490853135,
+    "p_holm": 0.20886895565522173
+  },
+  "B2 SKEMPI ESM-IF1 interface": {
+    "p_raw": 4.9999750001249995e-05,
+    "n_clusters": 27,
+    "mean": 0.1378354463605163,
+    "p_holm": 0.00024999875000625
+  },
+  "B3 SKEMPI MIF interface": {
+    "p_raw": 0.10443447782761087,
+    "n_clusters": 27,
+    "mean": 0.06488517507956221,
+    "p_holm": 0.20886895565522173
+  }
+}

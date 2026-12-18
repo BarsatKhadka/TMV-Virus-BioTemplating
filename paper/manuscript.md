@@ -846,8 +846,26 @@ variant all remain resolved but are not independent of the default.
 
 This study reports **84 interval estimates**, of which **50 exclude zero**.
 Under a global null at 95 % coverage, about **4.2** would be expected to do so
-by chance. The body of findings is therefore not explicable as a multiplicity
-artifact; 50 is an order of magnitude beyond the null expectation.
+by chance. **That comparison is not a valid argument and is superseded by the
+hierarchy below** (`notes/adversarial_review.md` H5): 17 of the 50 are baseline-predictor
+intervals that do not test this paper's hypothesis, 16 re-score the same SKEMPI complexes
+under different configurations, and the count of intervals excluding zero is clumped
+rather than independent, so 50 against 4.2 is not evidence. It is kept only so the
+correction is visible.
+
+**A declared hierarchy with a Holm correction** (declared after the results existed, so
+a corrected framing and not a pre-registration; `scripts/holm_hierarchy.py`,
+`results/holm_hierarchy.json`). Cluster-level sign-flip permutation tests, Holm-adjusted
+over five tests. Tier A: ProteinGym ProteinMPNN paired contrast (29 clusters) raw
+p = 0.0104, Holm p = 0.0312, **survives**; SKEMPI ProteinMPNN interface (27
+protein-level clusters) raw p = 0.00005, Holm p = 0.00025, **survives**. Tier B:
+SKEMPI ESM-IF1 interface raw 0.00005, Holm 0.00025, **survives**; ProteinGym ESM-IF1
+paired raw 0.133, Holm 0.209, does not; SKEMPI MIF interface raw 0.104, Holm 0.209, does
+not. The ProteinMPNN claims and ESM-IF1 on SKEMPI therefore survive a correction for
+five tests; the ProteinGym ESM-IF1 and the MIF results do not. Means of cluster means
+differ slightly from the assay-weighted means quoted elsewhere (for example +0.0383
+against +0.0341 for the ProteinGym paired contrast). Not corrected for: the unplanned
+enlargement of the primary set (§3.7), which a sign-flip test cannot repair.
 
 That argument covers the whole, not each part, and three qualifications follow.
 
