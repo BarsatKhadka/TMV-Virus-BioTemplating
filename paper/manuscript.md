@@ -45,8 +45,10 @@ times smaller.
 ProteinMPNN at k = 16 instead of 48 removes most of it: interface Δρ falls from
 +0.183 to +0.085 on SKEMPI (paired difference +0.099 [+0.028, +0.170]) and from
 +0.030 to +0.004 on ProteinGym (+0.026 [+0.003, +0.052]), a prediction frozen
-before either run (§3.15). This does not separate eviction of a residue's own
-neighbours from simply seeing less context.
+before either run (§3.15). The sweep itself does not separate eviction of a
+residue's own neighbours from simply seeing less context; the decoy control
+(an existing result, read post hoc) bounds any eviction cost on the fitness arm at
+about 0.003 in ρ.
 
 **On the fitness arm alone, the second architecture reproduces the size of the
 effect but does not independently resolve it.** On the identical 40 assays, ProteinMPNN gives an
@@ -755,7 +757,8 @@ not a detail for this system.
   corroborated subset, but 31 structures remain unverified by any independent method.
 - **The neighbour-budget result does not isolate displacement** (§3.15): the sweep
   is confirmed on both datasets, but truncating the graph removes all neighbour information, and k below
-  the trained value is off-distribution.
+  the trained value is off-distribution. The decoy control bounds the eviction cost
+  on the fitness arm only (post hoc); no decoy run exists for SKEMPI.
 - **The TMV application is one structure** (§3.14). Its positions are spatially
   correlated, the candidate flags have no experimental or literature support, and the
   the one literature check run contains no disruptive mutants and was falsified
@@ -943,6 +946,25 @@ not do. (iii) The 24-versus-48 difference also excludes zero, but 32-versus-48
 (+0.0337 [−0.0107, +0.0723]) does not, so the data place the benefit of the
 last 16 neighbours at somewhere between nothing and a modest amount.
 
+**What the decoy control already says about eviction (post hoc, not registered).**
+The matched decoys (§3.2) hold the amount of context fixed — the same residue
+count, composition and contact distance — and displace a residue's own-chain
+neighbours exactly as much as the native neighbours do, while carrying no correct
+interface information. If eviction were a real cost, decoy contexts should score
+*below* the isolated subunit. They do not: decoy-minus-subunit interface Δρ is
++0.0007 [−0.0032, +0.0046] (36 assays, 31 clusters; 19 below zero, 14 above, 3
+unchanged), recomputed from `results/decoy_control_matched.json` and matching the
+interval in §3.2. The lower bound bounds any displacement cost on this arm at
+about 0.003 in ρ, roughly a twelfth of the native benefit (+0.0386). On this arm
+the benefit therefore looks like information that needs the correct face, not like
+a budget that foreign residues spend at the expense of the target's own chain.
+Caveats: a decoy is not an uninformative input (spurious but plausible contacts
+could offset a real cost), the test is on the ProteinGym arm only, and it was read
+off an existing result after the k-sweep, not frozen beforehand. It also sits
+awkwardly with the capacity argument in §3.4, which predicted a zero-sum
+cost; that argument is weakened, not refuted, because the SKEMPI arm has no
+decoy run.
+
 ### 3.16 Dependence on how the assembly was assigned
 
 The study uses deposited biological assemblies. ProtCAD, which we had planned to
@@ -1073,6 +1095,8 @@ Remaining:
    mutations that break the rod. The 35 candidate positions have no experimental
    support.
 
-5. **Separating eviction from truncation** (§3.15): holding the amount of context
+5. **Separating eviction from truncation** (§3.15). Partly addressed post hoc by the
+   decoy control (eviction cost ≤ ~0.003 on the fitness arm); a registered
+   version, and a decoy run on SKEMPI, are still needed. The design is: holding the amount of context
    fixed while changing its composition, which the neighbour-budget sweep does not
    do.
