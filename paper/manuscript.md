@@ -421,6 +421,40 @@ Prior evaluations of complex-conditioned inverse folding used heterocomplexes
 makes the leak impossible by construction. Every delta-rho in this paper does,
 so the main benchmark cannot be affected by it.
 
+### 3.9 A coordinate-only predictor of leak risk
+
+The two extreme systems in §3.8 raise an operational question: can an assembly
+at risk of near-total copying be identified *before* paying for conditional
+scoring? It can, from coordinates alone. For each target position we find the
+nearest foreign CA and ask whether it is the homologous position of a symmetry
+copy - sequence-index offset 0 or ±1. Call that fraction `in_register`.
+
+```
+9euu   in_register 0.984   dominant offset   0    leak +0.779
+8cg3   in_register 0.989   dominant offset   0    leak +0.820
+6sae   in_register 0.119   dominant offset  +1    leak +0.078
+5kua   in_register 0.000   dominant offset -24    leak +0.012
+(all 22 remaining systems: in_register <= 0.130, leak <= 0.118)
+
+leak vs in_register            rho = +0.654   p = 0.0005
+leak vs offset concentration   rho = -0.170   p = 0.43
+```
+
+The relationship is bimodal rather than graded: exactly the two systems whose
+nearest foreign residue shares its sequence index show catastrophic leak, and
+every other system - including every other homomer - falls below +0.12. Offset
+*concentration* does not predict, so a rigid single-offset geometry is not
+sufficient; the offset must be zero. `in_register` costs seconds to compute and
+requires no inference, making it a practical pre-flight check: when it is high,
+conditional scoring largely transcribes rather than predicts.
+
+This bears directly on the engineering motivation. TMV's helical symmetry places
+the nearest foreign residue at offset +1, giving `in_register` = 0.119 and a
+mid-range leak; the pilin filament `5kua` sits at offset -24. **Near-total
+copying is not a property of helical polymers** but of offset-zero in-register
+stacking, the amyloid-like case. The helical rise and twist that distinguish a
+virus from a fibril are what separate them here.
+
 ### 4.1 What this means for practice
 
 Assembly context is not a free improvement. It helps interface residues
