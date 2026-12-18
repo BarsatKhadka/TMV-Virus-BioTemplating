@@ -21,3 +21,13 @@ Frozen reading: the models add information beyond the heuristic only if overlap 
 outcome is reported: high overlap means set 1 is explained by chemistry and is
 retitled "burial-chemistry candidates"; low overlap means the models carry
 additional signal, which is still unvalidated.
+
+## Result (appended after the run)
+ρ(h, model disruption score) = +0.083 [−0.034, +0.200]. Top-95 by h shares 31/95
+(0.326) with set 1 against 3.1 expected by chance (hypergeometric p ≈ 1e-24); set 1's
+median h percentile is 0.925. By the frozen rule (overlap < 80 % and ρ < 0.8) the
+models carry information beyond the burial-hydrophobicity heuristic, but the
+heuristic accounts for roughly a third of set 1 and set 1 sits in the top ~8 % of it,
+so "chemically coherent" stands. Caveat: h is zero at every non-interface position,
+which produces many ties and makes the all-mutation ρ a weak summary; the overlap is
+the more informative number. Still unvalidated experimentally.

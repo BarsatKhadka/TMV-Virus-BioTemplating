@@ -1086,6 +1086,16 @@ charge there; the assembled context does not. The decoy control removes little:
 it is a mutant the sources report as assembly-retaining, so for this rule it is a
 false positive; E50Q, E50R and D77R are not in the set.
 
+**Does a no-model rule reproduce set 1?** Registered in
+`notes/tmv_heuristic_baseline_plan.md`. A burial-times-hydropathy heuristic (gain in
+buried area on assembly times the drop in Kyte–Doolittle hydropathy) shares 31 of its
+top 95 with set 1 (0.326), against 3.1 expected by chance (hypergeometric p ≈ 1e-24),
+and set 1 sits at a median heuristic percentile of 0.925. The rank correlation between
+the heuristic and the model disruption score over all mutations is +0.083
+[−0.034, +0.200], weak partly because the heuristic is zero at every non-interface
+position. By the frozen rule the models therefore carry information beyond that
+heuristic, but burial chemistry accounts for roughly a third of the set.
+
 **Set 2, assembly preservation** (s > 0 in all three representations, both models): 99
 mutations at 35 positions, none of them in set 1 (as the definitions require).
 
