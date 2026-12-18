@@ -1,0 +1,335 @@
+# Assembly context in structure-based mutation-effect prediction is a position-specific effect, not a global one
+
+Barsat Khadka, Aryan Adhikari
+
+**Status: draft. Every number below is traceable to a committed artifact in
+`results/`. Sections marked PENDING have no data yet and must not be written
+up until they do.**
+
+---
+
+## Abstract
+
+Structure-based mutation-effect predictors are increasingly applied to
+proteins that function as oligomers, which raises a practical question with no
+settled answer: how much of the surrounding assembly should the model be shown?
+We benchmark two frozen inverse-folding models, ProteinMPNN and ESM-IF1, across
+three structural representations — the isolated subunit, a minimal complex, and
+an assembly neighbourhood — against 40 deep mutational scanning assays from
+ProteinGym, holding the target chain's coordinates bit-identical across
+representations.
+
+Averaged over assays, adding assembly context does not improve agreement with
+experiment (mean Δρ = +0.005, 95 % CI [−0.002, +0.013], 33 protein clusters).
+This global null is not an absence of effect. Restricting to residues at
+subunit interfaces, where context can act at all, gives Δρ = +0.030
+[+0.005, +0.057], while non-interface residues are flat at −0.001
+[−0.003, +0.001]. The within-assay contrast between the two strata — the
+pre-registered primary endpoint — is +0.034 [+0.007, +0.064].
+
+The benefit is not uniform across assemblies. It is largest for assemblies of
+three to five subunits (+0.066 [+0.034, +0.101]) and absent, with a negative
+point estimate, for assemblies of six or more (−0.017 [−0.050, +0.014]). This
+reversal was predicted in advance from architecture: ProteinMPNN encodes each
+residue from a capped 48-neighbour graph, so residues from neighbouring chains
+necessarily displace the target's own structural context, and in a large
+assembly they displace more than they contribute.
+
+We further show that native sequence recovery, widely used as a proxy for model
+quality, does not forecast agreement with experiment: on one assay recovery
+improved by 6.8 % while Δρ fell by 0.049.
+
+For engineering applications on large helical assemblies — the case that
+motivated this work, tobacco mosaic virus coat protein — these results do not
+support using assembly-context scoring.
+
+---
+
+## 1. Introduction
+
+[TO WRITE — framing from the proposal, unchanged per supervisor approval.
+Must cite: Dauparas 2022 (ProteinMPNN), Hsu 2022 (ESM-IF1), Shanker 2023
+(complex-conditioned inverse folding), Notin 2023 (ProteinGym), Jankauskaite
+2019 (SKEMPI 2.0), Levy 2010 (interface classification), Tien 2013 (max ASA),
+Weis 2019 (TMV 6SAE/6SAG).]
+
+The specific gap: prior evaluations of complex-conditioned inverse folding used
+heterocomplexes. Homo-oligomers, where every neighbouring subunit carries the
+identical residue at the homologous position, are unexamined — and they are
+common among engineering targets.
+
+## 2. Methods
+
+### 2.1 The invariant that makes the comparison valid
+
+Every context representation derived from one parent assembly shares a
+**bit-identical** target chain: same coordinates, same sequence, same residue
+order. Context builders reuse the target `Chain` object by reference rather
+than rebuilding it (`structure/context.py`), and a sha256 fingerprint over
+sequence, coordinates, residue numbers and insertion codes is asserted equal
+across representations in the test suite.
+
+This matters because the quantity of interest, Δρ, is a difference between two
+scorings of the same residues. Any coordinate perturbation between
+representations would appear as signal. For the same reason we do **not** route
+structures through a PDB round-trip (which truncates coordinates to three
+decimals) and we build model input tensors directly rather than via
+`tied_featurize`, whose chain-key handling is incompatible with the symmetry-copy
+labels (`A`, `A_2`, …) that biological assemblies require.
+
+### 2.2 Models
+
+ProteinMPNN `v_48_020`, used through `unconditional_probs`, which zeroes the
+sequence embedding so scores depend on backbone geometry alone. ESM-IF1
+(142 M parameters), whose encoder is coordinate-only by construction. Both
+frozen; no fine-tuning. Determinism was verified: repeated ProteinMPNN scoring
+of identical input differs by max |Δ| = 0.000e+00.
+
+A separate sequence-visible arm uses ProteinMPNN's `conditional_probs`, which
+forces each target position to decode last and therefore returns
+p(s_i | s_−i, X) with neighbour sequence revealed. Before use we verified
+empirically that a position cannot see its own residue: mutating only position
+i changed the distribution at i by 0.000e+00 while changing it elsewhere by
+1.116 nats. Both halves of that check matter — the first establishes the
+conditional is honest, the second that sequence is genuinely being read.
+
+### 2.3 Structural representations
+
+`subunit` (target alone), `minimal` (target plus chains making ≥1 contact), and
+`neighbourhood(k)` (target plus the k nearest contacting chains, ranked by
+minimum Cα–Cα distance, not chain identifier). Contact is Cα–Cα within 10 Å, a
+backbone proxy adopted deliberately because both models see backbone only.
+
+### 2.4 Interface classification
+
+Per-residue relative accessible surface area computed alone and in complex
+(Shrake–Rupley, `vdw_radii="Single"`, 200 points), normalised by Tien et al.
+(2013) theoretical maxima, classified per Levy (2010) into interior, surface,
+support, core and rim. Interface = support ∪ core ∪ rim. A variant's stratum is
+the most interface-like class among its mutated positions, since context can
+act on the variant if any of its substitutions touches an interface.
+
+Validation: foreign-residue intrusion into the 48-neighbour graph correlates
+with buried rASA at r = +0.716, and rises monotonically across categories
+(interior 6.20 < surface 8.97 < support 12.39 < core 19.64 < rim 22.45 foreign
+neighbours). The geometric and the solvent-accessibility definitions of
+"interface" agree.
+
+### 2.5 Assay mapping and curation
+
+Each assay's target sequence is aligned to the structure chain (BLOSUM62,
+gap −10/−1, no terminal penalty) and every variant's wild-type identity is
+asserted against the structure. Mismatches raise rather than warn.
+
+This assertion caught a substantial curation error. Eleven of 49 initially
+assigned homomer assays are Tsuboyama et al. (2023) **isolated-domain**
+constructs of 37–72 residues mapped onto full-length oligomers; coverage ratios
+exposed them (UBR5_HUMAN 48.3×). The experimental construct determines the
+valid representation:
+
+> A context representation is valid only if the assembly it depicts existed in
+> the experiment.
+
+Filters: isolated-domain series routed to controls, coverage > 1.5 rejected
+(structure dwarfs construct), coverage < 0.70 rejected. The curated primary
+homomer set is **28 assays** — independently reproducing the count reported in
+our proposal's preliminary analysis, now with per-row provenance. Assays are
+additionally excluded at scoring time for alignment identity < 0.90 or < 50 %
+of variants mappable; exclusions are recorded with reasons, never silent.
+
+### 2.6 Statistics
+
+Spearman ρ between predicted log-likelihood and measured effect. Δρ = ρ_context
+− ρ_subunit, paired within assay on shared resampled indices. Confidence
+intervals from a **cluster bootstrap resampling proteins, not assays** (keyed
+on UniProt accession), because several assays share a protein. We report no
+p-values against a no-effect null; the interval is the inference.
+
+The stratified endpoint was specified before data were scored, together with a
+simulation test — committed and passing — in which a genuine interface effect
+present in 10 % of positions vanishes globally and reappears within the
+stratum. That test is the reason a global null was not read as an absent
+effect.
+
+## 3. Results
+
+### 3.1 Assembly context does not help on average
+
+40 assays, 33 clusters, ProteinMPNN at each assay's largest available
+neighbourhood:
+
+| | mean Δρ | 95 % CI |
+|---|---|---|
+| global | +0.0049 | [−0.0021, +0.0128] |
+
+22 assays improved, 15 worsened, 3 unchanged. Against baseline ρ of 0.2–0.5 the
+effect is nil.
+
+### 3.2 The null is dilution; the effect is at interfaces
+
+| stratum | mean Δρ | 95 % CI |
+|---------|---------|---------|
+| interface | **+0.0299** | **[+0.0048, +0.0567]** |
+| non-interface | −0.0012 | [−0.0034, +0.0011] |
+| **paired, interface − non-interface** | **+0.0341** | **[+0.0065, +0.0639]** |
+
+The paired row is the primary endpoint. Being computed within assay, it is
+immune to any assay-level confound — protein, endpoint, variant count and
+dynamic range are held fixed by construction. The flat non-interface stratum is
+the control: context does nothing where it should do nothing, so the pipeline
+is not manufacturing effects.
+
+### 3.3 The benefit reverses in large assemblies
+
+| subunits | n | clusters | interface Δρ | 95 % CI |
+|----------|---|----------|--------------|---------|
+| 2 | 15 | 14 | +0.0239 | [−0.0142, +0.0717] |
+| 3–5 | 14 | 11 | **+0.0661** | **[+0.0341, +0.1012]** |
+| 6+ | 9 | 7 | −0.0165 | [−0.0504, +0.0142] |
+
+Mechanism, stated before measurement: ProteinMPNN builds each residue's
+representation from its 48 nearest neighbours. Residues entering from other
+chains **evict** the target's own intra-chain neighbours — context is zero-sum.
+A neighbour's value is therefore its contacts per slot consumed, and in a large
+assembly incoming residues displace more own-chain structure than they
+contribute. On TMV, ~17 of 48 neighbour slots (35 %) are foreign at full shell.
+
+Supporting evidence under native sequence recovery (see §3.5 for why this is
+reported separately): across 47 single-neighbour additions in eight large
+assemblies, gain correlates with the added chain's contact density at
+ρ = +0.624, p = 2.8 × 10⁻⁶. Recovery is non-monotone in k for 6 of 8 systems.
+
+### 3.4 Endpoint dependence
+
+| endpoint | n | clusters | interface Δρ | 95 % CI |
+|----------|---|----------|--------------|---------|
+| Activity | 15 | 14 | **+0.0482** | **[+0.0219, +0.0765]** |
+| OrganismalFitness | 14 | 13 | +0.0143 | [−0.0144, +0.0418] |
+| Expression | 5 | 5 | +0.0304 | [−0.0882, +0.1570] |
+| Binding | 3 | 3 | +0.0095 | [−0.0800, +0.1087] |
+
+Sign can flip with the structure held fixed. `OXDA_RHOTO`, same protein, same
+structure, same residues: Activity +0.0407, Expression −0.1227. `RPC1_LAMBD`,
+both assays labelled Activity but differing in repressor expression level:
++0.1659 versus −0.0644. Nothing structural can explain a sign change when the
+structure does not change.
+
+### 3.5 Native sequence recovery does not forecast agreement
+
+On `AMIE_PSEAE_Wrenbeck_2017` (6170 of 6227 variants mapped, 99.4 % identity),
+recovery rose 6.76 % with assembly context while Δρ fell monotonically:
+−0.034, −0.047, −0.049 at k = 1, 2, 4, every interval excluding zero.
+
+Recovery measures agreement with the wild type; a DMS assay measures a
+phenotype. On this system they are anticorrelated. All recovery-based results
+here (§3.3 supporting evidence, §3.6) are therefore reported as statements
+about recovery and must not be read as agreement results.
+
+### 3.6 The two models diverge, and the mechanism is ProteinMPNN's
+
+Same eight systems, same contexts, same code path, under native recovery:
+
+| | ProteinMPNN | ESM-IF1 |
+|---|---|---|
+| peak at k = 0 (subunit best) | 0/8 | 4/8 |
+| max decline from peak | 1.31 % | **13.04 %** |
+| contexts below subunit baseline | 2 | **33** |
+| contact density vs gain | ρ = +0.624, p = 2.8e−6 | ρ = +0.109, p = 0.47 |
+
+The contact-density relationship is **ProteinMPNN-specific**. Architecturally
+consistent: ProteinMPNN's capped local graph makes context zero-sum, whereas
+ESM-IF1 applies global attention over its GVP graph and has no slot budget to
+compete for — so the capacity account makes no prediction there, and none is
+observed.
+
+ESM-IF1 instead degrades. On `5kua`, a 26-subunit pilin filament and the
+closest available analogue to TMV, every context scores below the isolated
+subunit, to −13.0 %, where ProteinMPNN gains +5.6 %. ESM-IF1 was trained on
+single chains and multichain input is supplied as concatenated coordinates with
+padding it never saw in training. The complex generalisation reported for it
+does not appear to extend to large homomeric assemblies.
+
+### 3.7 Homomers versus heteromers: not shown
+
+| set | n | clusters | interface Δρ | 95 % CI |
+|-----|---|----------|--------------|---------|
+| homomer | 25 | 22 | +0.0233 | [−0.0017, +0.0533] |
+| heteromer | 13 | 10 | +0.0424 | [−0.0081, +0.0960] |
+
+Intervals overlap heavily and the heteromer estimate is if anything larger.
+There is **no evidence** homomers behave differently. With 10 heteromer
+clusters this comparison is underpowered, so this is "not shown", not "shown
+absent".
+
+### 3.8 Homomer sequence leak — PENDING
+
+Design and validation are complete (§2.2 guard). A single unreproduced
+observation on TMV at k = 1 gave unconditional 0.464, conditional with true
+neighbour sequence 0.641, conditional with the neighbour's sequence permuted
+and coordinates untouched 0.562. **No saved artifact survives; the run was
+killed by host memory pressure before writing results.** This section stays
+empty until the measurement is reproduced across the homomer/heteromer
+contrast.
+
+## 4. Discussion
+
+### 4.1 What this means for practice
+
+Assembly context is not a free improvement. It helps interface residues
+modestly, does nothing elsewhere, and in assemblies of six or more subunits the
+best available estimate is a small harm. A practitioner adding neighbouring
+chains to improve a variant ranking should expect no global gain.
+
+### 4.2 Implications for TMV biotemplating
+
+The application that motivated this study is unfavourable to the method. TMV
+coat protein is a 40-subunit helical polymer, in the size class where context
+shows no benefit, and the model that degrades most on its structural class is
+the one whose complex conditioning is most often used.
+
+We therefore score TMV candidates on the **isolated subunit**, report
+assembly-context scores alongside without preference, and state that this
+benchmark does not support preferring them. A null that redirects an
+application away from a method that would not have worked is a useful result.
+
+### 4.3 Limitations
+
+- **One model for the Δρ benchmark.** All of §3.1–3.4 and §3.7 is ProteinMPNN.
+  §3.6 shows the models diverge sharply under recovery, so none of it may be
+  stated as a property of inverse folding until the ESM-IF1 Δρ benchmark is
+  complete. **It is not.**
+- **Subgroup analyses are post hoc.** The interface contrast was
+  pre-registered; size, endpoint and homomer/heteromer were examined after
+  seeing the global null. Roughly ten such tests were run, so one false
+  positive is expected at 95 %. Only §3.3 carries independent weight, because
+  the mechanism predicted it before measurement. §3.3 and §3.4 require a
+  confirmatory run on held-out assays.
+- Additive multi-mutant approximation, applied identically across contexts.
+- Author-assigned biological assemblies, unverified against ProtCAD.
+- Spearman against fitness conflates stability and function.
+- Three assays excluded on mapping quality, including α-synuclein (0.43
+  mappable) — costly, as it is one of few large assemblies.
+- CPU only, which capped the number of decoding orders averaged in the
+  conditional arm.
+
+## 5. Data and code
+
+All analysis code, committed with per-result notes recording what each
+measurement refuted as well as what it supported, including three instances
+where a claim of ours was weakened or withdrawn after measurement.
+
+---
+
+## Work required before submission
+
+1. **ESM-IF1 Δρ benchmark** across the 40 assays — blocking for every general
+   claim.
+2. **Reproduce the leak measurement** with a saved artifact, across homomers
+   and heteromers.
+3. **Confirmatory run** of the size and endpoint subgroup predictions on
+   held-out assays (the monomer and isolated-domain control sets, 94 assays,
+   are untouched and available).
+4. **Monomer negative control**: Δρ must be ≈ 0 by construction where no
+   assembly exists. A pipeline validation not yet run.
+5. Figures 1–6 per `notes/paper_outline.md`.
+6. SKEMPI 2.0 arm; TMV literature validation set; ProtCAD cross-check.
