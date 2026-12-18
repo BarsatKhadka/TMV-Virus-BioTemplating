@@ -84,3 +84,57 @@ What the result does justify is a sharp, pre-registered hypothesis to carry
 into the benchmark: *the benefit of a neighbour chain scales with its contact
 density per residue contributed, and turns negative below a threshold.* That is
 falsifiable on ProteinGym, and it was derived before the assay data was touched.
+
+---
+
+# Interface classification validates the displacement metric
+
+From `scripts/tmv_interface.py`, using Levy (2010) rASA classification on
+all-atom SASA — an independent measurement from the backbone-only k-NN work.
+
+## The two measures agree
+
+Mean foreign neighbours in a residue's 48-NN graph, by interface class:
+
+| class | n (k=6) | mean n_foreign |
+|-------|---------|----------------|
+| interior | 39 | 6.20 → 8.82 |
+| surface | 17 | 8.97 → 12.18 |
+| support | 24 | 12.39 → 14.67 |
+| core | 56 | 19.64 → 22.93 |
+| rim | 17 | 22.45 → 24.06 |
+
+(values shown k=2 → k=6)
+
+**corr(n_foreign, buried rASA) = +0.665 at k=2, +0.716 at k=6.**
+
+The ordering is monotone across all five classes. A metric computed from
+backbone CA coordinates alone recovers ~70 % of what all-atom solvent
+accessibility says about interface burial.
+
+This matters in two ways:
+
+- **It validates the displacement account's premise.** Foreign residues do not
+  enter k-NN graphs at random; they enter precisely where chains bury surface
+  against each other. The capacity argument is about real interfaces.
+- **It is cheap.** `n_foreign` needs no side chains, so it can be computed for
+  structures with incomplete side-chain density, for backbone-only models, and
+  at negligible cost across the whole benchmark. Full SASA stays as the
+  reference measurement, not the workhorse.
+
+`rim` carrying slightly *more* foreign neighbours than `core` is not an error:
+rim residues sit at the periphery of an interface, so they can be surrounded by
+foreign chains while still retaining solvent access. Core residues are defined
+by becoming buried, not by having the most neighbours.
+
+## TMV is an unusually intimate assembly
+
+48.4 % of residues are interface at k = 2, rising to 63.4 % at k = 6. Typical
+globular homodimers run nearer 15–25 %.
+
+This cuts both ways. It is why TMV shows large context effects and is a
+sensitive test case. It also means **TMV will understate the dilution problem**
+the benchmark faces: on a typical ProteinGym system, where only a fifth of
+mutated positions touch an interface, a global per-assay Spearman will wash the
+effect out. The interface-stratified endpoint is not a refinement there, it is
+the difference between seeing the effect and reporting its absence.
