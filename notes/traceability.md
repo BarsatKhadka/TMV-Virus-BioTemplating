@@ -119,3 +119,13 @@ not that every figure is the one its sentence claims. The stale-arm defect has n
 been caught three times (section 3.3, the headline interval, this one), each time by
 recomputing from source and not by the tool. A stricter check would bind each figure
 to a named field, which this one does not.
+
+## Correction: results/ was never committed (found 2026-12-18)
+`.gitignore` contained `results/` from the first commit, so no results file had ever
+been committed or pushed. The statement that every figure traces to a *committed*
+result file was therefore false for the public repository until commit `65b5766`,
+even though `verify_numbers.py` passed locally against the working tree. The checker
+reads the local directory; it cannot tell whether the files are in git. Fixed by
+removing the ignore rule and committing 100 files (8 MB) after scanning them for
+credentials, the author's email and per-mutation third-party data (none found).
+Lesson recorded: a traceability claim needs `git ls-files results` in the check.
