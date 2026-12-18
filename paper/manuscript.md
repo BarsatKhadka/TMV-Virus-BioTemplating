@@ -27,6 +27,13 @@ subunit interfaces, where context can act at all, gives Δρ = +0.030
 [−0.003, +0.001]. The within-assay contrast between the two strata — the
 pre-registered primary endpoint — is +0.034 [+0.007, +0.064].
 
+**The effect replicates on an independent dataset with a different endpoint.**
+On SKEMPI 2.0 binding affinities - different source, endpoint, proteins and
+technique - the interface effect is +0.183 [+0.115, +0.253], 6.1× its size on
+fitness assays, as pre-registered. Non-interface positions there are not flat
+(+0.035 [+0.012, +0.062]), so on a binding endpoint the effect is concentrated
+at interfaces rather than confined to them.
+
 **A second architecture reproduces the size of the effect but does not
 independently resolve it.** On the identical 40 assays, ProteinMPNN gives an
 interface effect of +0.0299 [+0.0050, +0.0567] and ESM-IF1 +0.0290 [−0.0025,
@@ -491,6 +498,58 @@ TMV sits at offset +1 with `in_register` = 0.119 and leaks +0.078; the pilin
 filament `5kua` is at offset −24. Near-total copying is not a property of
 helical polymers but of the top of this range, and neither sits there.
 
+### 3.10 The effect replicates on binding affinity, six times larger
+
+Every result above uses ProteinGym fitness assays. The objection that the
+interface effect is an artifact of that curation, of fitness as an endpoint, or
+of author-assigned assemblies cannot be answered from within it. SKEMPI 2.0
+answers it directly: a different data source, a different endpoint (binding
+ΔΔG from measured dissociation constants), different proteins, and a different
+experimental technique. Predictions 8a-8c were frozen before the scoring code
+existed.
+
+4956 single mutations with usable Kd pairs; 45 complexes carrying at least 20,
+each its own bootstrap cluster. Positions are stratified by SKEMPI's own Levy
+labels (COR/SUP/RIM against SUR/INT), independent of our classifier. ρ is taken
+against −ΔΔG so that positive means correct ranking.
+
+| stratum | Δρ | 95 % CI | |
+|---------|-----|--------|---|
+| global | +0.1744 | [+0.1148, +0.2364] | resolved |
+| **interface** | **+0.1834** | **[+0.1151, +0.2527]** | resolved |
+| non-interface | +0.0347 | [+0.0117, +0.0622] | resolved |
+| paired, within complex | +0.0740 | [+0.0040, +0.1478] | resolved, 10/16 |
+
+**The interface effect is 6.1× its size in the fitness arm** (+0.1834 against
++0.0299), and prediction 8b - frozen at > +0.10 - is met with its lower bound to
+spare. The reasoning behind that bet was that binding affinity is a property of
+the complex and cannot be read from a monomer at all, whereas organismal fitness
+is dominated by folding stability, which the monomer already carries. Where the
+measured quantity *is* the interaction, assembly context stops being a
+refinement and becomes most of the signal.
+
+**Prediction 8c was falsified.** We predicted the non-interface stratum would be
+flat here as it is in the fitness arm; it is not (+0.0347, CI excluding zero).
+Partner context measurably helps at non-interface positions when the endpoint is
+binding. Two readings are available and neither is tested here: SKEMPI's SUR/INT
+labels may sit closer to the interface than ProteinGym's non-interface positions,
+since every SKEMPI structure is a binding complex; or binding ΔΔG at peripheral
+sites may carry genuine partner dependence through stability or allostery.
+Distinguishing them requires a distance-to-interface analysis this arm does not
+contain.
+
+The honest summary is therefore a weaker claim than §3.2's: on a binding
+endpoint the effect is **concentrated at interfaces, not confined to them**. The
+within-complex paired contrast still resolves (+0.0740, interface better in 10 of
+16), so position-specificity survives; exclusivity does not. The non-interface
+stratum is also thin (17 complexes, median 18 mutations), which limits how much
+weight its falsification can bear in either direction.
+
+Scoring used `unconditional_probs` throughout, so the sequence leak of §3.8
+cannot enter this arm. One complex (`3mzg`) returned Δρ of exactly zero; it has
+a contacting partner chain, so this is a real null rather than a no-contact
+artifact, and it is retained.
+
 ### 4.1 What this means for practice
 
 Assembly context is not a free improvement. It helps interface residues
@@ -575,4 +634,6 @@ Remaining:
 2. **Confirmatory run** of the endpoint prediction, and a properly powered test
    of the size question now that it is known to be model-dependent. Neither can
    be tested on the present pool.
-4. SKEMPI 2.0 arm; TMV literature validation set; ProtCAD cross-check.
+4. TMV literature validation set; ProtCAD cross-check.
+5. Distance-to-interface analysis of the SKEMPI non-interface stratum, to
+   separate the two readings of prediction 8c's failure (§3.10).
