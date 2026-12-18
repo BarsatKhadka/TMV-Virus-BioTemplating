@@ -47,8 +47,8 @@ ProteinMPNN at k = 16 instead of 48 removes most of it: interface Δρ falls fro
 +0.030 to +0.004 on ProteinGym (+0.026 [+0.003, +0.052]), a prediction frozen
 before either run (§3.15). The sweep itself does not separate eviction of a
 residue's own neighbours from simply seeing less context; the decoy control
-(an existing result, read post hoc) bounds any eviction cost on the fitness arm at
-about 0.003 in ρ.
+(registered on SKEMPI, post hoc on ProteinGym) finds no detectable eviction cost: a
+bound of about 0.003 in ρ on the fitness arm and about 0.024 on SKEMPI.
 
 **On the fitness arm alone, the second architecture reproduces the size of the
 effect but does not independently resolve it.** On the identical 40 assays, ProteinMPNN gives an
@@ -757,8 +757,9 @@ not a detail for this system.
   corroborated subset, but 31 structures remain unverified by any independent method.
 - **The neighbour-budget result does not isolate displacement** (§3.15): the sweep
   is confirmed on both datasets, but truncating the graph removes all neighbour information, and k below
-  the trained value is off-distribution. The decoy control bounds the eviction cost
-  on the fitness arm only (post hoc); no decoy run exists for SKEMPI.
+  the trained value is off-distribution. The decoy control finds no detectable
+  eviction cost, with a tight bound on the fitness arm (post hoc) and a loose one
+  on SKEMPI (registered; up to about 0.024 not excluded).
 - **The TMV application is one structure** (§3.14). Its positions are spatially
   correlated, the candidate flags have no experimental or literature support, and the
   the one literature check run contains no disruptive mutants and was falsified
@@ -962,8 +963,19 @@ Caveats: a decoy is not an uninformative input (spurious but plausible contacts
 could offset a real cost), the test is on the ProteinGym arm only, and it was read
 off an existing result after the k-sweep, not frozen beforehand. It also sits
 awkwardly with the capacity argument in §3.4, which predicted a zero-sum
-cost; that argument is weakened, not refuted, because the SKEMPI arm has no
-decoy run.
+cost; that argument is weakened, not refuted.
+
+**Registered replication on SKEMPI** (`notes/eviction_decoy_skempi_plan.md`,
+committed before the run; 44 complexes, matched decoys, ProteinMPNN k = 48). The
+face-specificity prediction **held**: native minus decoy interface Δρ is +0.1911
+[+0.1247, +0.2582], native above decoy in 37 of 44 complexes (native +0.1834
+[+0.1151, +0.2527], reproducing the headline). The eviction-cost prediction, that
+decoy contexts fall below the isolated subunit, was **not supported**: decoy minus
+subunit is −0.0077 [−0.0244, +0.0079], 18 of 44 above zero. The point estimate is
+slightly negative and the interval is much wider than on ProteinGym, so on SKEMPI
+a cost of up to about 0.024 (13 % of the native benefit) is not excluded. The two
+arms therefore agree that the benefit needs the correct face, and agree that no
+eviction cost is detectable, but only the ProteinGym bound is tight.
 
 ### 3.16 Dependence on how the assembly was assigned
 
@@ -1032,6 +1044,67 @@ numbering alignment, so the subset is not the §3.10 set; and the CSV is not com
 being a derived file, so this result is reproducible from `results/skempi_csv_arm.json`
 but not from the repository alone.
 
+### 3.18 A single-mutation landscape of the TMV coat protein, as a hypothesis list
+
+**What this is, stated first.** A computational ranking from a static structure and
+two inverse-folding models. No candidate here has experimental support. The one
+registered check against the literature (§3.14: E50Q, E50R, D77R, D77N) was
+**falsified**, and every mutant in the sources retains or improves assembly, so
+nothing in this section has been shown to predict disruption. The candidate rules
+were frozen before scoring (`notes/tmv_landscape_plan.md`); the sets are hypothesis
+lists.
+
+**Design.** All 153 × 19 = 2,907 substitutions on the 6SAE target chain, ProteinMPNN
+and MIF in unconditional mode, under the isolated subunit, the pair (target plus its
+nearest neighbour) and the full six-neighbour assembly, plus the §3.2 matched decoy
+as a control. The score is the log-likelihood ratio s = log p(mutant) − log p(wild
+type); Δ = s(assembly) − s(subunit). The full matrices are in
+`results/tmv_landscape/` (`logprobs.npz`, the 2,907-row table, one file per
+candidate set, five figures and C-alpha PDB files with candidate counts in the
+B-factor column for ChimeraX or PyMOL). Inference was re-run once with the §3.14
+scorers because the earlier output kept only per-position summaries.
+
+**Cross-model agreement.** The two architectures agree well on the score in any one
+representation and much less on what assembly changes: Spearman ρ between
+ProteinMPNN and MIF is +0.822 [+0.771, +0.862] for the subunit score, +0.795
+[+0.738, +0.843] for the pair and +0.769 [+0.712, +0.815] for the assembly, but
++0.545 [+0.459, +0.621] for Δ (sign agreement 0.879, 0.871, 0.869 and 0.649;
+position-clustered bootstrap, 153 clusters). The assembly-specific signal is the part
+on which the models agree least, which is the same pattern as the per-complex
+agreement in §3.12.
+
+**Set 1, selective disruption** (s(subunit) > 0 and s(assembly) < 0 in both models):
+95 mutations at 27 positions. 0.989 of them are at interface positions against 0.627
+of all mutations, which is partly by construction, since only interface positions can
+differ between the representations. They are chemically coherent rather than
+surprising: 79 of 95 are at `core` positions, the median assembly rASA is 0.110, and
+0.516 introduce a charged residue (K, R, D or E) against 0.201 of all substitutions.
+The isolated subunit cannot see that the site is buried in the rod, so it tolerates
+charge there; the assembled context does not. The decoy control removes little:
+93 of the 95 keep Δ − Δ_decoy < 0 in both models. The strongest positions are 10, 21,
+93, 67 and 101. **The literature check applies here directly:** D77N is in set 1, and
+it is a mutant the sources report as assembly-retaining, so for this rule it is a
+false positive; E50Q, E50R and D77R are not in the set.
+
+**Set 2, assembly preservation** (s > 0 in all three representations, both models): 99
+mutations at 35 positions, none of them in set 1 (as the definitions require).
+
+**Set 3, palladium functionalisation** (a D/C/T/E substitution, wild type outside
+that set, assembly rASA ≥ 0.25, s(assembly) > −1.0 in both models; the threshold was
+chosen in advance and not fitted): 37 mutations at 16 positions, 15 of them with
+s(assembly) > 0 in both models. Of 88 exposed Pd-residue-introducing substitutions
+only 37 pass, and they are Glu (13), Thr (13), Asp (9) and Cys (2), so the
+compatibility filter nearly removes cysteine, the strongest Pd-binding residue.
+Eleven set-3 mutations are also in set 2. Compatibility here is a model likelihood,
+not a measurement of metal binding, folding or yield.
+
+**Limits.** One structure; mutations at a position are not independent, which is why
+every interval clusters by position; the models score a static, symmetry-expanded
+rod and know nothing about assembly kinetics, RNA, the disc state or pH; and the
+disruption rule is the one the literature check could not support. The sets say where
+the two models and the assembled context disagree about a substitution, which is the
+flag §4.2 prescribes, and nothing more.
+
 ## 5. Data and code
 
 All analysis code, committed with per-result notes recording what each
@@ -1089,14 +1162,16 @@ Remaining:
    (SaProt, ProstT5) would test whether it survives a different representation of
    the same geometry. MIF has not been run on the fitness arm.
 
-4. **A TMV validation set that includes disruptive mutants.** The two supplied
+4. **A TMV validation set that includes disruptive mutants.** A 2,907-mutation
+   landscape with three candidate sets now exists (§3.18) and `scripts/tmv_validate.py`
+   will score a labelled mutant list, but no labelled disruptive mutants are in hand. The two supplied
    papers report only assembly-retaining or enhancing substitutions, so the check in
    §3.14 cannot test the question the group's aim turns on, which is predicting
    mutations that break the rod. The 35 candidate positions have no experimental
    support.
 
 5. **Separating eviction from truncation** (§3.15). Partly addressed post hoc by the
-   decoy control (eviction cost ≤ ~0.003 on the fitness arm); a registered
-   version, and a decoy run on SKEMPI, are still needed. The design is: holding the amount of context
+   decoy control: no detectable eviction cost (≤ ~0.003 on the fitness arm, post hoc;
+   ≤ ~0.024 on SKEMPI, registered). The remaining gap is a decoy-free design: holding the amount of context
    fixed while changing its composition, which the neighbour-budget sweep does not
    do.

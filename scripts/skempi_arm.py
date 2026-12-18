@@ -35,6 +35,7 @@ WEIGHTS = "v_48_020"
 REPO = "/root/ProteinMPNN"
 MODEL = "mpnn"
 K_OVERRIDE = None
+DECOY = False  # --decoy: also score distance-matched decoys (notes/eviction_decoy_skempi_plan.md)
 MIN_MUT = 20
 IFACE = {"COR", "SUP", "RIM"}
 NON = {"SUR", "INT"}
@@ -138,6 +139,14 @@ def run_complex(pdb: str, rows: pd.DataFrame, scorer) -> dict | None:
             out_c.append(scorer.score_mutation(lp_cpx, tgt_chain, m))
         s_sub = np.array(out_s, dtype=float)
         s_cpx = np.array(out_c, dtype=float)
+        s_dec = []
+        if DECOY:
+            from decoy_control import make_matched_decoy, min_heavy_distance
+            nd = min_heavy_distance(cpx)
+            for seed in (11, 22, 33):
+                lp_d = scorer.log_probs(make_matched_decoy(cpx, seed, nd))
+                s_dec.append(np.array([scorer.score_mutation(lp_d, tgt_chain, m)
+                                       for m in muts], dtype=float))
     except Exception as ex:
         print(f"      scoring failed: {type(ex).__name__}: {ex}", flush=True)
         return None
@@ -154,8 +163,17 @@ def run_complex(pdb: str, rows: pd.DataFrame, scorer) -> dict | None:
             return float("nan")
         return float(b - a)
 
+    def drho_decoy(mask):
+        if not s_dec or mask.sum() < 10:
+            return float("nan")
+        a = spearmanr(s_sub[mask], y[mask]).correlation
+        vals = [spearmanr(d[mask], y[mask]).correlation - a for d in s_dec]
+        return float(np.nanmean(vals))
+
     allm = np.ones(len(y), bool)
-    return dict(pdb=pdb, target_chain=target, n_mut=int(len(y)),
+    extra = ({"drho_interface_decoy": drho_decoy(np.isin(locs, list(IFACE))),
+              "decoy_min_dist": nd} if DECOY else {})
+    return dict(**extra, pdb=pdb, target_chain=target, n_mut=int(len(y)),
                 n_chains=len(asm.chain_ids),
                 n_interface=int(np.isin(locs, list(IFACE)).sum()),
                 n_noninterface=int(np.isin(locs, list(NON)).sum()),
@@ -240,12 +258,16 @@ if __name__ == "__main__":
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--out", default=None)
     ap.add_argument("--model", choices=["mpnn", "esmif", "mif"], default="mpnn")
+    ap.add_argument("--decoy", action="store_true")
     ap.add_argument("--k", type=int, default=None,
                     help="override ProteinMPNN's neighbour budget (see "
                          "notes/k_sweep_plan.md)")
     a = ap.parse_args()
     WEIGHTS, REPO, MODEL = a.weights, a.repo, a.model
     K_OVERRIDE = a.k
+    DECOY = a.decoy
+    if DECOY and a.out is None:
+        OUT = Path("results/skempi_decoy.json")
     if a.out:
         OUT = Path(a.out)
     if a.out is None and MODEL in ("esmif", "mif"):

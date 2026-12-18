@@ -29,3 +29,9 @@ Second test, as in §3.2: native − decoy interface Δρ > 0, CI excluding zero
   A null here bounds eviction cost from below only as far as decoys are neutral.
 - Complexes whose native Δρ is already ≈ 0 contribute little; reported as is.
 - Result is reported whatever it shows, and the §3.15 text is revised to match.
+
+## Result (appended after the run)
+44 complexes. Native − decoy +0.1911 [+0.1247, +0.2582], 37/44 positive: face
+specificity **held**. Decoy − subunit −0.0077 [−0.0244, +0.0079]: the eviction-cost
+prediction is **not supported** (interval includes zero); a cost up to ~0.024
+(13 % of the native +0.1834) is not excluded. Reported as is.
