@@ -76,6 +76,12 @@ def parse_mut(s: str):
     return wt, chain, int(pos), icode, mut
 
 
+def _rm(s, y, m):
+    if m.sum() < 10:
+        return float("nan")
+    return float(spearmanr(s[m], y[m]).correlation)
+
+
 def run_complex(pdb: str, rows: pd.DataFrame, scorer) -> dict | None:
     try:
         asm = load_assembly(fetch(pdb, "data/structures", fmt="cif"))
@@ -189,7 +195,11 @@ def run_complex(pdb: str, rows: pd.DataFrame, scorer) -> dict | None:
                 drho_interface=drho(np.isin(locs, list(IFACE))),
                 drho_noninterface=drho(np.isin(locs, list(NON))),
                 rho_sub=float(spearmanr(s_sub, y).correlation),
-                rho_cpx=float(spearmanr(s_cpx, y).correlation))
+                rho_cpx=float(spearmanr(s_cpx, y).correlation),
+                rho_cycle=float(spearmanr(s_cpx - s_sub, y).correlation),
+                rho_sub_iface=_rm(s_sub, y, np.isin(locs, list(IFACE))),
+                rho_cpx_iface=_rm(s_cpx, y, np.isin(locs, list(IFACE))),
+                rho_cycle_iface=_rm(s_cpx - s_sub, y, np.isin(locs, list(IFACE))))
 
 
 def main() -> None:

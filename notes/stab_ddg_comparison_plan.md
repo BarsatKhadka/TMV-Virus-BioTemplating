@@ -32,3 +32,15 @@ follow that (partner chain sequence unchanged).
 ## Not done / caveats
 - Not yet run: needs per-mutation scores rerun (our results/skempi_arm.json holds per-complex summaries only).
 - Their training/fine-tuning (Megascale, SKEMPI folds) is not reproduced; we compare only the zero-shot form.
+
+## Result (run after the plan was committed at a2fd0e6; scripts/skempi_arm.py gained output-only fields rho_cycle*, scoring untouched; scripts/cycle_analysis.py)
+Headline reproduced first (44 complexes, interface delta rho +0.1834 [+0.1151,+0.2527]).
+Mean per-complex interface rho with -ddG: subunit +0.066, complex-only +0.249, cycle (complex - subunit) +0.249.
+- cycle - complex-only: -0.0005 [-0.0738,+0.0711] (44 complexes, pdb clusters). No gain.
+- Frozen falsification clause (interval must exclude a gain of +0.02 for falsification): the interval includes +0.02, so
+  Prediction A is NOT falsified but is NOT supported either: the data cannot tell zero from a small gain. Reported as null/inconclusive.
+- cycle - subunit: +0.1829 [+0.0700,+0.2945]: the cycle estimator also beats the subunit alone, as expected.
+Reading: with the target-chain-only cycle, subtracting the subunit score adds nothing over the complex score alone on
+SKEMPI interfaces. The StaB-ddG / Boltzmann-aligned gain from the unbound term was not reproduced in this zero-shot setting
+(different filtering, no fine-tuning, our complex = all chains; not a refutation of their results).
+Prediction B (Levy-stratified) not run separately; interface subset is the Prediction-B stratum reported above.

@@ -1,0 +1,33 @@
+{
+  "cycle_minus_complex_iface": {
+    "mean": -0.0005114187309773994,
+    "ci_low": -0.07378350057253623,
+    "ci_high": 0.07108624722309356,
+    "n": 44,
+    "n_clusters": 44
+  },
+  "complex_minus_sub_iface": {
+    "mean": 0.18341098185291588,
+    "ci_low": 0.11512903074391412,
+    "ci_high": 0.2527356749421012,
+    "n": 44,
+    "n_clusters": 44
+  },
+  "cycle_minus_sub_iface": {
+    "mean": 0.18289956312193853,
+    "ci_low": 0.0699887691237249,
+    "ci_high": 0.2945310470938015,
+    "n": 44,
+    "n_clusters": 44
+  },
+  "cycle_minus_complex_all": {
+    "mean": 0.026065725453844304,
+    "ci_low": -0.042828458412753616,
+    "ci_high": 0.09720602454039173,
+    "n": 44,
+    "n_clusters": 44
+  },
+  "mean_rho_sub_iface": 0.06582302244589242,
+  "mean_rho_cpx_iface": 0.24923400429880835,
+  "mean_rho_cycle_iface": 0.24872258556783097
+}
