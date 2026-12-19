@@ -522,9 +522,13 @@ nothing masked (maximum difference 3.7e-07). For the three in-register stacks (8
 fell from 0.98–1.00 to 0.06, 0.07 and 0.20 when the equivalent residue was masked, and
 by only 0.05 under the random mask: drop 0.88 against 0.05, difference 0.83 (bootstrap
 [0.73, 0.88], which with three systems describes the spread of three points and is not
-inference). The prediction held for these three. Two cautions. They are the same systems
-already known to be extreme leakers, and the random control is not distance-matched
-because the equivalent residue is the nearest neighbour. And the symmetry-masked
+inference). The prediction held for these three. A distance-matched control was then frozen and run
+(`notes/leak_symmetry_near_plan.md`, `results/leak_symmetry_near.json`): masking the
+single nearest non-equivalent residue leaves recovery at 1.00, 0.95 and 0.96 (residual
+fractions +1.00, +0.95, +0.94) while masking the symmetry copy gives 0.06, 0.07 and 0.20,
+so the collapse is specific to the symmetry copy and is not an artifact of placing the
+unknown token on any close neighbour. One caution remains: these are the same
+systems already known to be extreme leakers. And the symmetry-masked
 recovery is **below** the structure-only level (0.29–0.38 unconditional): not merely
 removing the leak but pushing against the true residue, which is unexplained here (the
 unknown token is never the argmax). In the adjacent-register class the direction

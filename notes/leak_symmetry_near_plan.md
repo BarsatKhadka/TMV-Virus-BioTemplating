@@ -24,3 +24,13 @@ Quantity: residual fraction f = (R_arm − R_unc) / (R_true − R_unc), as in th
 - If median f_near1 ≤ 0.30: the collapse is not specific; X on any close neighbour does it
   (Hypothesis B), and the §3.8 symmetry-mask result is withdrawn as evidence of copying.
 - In between: partial; reported as such.
+
+## Result (appended after the run; `results/leak_symmetry_near.json`)
+In-register (3 systems): residual fraction f_near1 = +1.00, +0.95, +0.94 (frozen
+threshold for Hypothesis A: median ≥ 0.60) while f_sym = −0.33, −0.44, −0.30. Recovery
+under near1 is 1.00, 0.95, 0.96 against 0.06, 0.07, 0.20 under sym; near5 gives
+f = +0.92, +0.82, +0.78. **Hypothesis A (specific to the symmetry copy) is supported;
+the X-token artifact (Hypothesis B) is not.** The below-structure-only recovery under
+the symmetry mask remains unexplained. Adjacent-register (descriptive only, n = 3):
+f_near1 +0.50, +0.97, +1.22 with f_sym +0.50, −0.12, +0.33; 6x8o's near5 recovery is 0.00
+(f = −1.50), unexplained.
