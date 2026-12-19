@@ -1136,6 +1136,25 @@ numbering alignment, so the subset is not the §3.10 set; and the CSV is not com
 being a derived file, so this result is reproducible from `results/skempi_csv_arm.json`
 but not from the repository alone.
 
+
+**Relation to thermodynamic-cycle estimators (descriptive follow-up; plan frozen in
+`notes/stab_ddg_comparison_plan.md` before the run).** StaB-ddG and Boltzmann-aligned
+inverse folding estimate binding energy as the complex score minus the partner
+(subunit) score, with partners scored on the bound backbone; our context-minus-subunit
+quantity is the same object. I therefore also scored the cycle estimator
+(complex − subunit log-likelihood-ratio, target chain only) on the 44 SKEMPI complexes
+of §3.10. At interface positions the mean per-complex ρ with −ΔΔG is +0.249 for the
+complex score alone and +0.249 for the cycle score; the paired difference is −0.0005
+[−0.0738, +0.0711], so subtracting the subunit term adds nothing here (the frozen
+clause could not exclude a gain of +0.02, so the result is inconclusive rather than
+falsifying). The cycle score beats the subunit alone (+0.183 [+0.070, +0.295]), as
+expected. The unbound-term gain reported for those methods was not reproduced in this
+zero-shot setting, which differs from theirs (no fine-tuning, different filtering,
+our complex includes all chains). The effect in §3.10 is therefore best described as
+the benefit of scoring in the complex, which these methods already exploit, and our
+claimed contribution is the controls (§3.2, §3.8, §3.15) and the multi-chain
+neighbourhood setting, not the subtraction. The two papers were read through a
+summarising fetch, not in full; their numbers should be checked before citation.
 ### 3.18 A single-mutation landscape of the TMV coat protein, as a hypothesis list
 
 **What this is, stated first.** A computational ranking from a static structure and
