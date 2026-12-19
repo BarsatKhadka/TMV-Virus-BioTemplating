@@ -791,6 +791,14 @@ not a detail for this system.
 
 ### 4.3 Limitations
 
+- **The SKEMPI structures were in ProteinMPNN's training set.** Matching the 45
+  scored complexes by PDB entry against the released ProteinMPNN training list
+  (`notes/training_overlap_result.md`), 43 of 45 entries are present (1mi5 and 3mzg are
+  not). Training used sequence given structure, not affinity, so this is not label
+  leakage, but the model may have partly memorised these backbones and sequences; a
+  held-out estimate cannot be made from two complexes. Sequence-cluster-level
+  overlap was not computed, and the file's identity with the list used for the
+  `v_48_020` weights is not verified.
 - **Subgroup analyses are post hoc.** The interface contrast was
   pre-registered; size, endpoint and homomer/heteromer were examined after
   seeing the global null. Roughly ten such tests were run, so one false
